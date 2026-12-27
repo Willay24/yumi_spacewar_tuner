@@ -60,5 +60,5 @@ function shown() {
 .head .title { font-weight: 700; }
 .delete { color: var(--md-error); padding: 6px; }
 .flip { transform: rotate(180deg); }
-.children { margin: 0 0 6px 12px; }
+.children { margin: 0; }
 </style>

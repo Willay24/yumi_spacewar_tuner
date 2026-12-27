@@ -2,7 +2,7 @@
 const mockRules = {
   yumi_scheduler: true,
   dynamic_enabled: true,
-  global_mode: "powersave",
+  global_mode: "balance",
   app_modes: {
     'com.miHoYo.GenshinImpact': 'fas',
     'com.tencent.tmgp.sgame': 'fas',
