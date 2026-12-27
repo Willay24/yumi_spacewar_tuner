@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted, h, defineComponent, computed } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Bridge } from '@/utils/bridge';
 
-import { Collapse, CollapseItem, Cell, Switch, Icon, showConfirmDialog } from 'vant';
+import AppBar from '@/components/md/AppBar.vue';
+import Icon from '@/components/md/Icon.vue';
+import Sheet from '@/components/md/Sheet.vue';
+import ConfigNode from '@/components/ConfigNode.vue';
 
 import { toast } from '@/kernelsu';
 
@@ -18,19 +21,11 @@ const editingKeyPath = ref('');
 const editingValue = ref('');
 const editingType = ref<'string' | 'number' | 'array'>('string');
 
-const modeActions = computed(() => [
-  { name: t('mode_powersave'), subname: t('desc_powersave'), color: '#4CAF50', modeKey: 'powersave' },
-  { name: t('mode_balance'), subname: t('desc_balance'), color: '#2196F3', modeKey: 'balance' },
-  { name: t('mode_performance'), subname: t('desc_performance'), color: '#FF9800', modeKey: 'performance' },
-  { name: t('mode_fast'), subname: t('desc_fast'), color: '#F44336', modeKey: 'fast' }
-]);
+const modeOption = (modeKey: string) => ({ name: t('mode_' + modeKey), subname: t('desc_' + modeKey), modeKey });
+const modeActions = computed(() => ['powersave', 'balance', 'performance', 'fast'].map(modeOption));
 const appModeActions = computed(() => [
-  { name: t('mode_powersave'), subname: t('desc_powersave'), color: '#4CAF50', modeKey: 'powersave' },
-  { name: t('mode_balance'), subname: t('desc_balance'), color: '#2196F3', modeKey: 'balance' },
-  { name: t('mode_performance'), subname: t('desc_performance'), color: '#FF9800', modeKey: 'performance' },
-  { name: t('mode_fast'), subname: t('desc_fast'), color: '#F44336', modeKey: 'fast' },
-  { name: t('mode_fas'), subname: t('desc_fas'), color: '#E91E63', modeKey: 'fas' },
-  { name: t('delete_rule'), color: '#FF0000', isDelete: true }
+  ...['powersave', 'balance', 'performance', 'fast', 'fas'].map(modeOption),
+  { name: t('delete_rule'), subname: '', modeKey: '', isDelete: true }
 ]);
 const loglevelActions = computed(() => [
   { name: t('loglevel_off'), level: 'OFF' },
@@ -228,141 +223,101 @@ const onSelectGovernor = (action: { governor: string }) => {
   saveConfig();
 };
 
-const RecursiveItem = defineComponent({
-  name: 'RecursiveItem',
-  props: ['name', 'value', 'path'],
-  setup(props) {
-    return () => {
-      if (isObj(props.value)) {
-        const pathParts = props.path.split('/');
-        const isPerAppProfileNode = pathParts.length >= 2 && pathParts[pathParts.length - 2] === 'per_app_profiles';
+const toggleValue = (path: string, value: boolean) => { setDeepValue(currentData.value, path, value); saveConfig(); };
 
-        const children = Object.entries(props.value).map(([subKey, subVal]) =>
-          h(RecursiveItem, { key: subKey, name: subKey, value: subVal, path: `${props.path}/${subKey}` })
-        );
+const deletePath = ref('');
+const deleteName = computed(() => deletePath.value.split('/').pop() || '');
+const confirmDelete = () => {
+  const keys = deletePath.value.split('/');
+  const target = keys.pop() as string;
+  let obj = currentData.value;
+  for (const k of keys) obj = obj[k];
+  delete obj[target];
+  deletePath.value = '';
+  saveConfig();
+};
 
-        const collapseProps: any = { title: props.name, name: props.path, class: 'nested-group' };
-        const slots: any = { default: () => children };
+const toggleOpen = (path: string) => {
+  activeNames.value = activeNames.value.includes(path)
+    ? activeNames.value.filter(p => p !== path)
+    : [...activeNames.value, path];
+};
 
-        if (isPerAppProfileNode) {
-          slots.value = () => h('div', {
-            onClick: (e: Event) => e.stopPropagation()
-          }, [
-            h(Icon, {
-              name: 'delete-o',
-              color: '#ee0a24',
-              size: '18',
-              style: { padding: '4px', cursor: 'pointer' },
-              onClick: () => {
-                showConfirmDialog({
-                  title: t('confirm_delete_title'),
-                  message: t('confirm_delete_message', { name: props.name }),
-                  confirmButtonColor: '#ee0a24'
-                }).then(() => {
-                  const keys = props.path.split('/');
-                  const targetKey = keys.pop() as string;
-                  let obj = currentData.value;
-                  for (const k of keys) obj = obj[k];
-                  delete obj[targetKey];
-                  saveConfig();
-                }).catch(() => {});
-              }
-            })
-          ]);
-        }
+const switchTab = (tab: string) => {
+  if (activeTab.value === tab) return;
+  activeTab.value = tab;
+  currentData.value = {};
+  loadData();
+};
 
-        return h(CollapseItem, collapseProps, slots);
-      }
-
-      const governor = isGovernorPath(props.path);
-      return h(Cell, {
-        title: governor ? t('cpu_governor')
-          : isFrequencyStepsPath(props.path) ? t('freq_range_steps_below') : props.name,
-        center: true,
-        isLink: typeof props.value !== 'boolean',
-        onClick: () => handleItemClick(props.path, props.value)
-      }, {
-        value: () => {
-          if (typeof props.value === 'boolean') return null;
-          if (governor && props.value === 'system') {
-            return h('span', t('governor_system'));
-          }
-          let displayVal = '';
-          if (Array.isArray(props.value)) {
-            if (props.path.endsWith('cluster_profiles')) {
-              displayVal = `[${props.value.map((v: any) => v.capacity_weight ?? '?').join(', ')}]`;
-            } else {
-              displayVal = `[${props.value.join(', ')}]`;
-            }
-          } else {
-            displayVal = String(props.value);
-          }
-          return h('span', displayVal);
-        },
-        'right-icon': () => typeof props.value === 'boolean' ? h(Switch, {
-          modelValue: props.value,
-          size: '20px',
-          'onUpdate:modelValue': (newVal: boolean) => {
-            setDeepValue(currentData.value, props.path, newVal);
-            saveConfig();
-          }
-        }) : null
-      });
-    };
-  }
+const sheet = computed(() => {
+  if (showModeSheet.value) return { title: 'global_mode', options: modeActions.value, pick: onSelectMode };
+  if (showAppModeSheet.value) return { title: editingKeyPath.value.split('/').pop() || '', options: appModeActions.value, pick: onSelectAppMode };
+  if (showLoglevelSheet.value) return { title: 'loglevel', options: loglevelActions.value, pick: onSelectLoglevel };
+  if (showGovernorSheet.value) return { title: t('cpu_governor'), options: governorActions.value.map(a => ({ ...a, subname: '' })), pick: onSelectGovernor };
+  return null;
 });
+const closeSheet = () => {
+  showModeSheet.value = showAppModeSheet.value = showLoglevelSheet.value = showGovernorSheet.value = false;
+};
 </script>
 
 <template>
-  <div class="config-editor">
-    <van-nav-bar :title="t('detailed_config')" left-arrow @click-left="$router.back()" fixed placeholder>
-      <template #right><van-icon name="replay" size="18" @click="loadData" /></template>
-    </van-nav-bar>
+  <AppBar title="Tune">
+    <button type="button" class="btn tonal" :aria-label="'Reload'" @click="loadData"><Icon name="refresh" :size="18" />Reload</button>
+  </AppBar>
 
-    <div class="tab-container">
-      <van-tabs v-model:active="activeTab" type="card" animated @change="loadData">
-        <van-tab :title="t('rules_tab')" name="rules" />
-        <van-tab :title="t('config_tab')" name="config" />
-      </van-tabs>
+  <main class="page">
+    <div class="segmented">
+      <button v-for="tab in ['rules', 'config']" :key="tab" type="button" :class="{ active: activeTab === tab }"
+        :aria-pressed="activeTab === tab" @click="switchTab(tab)">{{ t(tab + '_tab') }}</button>
     </div>
 
-    <van-loading v-if="loading" class="loading-center" vertical>{{ t('loading') }}</van-loading>
-
-    <div v-else class="config-content">
-      <van-collapse v-model="activeNames" :border="false">
-        <RecursiveItem v-for="(val, key) in displayedData" :key="key" :name="String(key)" :value="val" :path="String(key)" />
-      </van-collapse>
-      <div style="height: 60px;"></div>
+    <div v-if="loading" class="card empty">{{ t('loading') }}</div>
+    <div v-else class="group">
+      <ConfigNode v-for="(val, key) in displayedData" :key="key" :name="String(key)" :value="val" :path="String(key)"
+        :open="activeNames" :is-governor="isGovernorPath" :is-steps="isFrequencyStepsPath"
+        @toggle="toggleOpen" @edit="handleItemClick" @change="toggleValue" @remove="deletePath = $event" />
     </div>
 
-    <van-dialog v-model:show="showEditDialog" :title="editingFrequencySteps ? t('freq_range_steps_below') : t('edit')"
-      :confirm-button-disabled="editingFrequencySteps && !validFrequencySteps" show-cancel-button @confirm="confirmEdit">
-      <div class="dialog-content">
-        <div class="path-hint">{{ editingFrequencySteps ? t('freq_range_steps_hint') : editingKeyPath.replace(/\//g, ' > ') }}</div>
-        <van-field v-model="editingValue" :type="editingType === 'number' ? 'number' : 'text'"
-          :error-message="editingFrequencySteps && !validFrequencySteps ? t('freq_range_steps_invalid') : undefined"
-          input-align="center" border autofocus />
+    <Sheet dialog :show="showEditDialog" :title="editingFrequencySteps ? t('freq_range_steps_below') : t('edit')" @update:show="showEditDialog = $event">
+      <form @submit.prevent="confirmEdit">
+        <p class="hint">{{ editingFrequencySteps ? t('freq_range_steps_hint') : editingKeyPath.replace(/\//g, ' > ') }}</p>
+        <input v-model="editingValue" class="field" :inputmode="editingType === 'number' ? 'decimal' : 'text'" :aria-label="t('edit')">
+        <p v-if="editingFrequencySteps && !validFrequencySteps" class="hint error">{{ t('freq_range_steps_invalid') }}</p>
+        <div class="actions">
+          <button type="button" class="btn text" @click="showEditDialog = false">{{ t('cancel') }}</button>
+          <button type="submit" class="btn filled" :disabled="editingFrequencySteps && !validFrequencySteps">OK</button>
+        </div>
+      </form>
+    </Sheet>
+
+    <Sheet dialog :show="!!deletePath" :title="t('confirm_delete_title')" @update:show="deletePath = ''">
+      <p class="hint">{{ t('confirm_delete_message', { name: deleteName }) }}</p>
+      <div class="actions">
+        <button type="button" class="btn text" @click="deletePath = ''">{{ t('cancel') }}</button>
+        <button type="button" class="btn filled" @click="confirmDelete">{{ t('delete_rule') }}</button>
       </div>
-    </van-dialog>
+    </Sheet>
 
-    <van-action-sheet v-model:show="showModeSheet" :actions="modeActions" :cancel-text="t('cancel')" @select="onSelectMode" />
-    <van-action-sheet v-model:show="showAppModeSheet" :actions="appModeActions" :cancel-text="t('cancel')" @select="onSelectAppMode" />
-    <van-action-sheet v-model:show="showLoglevelSheet" :actions="loglevelActions" :cancel-text="t('cancel')" @select="onSelectLoglevel" />
-    <van-action-sheet v-model:show="showGovernorSheet" :actions="governorActions" :title="t('cpu_governor')"
-      :description="governorLoading ? t('loading') : undefined" :cancel-text="t('cancel')" @select="onSelectGovernor" />
-  </div>
+    <Sheet :show="!!sheet" :title="sheet?.title || ''" @update:show="closeSheet">
+      <p v-if="showGovernorSheet && governorLoading" class="hint">{{ t('loading') }}</p>
+      <div class="group">
+        <button v-for="a in sheet?.options" :key="a.name" type="button" class="row" @click="sheet?.pick(a as any)">
+          <span class="grow"><span class="title">{{ a.name }}</span><span v-if="(a as any).subname" class="sub">{{ (a as any).subname }}</span></span>
+        </button>
+      </div>
+    </Sheet>
+  </main>
 </template>
 
 <style scoped>
-
-.config-editor { min-height: 100vh; background: var(--bg); }
-.tab-container { padding: 12px 16px; background: var(--card); margin-bottom: 8px; }
-.loading-center { padding-top: 100px; }
-.config-content { padding: 0 12px; }
-.nested-group { margin-bottom: 4px; border-radius: 8px; overflow: hidden; }
-:deep(.van-collapse-item__content) { padding: 0 0 0 16px; background: var(--card); }
-:deep(.van-cell) { margin-bottom: 1px; border-radius: 4px; }
-.dialog-content { padding: 20px 16px; }
-.path-hint { font-size: 11px; color: #999; text-align: center; margin-bottom: 12px; }
-:deep(.van-action-sheet__subname) { font-size: 11px; color: #999; }
+.segmented { display: flex; gap: 2px; }
+.segmented button { flex: 1; min-height: 44px; font-weight: 600; background: var(--md-surface-container); border-radius: 8px; transition: border-radius .3s var(--spring); }
+.segmented button:first-child { border-radius: 99px 8px 8px 99px; }
+.segmented button:last-child { border-radius: 8px 99px 99px 8px; }
+.segmented button.active { border-radius: 99px; background: var(--md-primary); color: var(--md-on-primary); }
+.hint { margin: 0 8px 12px; font-size: 12px; color: var(--md-on-surface-variant); overflow-wrap: anywhere; }
+.error { margin-top: 8px; color: var(--md-error); }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 </style>
