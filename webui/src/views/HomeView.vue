@@ -6,6 +6,7 @@ import AppBar from '@/components/md/AppBar.vue';
 import Icon from '@/components/md/Icon.vue';
 import HeaderBanner from '@/components/HeaderBanner.vue';
 import NothingTouch from '@/components/NothingTouch.vue';
+import GlyphTorch from '@/components/GlyphTorch.vue';
 import OemFix from '@/components/OemFix.vue';
 import { settings } from '@/utils/theme';
 import { touch, scanTouch } from '@/utils/touch';
@@ -61,6 +62,7 @@ onMounted(() => {
     </section>
 
     <NothingTouch />
+    <GlyphTorch />
     <OemFix />
   </main>
 </template>

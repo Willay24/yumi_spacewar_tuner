@@ -23,6 +23,7 @@ import image from '@material-symbols/svg-600/rounded/image-fill.svg?raw'
 import banner from '@material-symbols/svg-600/rounded/view_agenda-fill.svg?raw'
 import carousel from '@material-symbols/svg-600/rounded/view_carousel-fill.svg?raw'
 import swipe from '@material-symbols/svg-600/rounded/swipe-fill.svg?raw'
+import flashlight from '@material-symbols/svg-600/rounded/flashlight_on-fill.svg?raw'
 import format_size from '@material-symbols/svg-600/rounded/format_size.svg?raw'
 import auto from '@material-symbols/svg-600/rounded/brightness_auto-fill.svg?raw'
 import light from '@material-symbols/svg-600/rounded/light_mode-fill.svg?raw'
@@ -31,7 +32,7 @@ import amoled from '@material-symbols/svg-600/rounded/circle-fill.svg?raw'
 
 export const icons = {
   graphic_eq, home, apps, tune, terminal, palette, radar, check_circle, warning, touch, touch_off, lock, refresh, search, expand, chevron, del, check, add, remove, image, banner,
-  carousel, swipe, format_size, auto, light, dark, amoled
+  carousel, swipe, flashlight, format_size, auto, light, dark, amoled
 }
 export type IconName = keyof typeof icons
 </script>
