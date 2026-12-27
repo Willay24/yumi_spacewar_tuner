@@ -274,7 +274,7 @@ const closeSheet = () => {
     </div>
 
     <div v-if="loading" class="card empty">{{ t('loading') }}</div>
-    <div v-else class="group">
+    <div v-else class="group tree">
       <ConfigNode v-for="(val, key) in displayedData" :key="key" :name="String(key)" :value="val" :path="String(key)"
         :open="activeNames" :is-governor="isGovernorPath" :is-steps="isFrequencyStepsPath"
         @toggle="toggleOpen" @edit="handleItemClick" @change="toggleValue" @remove="deletePath = $event" />
@@ -312,11 +312,12 @@ const closeSheet = () => {
 </template>
 
 <style scoped>
-.segmented { display: flex; gap: 2px; }
-.segmented button { flex: 1; min-height: 44px; font-weight: 600; background: var(--md-surface-container); border-radius: 8px; transition: border-radius .3s var(--spring); }
-.segmented button:first-child { border-radius: 99px 8px 8px 99px; }
-.segmented button:last-child { border-radius: 8px 99px 99px 8px; }
-.segmented button.active { border-radius: 99px; background: var(--md-primary); color: var(--md-on-primary); }
+.segmented { display: flex; gap: 8px; }
+.segmented button { flex: 1; min-height: 44px; font-weight: 600; background: var(--md-surface-container); border-radius: 99px; transition: background .2s, color .2s; }
+.segmented button.active { background: var(--md-primary); color: var(--md-on-primary); }
+/* Every box in the tree has the same shape and height, whatever its position */
+.tree, .tree :deep(.group), .tree :deep(.node) { gap: 6px; }
+.page .tree :deep(.row.row) { min-height: 64px; border-radius: 16px; }
 .hint { margin: 0 8px 12px; font-size: 12px; color: var(--md-on-surface-variant); overflow-wrap: anywhere; }
 .error { margin-top: 8px; color: var(--md-error); }
 .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

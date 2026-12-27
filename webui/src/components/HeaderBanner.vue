@@ -1,4 +1,4 @@
-<!-- Header image with the Phone (1) in the middle. Glyph lights follow Nothing Touch detection -->
+<!-- Header image with the Phone (1) in the middle. Glyph lights follow the Nothing Touch switch -->
 <script setup lang="ts">
 import { computed } from 'vue'
 import { settings } from '@/utils/theme'
@@ -8,6 +8,8 @@ import glyphOn from '@/assets/glyph-on.webp'
 
 // Optional: an image saved as src/assets/banner.(jpg|png|webp|gif) is built in as the default
 const bundled = Object.values(import.meta.glob('@/assets/banner.{jpg,jpeg,png,webp,gif}', { eager: true, import: 'default' }))[0] as string | undefined
+// Lit only when the kernel passed the scan and Nothing Touch is switched on
+const lit = computed(() => touch.linked && touch.on)
 const image = computed(() => settings.banner || bundled)
 </script>
 
@@ -15,7 +17,7 @@ const image = computed(() => settings.banner || bundled)
   <div class="banner">
     <img v-if="image" class="art" :src="image" alt="">
     <template v-else><i class="blob a" /><i class="blob b" /></template>
-    <div class="device" :class="{ lit: touch.linked }" role="img" :aria-label="touch.linked ? 'Glyph lights on: Nothing Touch detected' : 'Glyph lights off'">
+    <div class="device" :class="{ lit }" role="img" :aria-label="lit ? 'Glyph lights on: Nothing Touch enabled' : 'Glyph lights off'">
       <img :src="glyphOff" alt="">
       <img :src="glyphOn" alt="" class="on">
     </div>

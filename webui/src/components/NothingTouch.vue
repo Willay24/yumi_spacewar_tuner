@@ -12,7 +12,11 @@ const sliders = [
 ] as const
 type Key = typeof sliders[number]['key']
 
-const toggle = (v: boolean) => { touch.on = v; applyTouch() }
+// Put the switch (and the glyph) back if the kernel write fails
+const toggle = async (v: boolean) => {
+  touch.on = v
+  if (!await applyTouch()) touch.on = !v
+}
 const step = (key: Key, by: number, max: number) => {
   touch[key] = Math.min(max, Math.max(0, touch[key] + by))
   applyTouch()

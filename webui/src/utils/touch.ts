@@ -15,7 +15,9 @@ function read(out: string) {
   touch.linked = flag === 'LINKED'
   if (!touch.linked) return
   touch.message = 'Nothing Touch nodes detected'
-  if (edge !== undefined) Object.assign(touch, { on: on === '1', sens: Number(sens), tol: Number(tol), edge: Number(edge) })
+  // No saved settings yet means it has never been switched on
+  touch.on = on === '1'
+  if (edge !== undefined) Object.assign(touch, { sens: Number(sens), tol: Number(tol), edge: Number(edge) })
 }
 
 export async function loadTouch() {
@@ -39,7 +41,9 @@ export async function applyTouch() {
   try {
     const { errno } = await run(`apply ${Number(touch.on)} ${touch.sens} ${touch.tol} ${touch.edge}`)
     touch.message = errno === 0 ? 'Settings applied' : 'Could not apply settings'
+    return errno === 0
   } catch {
     touch.message = 'Could not apply settings'
+    return false
   }
 }
