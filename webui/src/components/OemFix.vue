@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { exec } from '@/kernelsu'
+import Icon from '@/components/md/Icon.vue'
+import Switch from '@/components/md/Switch.vue'
 
 const on = ref(false)
 const ready = ref(false)
@@ -33,17 +35,14 @@ onMounted(() => run('state'))
 </script>
 
 <template>
-  <div class="section-title">OEM unlock</div>
-  <van-cell-group inset :border="false">
-    <van-cell title="Hide OEM unlock" :label="message" center>
-      <template #right-icon>
-        <van-switch :model-value="on" size="24px" :loading="busy" :disabled="!ready"
-          @update:model-value="(v: boolean) => run(v ? 'on' : 'off')" />
-      </template>
-    </van-cell>
-  </van-cell-group>
+  <section>
+    <h2 class="section-title">OEM unlock</h2>
+    <div class="group">
+      <div class="row">
+        <Icon name="lock" />
+        <span class="grow"><span class="title">Hide OEM unlock</span><span class="sub">{{ message }}</span></span>
+        <Switch :model-value="on" label="Hide OEM unlock" :disabled="!ready || busy" @update:model-value="(v: boolean) => run(v ? 'on' : 'off')" />
+      </div>
+    </div>
+  </section>
 </template>
-
-<style scoped>
-.section-title { margin: 24px 16px 10px; font-size: 13px; font-weight: 600; color: var(--primary); }
-</style>

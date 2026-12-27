@@ -1,24 +1,22 @@
 // src/main.ts
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import Vant from 'vant'
-import 'vant/lib/index.css'
-import '@fontsource/poppins/latin-400.css'
-import '@fontsource/poppins/latin-500.css'
-import '@fontsource/poppins/latin-600.css'
-import '@fontsource/poppins/latin-700.css'
+import '@fontsource-variable/google-sans-flex/wght.css'
 import './theme.css'
 import './utils/theme'
 
 import App from './App.vue'
 import router from './router'
 import i18n from './i18n'
+import { enableEdgeToEdge } from './kernelsu'
+
+// Draw behind the status and gesture bars instead of leaving grey strips
+try { enableEdgeToEdge(true) } catch { /* browser, or a manager without this API */ }
 
 const app = createApp(App)
 
 app.use(createPinia())
 app.use(router)
-app.use(Vant)
 app.use(i18n)
 
 app.mount('#app')

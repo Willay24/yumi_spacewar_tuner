@@ -2,6 +2,8 @@
 import { ref, onMounted, nextTick, computed } from 'vue';
 import { Bridge } from '@/utils/bridge';
 import { useI18n } from 'vue-i18n';
+import AppBar from '@/components/md/AppBar.vue';
+import Icon from '@/components/md/Icon.vue';
 
 const { t } = useI18n();
 const logContent = ref('');
@@ -33,7 +35,8 @@ const formattedLog = computed(() => {
     if (!line.trim()) return '';
 
 
-    let html = line.replace(/\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]/g, match => `<span class="log-time">${match}</span>`);
+    const safe = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    let html = safe.replace(/\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]/g, match => `<span class="log-time">${match}</span>`);
     
 
     html = html.replace(/\[INFO\]/g, `<span class="log-info">[INFO]</span>`);
@@ -53,136 +56,30 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="log-viewer">
-    <van-nav-bar
-      :title="t('view_log')"
-      left-arrow
-      @click-left="$router.back()"
-      fixed
-      placeholder
-      z-index="100"
-    >
-      <template #right>
-        <van-icon name="replay" size="18" @click="fetchLog" />
-      </template>
-    </van-nav-bar>
+  <AppBar title="Logs">
+    <button type="button" class="btn tonal" :disabled="loading" @click="fetchLog"><Icon name="refresh" :size="18" />Refresh</button>
+  </AppBar>
 
-    <van-loading v-if="loading && !logContent" class="loading-center" vertical>{{ t('loading') }}</van-loading>
-
-    <div v-else class="terminal-card">
-      <div class="terminal-header">
-        <div class="mac-buttons">
-          <span class="btn close"></span>
-          <span class="btn minimize"></span>
-          <span class="btn maximize"></span>
-        </div>
-        <div class="terminal-title">{{ t('log_terminal_title', { file: 'daemon.log', shell: 'bash' }) }}</div>
-      </div>
-      
-      <div class="terminal-body" ref="terminalBody">
-        <div class="log-container" v-html="formattedLog"></div>
-      </div>
+  <main class="page">
+    <div class="card log">
+      <div class="head"><Icon name="terminal" :size="20" /><b>{{ t('view_log') }}</b><span>daemon.log</span></div>
+      <div v-if="loading && !logContent" class="empty">{{ t('loading') }}</div>
+      <div v-else ref="terminalBody" class="body" tabindex="0"><div v-html="formattedLog" /></div>
     </div>
-  </div>
+  </main>
 </template>
 
 <style scoped>
-.log-viewer {
-  min-height: 100vh;
-  
-  background-color: var(--bg);
-  padding-bottom: 20px;
-}
-
-.loading-center {
-  padding-top: 100px;
-}
-
-
-.terminal-card {
-  margin: 16px;
-  background-color: #1e1e1e; 
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  
-  height: calc(100vh - 170px); 
-}
-
-
-.terminal-header {
-  background-color: #2d2d2d;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  position: relative;
-}
-
-.mac-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-.mac-buttons .btn {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.mac-buttons .close { background-color: #ff5f56; }
-.mac-buttons .minimize { background-color: #ffbd2e; }
-.mac-buttons .maximize { background-color: #27c93f; }
-
-.terminal-title {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #999;
-  font-size: 13px;
-  font-family: sans-serif;
-  font-weight: 500;
-}
-
-
-.terminal-body {
-  flex: 1;
-  padding: 12px 16px;
-  overflow-y: auto;
-  
-  scrollbar-width: thin;
-  scrollbar-color: #555 #1e1e1e;
-}
-
-.terminal-body::-webkit-scrollbar {
-  width: 6px;
-}
-.terminal-body::-webkit-scrollbar-track {
-  background: #1e1e1e;
-}
-.terminal-body::-webkit-scrollbar-thumb {
-  background-color: #555;
-  border-radius: 10px;
-}
-
-.log-container {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.6;
-  color: #d4d4d4; 
-  word-wrap: break-word;
-  white-space: pre-wrap;
-}
-
-
-:deep(.log-empty) { color: #888; font-style: italic; }
-:deep(.log-line) { margin-bottom: 2px; }
-:deep(.log-time) { color: #6a9955;  }
-:deep(.log-info) { color: #569cd6; font-weight: bold;  }
-:deep(.log-warn) { color: #dcdcaa; font-weight: bold;  }
-:deep(.log-error) { color: #f44747; font-weight: bold;  }
-:deep(.log-tag) { color: #c586c0;  }
+.log { display: flex; flex-direction: column; gap: 12px; height: calc(100vh / var(--ui-scale, 1) - 190px - var(--sat) - var(--sab)); min-height: 240px; }
+.head { display: flex; align-items: center; gap: 8px; }
+.head .md-icon { color: var(--md-primary); }
+.head span { margin-left: auto; font-size: 12px; color: var(--md-on-surface-variant); }
+.body { flex: 1; overflow: auto; padding: 12px; border-radius: 16px; background: var(--md-surface-container-highest); font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+:deep(.log-empty) { color: var(--md-on-surface-variant); }
+:deep(.log-line) { margin-bottom: 4px; }
+:deep(.log-time) { color: var(--md-on-surface-variant); }
+:deep(.log-info) { color: var(--md-primary); font-weight: 700; }
+:deep(.log-warn) { color: var(--md-tertiary); font-weight: 700; }
+:deep(.log-error) { color: var(--md-error); font-weight: 700; }
+:deep(.log-tag) { color: var(--md-secondary); }
 </style>
