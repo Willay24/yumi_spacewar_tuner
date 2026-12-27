@@ -8,7 +8,7 @@ import { VantResolver } from '@vant/auto-import-resolver'
 export default defineConfig({
   plugins: [
     vue(),
-    // 自动导入 Vant 组件
+
     Components({
       resolvers: [VantResolver()],
     }),
@@ -18,6 +18,6 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
-  // 强制打包为相对路径，确保在 WebUI 环境下资源能加载
+
   base: './' 
 })

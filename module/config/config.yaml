@@ -1,31 +1,23 @@
-# 元数据信息
 meta:
   name: "default_config"
   author: "yuki"
   language: "en"
   loglevel: "INFO"
 
-# 主要功能开关
 function:
   CpuIdleScalingGovernor: false
   IOOptimization: true
 
-# IO 设置
 IO_Settings:
   Scheduler: "none"
   read_ahead_kb: "128"
   nomerges: "2"
   iostats: "0"
 
-# CPU 空闲设置
 CpuIdle:
   current_governor: ""
 
-# --- 性能模式 ---
-# governor: system 沿用接管前的 CPU 调速器，也可以填设备支持的名称（如 schedutil）。
-# freq_range_steps_below: 频率下限最多比目标频点低几档，0 表示单档。
 
-# 省电模式
 powersave:
   cpu_load_governor:
     governor: system
@@ -49,7 +41,6 @@ powersave:
     spike_jump_threshold: 0.35
     spike_decay: 0.30
 
-# 均衡模式
 balance:
   cpu_load_governor:
     governor: system
@@ -73,7 +64,6 @@ balance:
     spike_jump_threshold: 0.35
     spike_decay: 0.30
 
-# 性能模式
 performance:
   cpu_load_governor:
     governor: system
@@ -97,7 +87,6 @@ performance:
     spike_jump_threshold: 0.35
     spike_decay: 0.30
 
-# 极速模式
 fast:
   cpu_load_governor:
     governor: system

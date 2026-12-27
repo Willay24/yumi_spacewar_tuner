@@ -14,7 +14,7 @@ const fetchLog = async () => {
     const text = await Bridge.getDaemonLog();
     logContent.value = text || '';
     
-    // 自动滚动到底部
+
     await nextTick();
     if (terminalBody.value) {
       terminalBody.value.scrollTop = terminalBody.value.scrollHeight;
@@ -24,23 +24,23 @@ const fetchLog = async () => {
   }
 };
 
-// 使用正则对日志内容进行高亮解析
+
 const formattedLog = computed(() => {
   if (!logContent.value) return `<div class="log-empty">${t('log_empty')}</div>`;
   
   return logContent.value.split('\n').map(line => {
-    // 过滤掉空行
+
     if (!line.trim()) return '';
 
-    // 1. 高亮时间戳 [2026-02-23 02:31:07]
+
     let html = line.replace(/\[\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\]/g, match => `<span class="log-time">${match}</span>`);
     
-    // 2. 高亮日志等级 [INFO], [WARN], [ERROR]
+
     html = html.replace(/\[INFO\]/g, `<span class="log-info">[INFO]</span>`);
     html = html.replace(/\[WARN\]/g, `<span class="log-warn">[WARN]</span>`);
     html = html.replace(/\[ERROR\]/g, `<span class="log-error">[ERROR]</span>`);
     
-    // 3. 高亮模块标签 [yumi::xxx] 或 [Scheduler] 等
+
     html = html.replace(/\[(yumi[^\]]*|Scheduler|AppDetect|Screen|Boot)\]/g, match => `<span class="log-tag">${match}</span>`);
 
     return `<div class="log-line">${html}</div>`;
@@ -89,8 +89,8 @@ onMounted(() => {
 <style scoped>
 .log-viewer {
   min-height: 100vh;
-  /* 背景颜色与主页保持一致，让卡片凸显出来 */
-  background-color: #f7f8fa; 
+  
+  background-color: var(--bg);
   padding-bottom: 20px;
 }
 
@@ -98,20 +98,20 @@ onMounted(() => {
   padding-top: 100px;
 }
 
-/* 终端卡片主体 */
+
 .terminal-card {
   margin: 16px;
-  background-color: #1e1e1e; /* 终端深黑灰 */
+  background-color: #1e1e1e; 
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  /* 高度适配：屏幕高度减去导航栏和外边距 */
-  height: calc(100vh - 100px); 
+  
+  height: calc(100vh - 170px); 
 }
 
-/* 伪 Mac 窗口控制栏 */
+
 .terminal-header {
   background-color: #2d2d2d;
   height: 36px;
@@ -147,12 +147,12 @@ onMounted(() => {
   font-weight: 500;
 }
 
-/* 终端日志内容区 */
+
 .terminal-body {
   flex: 1;
   padding: 12px 16px;
   overflow-y: auto;
-  /* 定制滚动条 */
+  
   scrollbar-width: thin;
   scrollbar-color: #555 #1e1e1e;
 }
@@ -172,17 +172,17 @@ onMounted(() => {
   font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', Consolas, monospace;
   font-size: 12px;
   line-height: 1.6;
-  color: #d4d4d4; /* 默认普通文本颜色 */
+  color: #d4d4d4; 
   word-wrap: break-word;
   white-space: pre-wrap;
 }
 
-/* === 语法高亮 CSS === */
+
 :deep(.log-empty) { color: #888; font-style: italic; }
 :deep(.log-line) { margin-bottom: 2px; }
-:deep(.log-time) { color: #6a9955; /* 绿色系时间戳 */ }
-:deep(.log-info) { color: #569cd6; font-weight: bold; /* 蓝色 INFO */ }
-:deep(.log-warn) { color: #dcdcaa; font-weight: bold; /* 黄色 WARN */ }
-:deep(.log-error) { color: #f44747; font-weight: bold; /* 红色 ERROR */ }
-:deep(.log-tag) { color: #c586c0; /* 紫色模块标签 */ }
+:deep(.log-time) { color: #6a9955;  }
+:deep(.log-info) { color: #569cd6; font-weight: bold;  }
+:deep(.log-warn) { color: #dcdcaa; font-weight: bold;  }
+:deep(.log-error) { color: #f44747; font-weight: bold;  }
+:deep(.log-tag) { color: #c586c0;  }
 </style>

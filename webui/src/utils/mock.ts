@@ -56,14 +56,14 @@ export const MockBridge = {
   async saveAppRule(pkg: string, mode: string): Promise<void> { 
     await delay(200); 
     
-    // 更新或删除应用模式
+
     if (mode === '') {
       delete (mockRules.app_modes as any)[pkg];
     } else {
       (mockRules.app_modes as any)[pkg] = mode; 
     }
 
-    // 同步初始化 per_app_profiles 逻辑
+
     if (mode === 'fas') {
       if (!mockRules.fas_rules) (mockRules.fas_rules as any) = {};
       if (!mockRules.fas_rules.per_app_profiles) (mockRules.fas_rules.per_app_profiles as any) = {};

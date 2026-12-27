@@ -1,5 +1,5 @@
 export default {
-  welcome: 'Welcome to yumi scheduler',
+  welcome: 'Welcome to Spacewar-Tuner',
   daemon_running: 'Daemon is running',
   daemon_stopped: 'Daemon not running',
   current_status: 'Current Status',
@@ -54,10 +54,6 @@ export default {
   loglevel_info: 'Info',
   loglevel_debug: 'Debug',
   loglevel_trace: 'Trace',
-  lang_en: 'English',
-  lang_zh: 'Chinese',
-  lang_en_short: 'EN',
-  lang_zh_short: '中',
   cpu_governor: 'CPU governor',
   governor_system: 'Use system governor',
   freq_range_steps_below: 'Frequency steps below target',
