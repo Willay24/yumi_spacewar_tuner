@@ -8,7 +8,7 @@ import { useSchedulerStore } from '@/stores/scheduler';
 const { t } = useI18n();
 const store = useSchedulerStore();
 
-// pkg → appLabel 映射
+
 const appLabelMap = ref<Record<string, string>>({});
 const apps = ref<string[]>([]);
 const searchText = ref('');
@@ -39,20 +39,20 @@ onMounted(async () => {
   const packages = await Bridge.getInstalledApps();
   apps.value = packages;
 
-  // 批量获取应用信息，建立 pkg → label 映射
+
   try {
     const infos = getPackagesInfo(packages);
     infos.forEach(info => {
       appLabelMap.value[info.packageName] = info.appLabel;
     });
   } catch (e) {
-    // 获取失败时降级显示包名，不影响主流程
+
   }
 
   await store.initData();
 });
 
-// 用应用名或包名都能搜到
+
 const filteredApps = computed(() => {
   const q = searchText.value.toLowerCase();
   if (!q) return apps.value;
@@ -62,7 +62,7 @@ const filteredApps = computed(() => {
   );
 });
 
-// 优先显示应用名，缺失时降级为包名
+
 const getLabel = (pkg: string) => appLabelMap.value[pkg] || pkg;
 
 const openMenu = (pkg: string) => {
@@ -125,5 +125,5 @@ const onSelectAction = async (item: any) => {
 </template>
 
 <style scoped>
-.no-rule { font-size: 12px; color: #bbb; }
+.no-rule { font-size: 12px; color: var(--dim); }
 </style>

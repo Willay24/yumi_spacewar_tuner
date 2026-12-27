@@ -1,0 +1,45 @@
+import { reactive } from 'vue'
+import { exec } from '@/kernelsu'
+
+export const touch = reactive({ linked: false, scanning: false, message: 'Tap Scan to check your kernel', on: false, sens: 2, tol: 2, edge: 0 })
+
+const mock = import.meta.env.DEV || typeof window.ksu === 'undefined'
+
+async function run(args: string): Promise<{ errno: number, stdout: string }> {
+  if (mock) return { errno: 0, stdout: args === 'scan' ? 'LINKED' : '' }
+  return await exec(`sh /data/adb/modules/yumi/scripts/touch.sh ${args}`) as { errno: number, stdout: string }
+}
+
+function read(out: string) {
+  const [flag, on, sens, tol, edge] = out.trim().split(/\s+/)
+  touch.linked = flag === 'LINKED'
+  if (!touch.linked) return
+  touch.message = 'Nothing Touch nodes detected'
+  if (edge !== undefined) Object.assign(touch, { on: on === '1', sens: Number(sens), tol: Number(tol), edge: Number(edge) })
+}
+
+export async function loadTouch() {
+  try { read((await run('state')).stdout) } catch { /* stays locked */ }
+}
+
+export async function scanTouch() {
+  touch.scanning = true
+  try {
+    read((await run('scan')).stdout)
+    if (!touch.linked) touch.message = 'Not supported by this kernel'
+  } catch {
+    touch.linked = false
+    touch.message = 'Scan failed'
+  } finally {
+    touch.scanning = false
+  }
+}
+
+export async function applyTouch() {
+  try {
+    const { errno } = await run(`apply ${Number(touch.on)} ${touch.sens} ${touch.tol} ${touch.edge}`)
+    touch.message = errno === 0 ? 'Settings applied' : 'Could not apply settings'
+  } catch {
+    touch.message = 'Could not apply settings'
+  }
+}
