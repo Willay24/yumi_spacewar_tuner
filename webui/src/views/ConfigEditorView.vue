@@ -2,9 +2,9 @@
 import { ref, onMounted, h, defineComponent, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { Bridge } from '@/utils/bridge';
-// 1. 从 vant 中移除 showToast
+
 import { Collapse, CollapseItem, Cell, Switch, Icon, showConfirmDialog } from 'vant';
-// 2. 引入原生内核层的 toast
+
 import { toast } from '@/kernelsu';
 
 const { t } = useI18n();
@@ -32,10 +32,6 @@ const appModeActions = computed(() => [
   { name: t('mode_fas'), subname: t('desc_fas'), color: '#E91E63', modeKey: 'fas' },
   { name: t('delete_rule'), color: '#FF0000', isDelete: true }
 ]);
-const languageActions = computed(() => [
-  { name: t('lang_zh'), langCode: 'zh' },
-  { name: t('lang_en'), langCode: 'en' }
-]);
 const loglevelActions = computed(() => [
   { name: t('loglevel_off'), level: 'OFF' },
   { name: t('loglevel_error'), level: 'ERROR' },
@@ -47,7 +43,6 @@ const loglevelActions = computed(() => [
 
 const showModeSheet = ref(false);
 const showAppModeSheet = ref(false);
-const showLanguageSheet = ref(false);
 const showLoglevelSheet = ref(false);
 const showGovernorSheet = ref(false);
 const governorLoading = ref(false);
@@ -134,7 +129,7 @@ const loadData = async () => {
       : await Bridge.getMainConfig();
     activeNames.value = collectExpandPaths(displayedData.value, '');
   } catch (e) {
-    // 3. 替换为原生 toast
+
     toast(t('load_failed'));
   } finally {
     loading.value = false;
@@ -147,10 +142,10 @@ const saveConfig = async () => {
   try {
     if (activeTab.value === 'rules') await Bridge.saveRulesConfig(currentData.value);
     else await Bridge.saveMainConfig(currentData.value);
-    // 3. 替换为原生 toast
+
     toast(t('saved'));
   } catch (e) {
-    // 3. 替换为纯文本的原生 toast
+
     toast(t('save_failed'));
   }
 };
@@ -173,7 +168,7 @@ const handleItemClick = (fullPath: string, value: any) => {
 
   if (fullPath === 'global_mode') { showModeSheet.value = true; return; }
   if (fullPath.startsWith('app_modes/')) { showAppModeSheet.value = true; return; }
-  if (fullPath === 'meta/language') { showLanguageSheet.value = true; return; }
+  if (fullPath === 'meta/language') { return; }
   if (fullPath === 'meta/loglevel') { showLoglevelSheet.value = true; return; }
   if (isGovernorPath(fullPath)) { void openGovernorSheet(); return; }
 
@@ -226,7 +221,6 @@ const onSelectAppMode = (a: any) => {
   else currentData.value.app_modes[pkg] = a.modeKey;
   saveConfig(); showAppModeSheet.value = false;
 };
-const onSelectLanguage = (a: any) => { setDeepValue(currentData.value, 'meta/language', a.langCode); saveConfig(); showLanguageSheet.value = false; };
 const onSelectLoglevel = (a: any) => { setDeepValue(currentData.value, 'meta/loglevel', a.level); saveConfig(); showLoglevelSheet.value = false; };
 const onSelectGovernor = (action: { governor: string }) => {
   setDeepValue(currentData.value, editingKeyPath.value, action.governor);
@@ -326,7 +320,7 @@ const RecursiveItem = defineComponent({
     </van-nav-bar>
 
     <div class="tab-container">
-      <van-tabs v-model:active="activeTab" type="card" animated @change="loadData" color="#1989fa">
+      <van-tabs v-model:active="activeTab" type="card" animated @change="loadData">
         <van-tab :title="t('rules_tab')" name="rules" />
         <van-tab :title="t('config_tab')" name="config" />
       </van-tabs>
@@ -353,7 +347,6 @@ const RecursiveItem = defineComponent({
 
     <van-action-sheet v-model:show="showModeSheet" :actions="modeActions" :cancel-text="t('cancel')" @select="onSelectMode" />
     <van-action-sheet v-model:show="showAppModeSheet" :actions="appModeActions" :cancel-text="t('cancel')" @select="onSelectAppMode" />
-    <van-action-sheet v-model:show="showLanguageSheet" :actions="languageActions" :cancel-text="t('cancel')" @select="onSelectLanguage" />
     <van-action-sheet v-model:show="showLoglevelSheet" :actions="loglevelActions" :cancel-text="t('cancel')" @select="onSelectLoglevel" />
     <van-action-sheet v-model:show="showGovernorSheet" :actions="governorActions" :title="t('cpu_governor')"
       :description="governorLoading ? t('loading') : undefined" :cancel-text="t('cancel')" @select="onSelectGovernor" />
@@ -361,13 +354,13 @@ const RecursiveItem = defineComponent({
 </template>
 
 <style scoped>
-/* 样式保持不变 */
-.config-editor { min-height: 100vh; background: #f7f8fa; }
-.tab-container { padding: 12px 16px; background: #fff; margin-bottom: 8px; }
+
+.config-editor { min-height: 100vh; background: var(--bg); }
+.tab-container { padding: 12px 16px; background: var(--card); margin-bottom: 8px; }
 .loading-center { padding-top: 100px; }
 .config-content { padding: 0 12px; }
 .nested-group { margin-bottom: 4px; border-radius: 8px; overflow: hidden; }
-:deep(.van-collapse-item__content) { padding: 0 0 0 16px; background: #fafafa; }
+:deep(.van-collapse-item__content) { padding: 0 0 0 16px; background: var(--card); }
 :deep(.van-cell) { margin-bottom: 1px; border-radius: 4px; }
 .dialog-content { padding: 20px 16px; }
 .path-hint { font-size: 11px; color: #999; text-align: center; margin-bottom: 12px; }

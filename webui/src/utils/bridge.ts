@@ -55,13 +55,13 @@ const RealBridge = {
   },
 
   async getInstalledApps(): Promise<string[]> {
-    // 主方法: KernelSU 原生 bridge
+
     try {
       const apps = await listPackages('user');
       if (apps.length > 0) return apps;
-    } catch (_) { /* 尝试备用方法 */ }
+    } catch (_) {  }
 
-    // 备用方法: pm shell 命令
+
     try {
       const { errno, stdout } = await exec('pm list packages -3');
       if (errno === 0 && stdout.trim()) {
@@ -69,13 +69,13 @@ const RealBridge = {
           .map(line => line.replace(/^package:/, '').trim())
           .filter(Boolean);
       }
-    } catch (_) { /* 备用方法也失败 */ }
+    } catch (_) {  }
 
     return [];
   },
   async getAppRules(): Promise<Record<string, string>> { return (await this.getRulesConfig()).app_modes || {}; },
   
-  // ================= 修改这里 =================
+
   async saveAppRule(packageName: string, mode: string): Promise<void> {
      const rules = await this.getRulesConfig();
      if (!rules.app_modes) rules.app_modes = {};
@@ -86,15 +86,15 @@ const RealBridge = {
        rules.app_modes[packageName] = mode;
      }
 
-     // 如果设为 fas 模式，同步初始化 per_app_profiles
+
      if (mode === 'fas') {
        if (!rules.fas_rules) rules.fas_rules = {};
        if (!rules.fas_rules.per_app_profiles) rules.fas_rules.per_app_profiles = {};
        
-       // 仅在不存在时初始化，防止覆盖用户已修改的帧率配置
+
        if (!rules.fas_rules.per_app_profiles[packageName]) {
          rules.fas_rules.per_app_profiles[packageName] = {
-           target_fps: [30, 60, 90, 120], // 默认覆盖常用帧率
+           target_fps: [30, 60, 90, 120],
            fps_margin: 3.0
          };
        }

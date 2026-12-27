@@ -111,7 +111,7 @@ fn build(sh: &Shell) -> Result<()> {
     fs::create_dir_all(output_dir)?; // 确保 output 目录存在
     
     let zip_filename = format!(
-        "yumi-{}-{}-{}.zip",
+        "Spacewar-Tuner-{}-{}-{}.zip",
         data.package.version,
         cal_git_code(sh)?,
         get_date()

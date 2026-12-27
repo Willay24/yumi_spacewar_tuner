@@ -65,7 +65,8 @@ fn load_bundle(lang: &str) -> Result<FluentBundle<FluentResource, IntlLangMemoiz
 }
 
 /// 对外接口：切换语言
-pub fn load_language(lang: &str) {
+pub fn load_language(_lang: &str) {
+    let lang = "en";
     log::info!("[i18n] Request to switch language to: '{}'", lang);
     
     match load_bundle(lang) {
