@@ -4,6 +4,9 @@ import { useI18n } from 'vue-i18n';
 import { Bridge } from '@/utils/bridge';
 import { getPackagesInfo } from '@/kernelsu';
 import { useSchedulerStore } from '@/stores/scheduler';
+import AppBar from '@/components/md/AppBar.vue';
+import Icon from '@/components/md/Icon.vue';
+import Sheet from '@/components/md/Sheet.vue';
 
 const { t } = useI18n();
 const store = useSchedulerStore();
@@ -16,13 +19,12 @@ const showActionSheet = ref(false);
 const selectedPkg = ref('');
 
 const actions = computed(() => [
-  { name: t('mode_powersave'), subname: t('desc_powersave'), color: '#4CAF50', modeKey: 'powersave' },
-  { name: t('mode_balance'), subname: t('desc_balance'), color: '#2196F3', modeKey: 'balance' },
-  { name: t('mode_performance'), subname: t('desc_performance'), color: '#FF9800', modeKey: 'performance' },
-  { name: t('mode_fast'), subname: t('desc_fast'), color: '#F44336', modeKey: 'fast' },
-  { name: t('mode_fas'), subname: t('desc_fas'), color: '#E91E63', modeKey: 'fas' },
-  { name: t('delete_rule'), color: '#FF0000', isDelete: true }
+  ...['powersave', 'balance', 'performance', 'fast', 'fas'].map(modeKey => ({ name: t('mode_' + modeKey), subname: t('desc_' + modeKey), modeKey, isDelete: false })),
+  { name: t('delete_rule'), subname: '', modeKey: '', isDelete: true }
 ]);
+const onlyConfigured = ref(false);
+const configured = computed(() => apps.value.filter(pkg => store.appRules[pkg]).length);
+const noIcon = ref<Record<string, boolean>>({});
 
 const modeLabel = (modeKey: string) => {
   switch (modeKey) {
@@ -55,10 +57,9 @@ onMounted(async () => {
 
 const filteredApps = computed(() => {
   const q = searchText.value.toLowerCase();
-  if (!q) return apps.value;
   return apps.value.filter(pkg =>
-    pkg.toLowerCase().includes(q) ||
-    (appLabelMap.value[pkg] || '').toLowerCase().includes(q)
+    (!onlyConfigured.value || store.appRules[pkg]) &&
+    (!q || pkg.toLowerCase().includes(q) || (appLabelMap.value[pkg] || '').toLowerCase().includes(q))
   );
 });
 
@@ -83,47 +84,56 @@ const onSelectAction = async (item: any) => {
 </script>
 
 <template>
-  <div class="app-rules">
-    <van-nav-bar :title="t('app_management')" left-arrow @click-left="$router.back()" fixed placeholder />
+  <AppBar title="Apps" />
 
-    <van-search v-model="searchText" :placeholder="t('search_apps')" />
+  <main class="page">
+    <div class="card">
+      <h2>{{ t('app_management') }}</h2>
+      <p>{{ configured }} of {{ apps.length }} apps have their own mode</p>
+      <div class="search">
+        <Icon name="search" :size="20" />
+        <input v-model="searchText" type="search" class="field" :placeholder="t('search_apps')" :aria-label="t('search_apps')">
+      </div>
+      <div class="chips">
+        <button type="button" class="btn" :class="onlyConfigured ? 'outlined' : 'tonal'" :aria-pressed="!onlyConfigured" @click="onlyConfigured = false">All</button>
+        <button type="button" class="btn" :class="onlyConfigured ? 'tonal' : 'outlined'" :aria-pressed="onlyConfigured" @click="onlyConfigured = true">Configured</button>
+      </div>
+    </div>
 
-    <van-list>
-      <van-cell
-        v-for="pkg in filteredApps"
-        :key="pkg"
-        :title="getLabel(pkg)"
-        :label="pkg"
-        center
-        clickable
-        @click="openMenu(pkg)"
-      >
-        <template #icon>
-          <img
-            :src="`ksu://icon/${pkg}`"
-            style="width: 40px; height: 40px; margin-right: 12px; border-radius: 8px;"
-            loading="lazy"
-          />
-        </template>
-        <template #value>
-          <van-tag v-if="store.appRules[pkg]" type="primary" size="medium">
-            {{ modeLabel(store.appRules[pkg]) }}
-          </van-tag>
-          <span v-else class="no-rule">{{ t('not_configured') }}</span>
-        </template>
-      </van-cell>
-    </van-list>
+    <div v-if="filteredApps.length" class="group">
+      <button v-for="pkg in filteredApps" :key="pkg" type="button" class="row" @click="openMenu(pkg)">
+        <img v-if="!noIcon[pkg]" :src="`ksu://icon/${pkg}`" alt="" loading="lazy" class="app-icon" @error="noIcon[pkg] = true">
+        <span v-else class="app-icon letter">{{ getLabel(pkg).split('.').pop()?.[0]?.toUpperCase() }}</span>
+        <span class="grow"><span class="title">{{ getLabel(pkg) }}</span><span class="sub">{{ pkg }}</span></span>
+        <span v-if="store.appRules[pkg]" class="tag">{{ modeLabel(store.appRules[pkg]) }}</span>
+        <Icon v-else name="chevron" :size="20" />
+      </button>
+    </div>
+    <div v-else class="card empty">
+      <Icon name="apps" :size="48" />
+      <h3>No apps to show</h3>
+      <div>{{ onlyConfigured ? 'No app has its own mode yet.' : 'Nothing matches your search.' }}</div>
+    </div>
 
-    <van-action-sheet
-      v-model:show="showActionSheet"
-      :actions="actions"
-      :description="`${t('select_mode_for')} ${getLabel(selectedPkg)}`"
-      :cancel-text="t('cancel')"
-      @select="onSelectAction"
-    />
-  </div>
+    <Sheet v-model:show="showActionSheet" :title="`${t('select_mode_for')} ${getLabel(selectedPkg)}`">
+      <div class="group">
+        <button v-for="a in actions" :key="a.name" type="button" class="row" @click="onSelectAction(a)">
+          <span class="grow"><span class="title" :class="{ danger: a.isDelete }">{{ a.name }}</span><span class="sub">{{ a.subname }}</span></span>
+          <Icon v-if="a.modeKey && store.appRules[selectedPkg] === a.modeKey" name="check" />
+        </button>
+      </div>
+    </Sheet>
+  </main>
 </template>
 
 <style scoped>
-.no-rule { font-size: 12px; color: var(--dim); }
+h2 { margin: 0; font-size: 18px; }
+p { margin: 6px 0 14px; font-size: 13px; color: var(--md-on-surface-variant); }
+.search { position: relative; }
+.search .md-icon { position: absolute; left: 16px; top: 14px; color: var(--md-on-surface-variant); }
+.search .field { padding-left: 46px; }
+.chips { display: flex; gap: 8px; margin-top: 12px; }
+.app-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; }
+.letter { display: grid; place-items: center; font-weight: 700; background: var(--md-secondary-container); }
+.danger { color: var(--md-error); }
 </style>
