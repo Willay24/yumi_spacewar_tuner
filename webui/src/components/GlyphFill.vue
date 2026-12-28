@@ -3,6 +3,7 @@
 import { computed, ref } from 'vue'
 import { glyph, applyGlyph, toggleRed } from '@/utils/glyph'
 import phone from '@/assets/glyph-off.webp'
+import GlyphLight from '@/components/GlyphLight.vue'
 
 // Same order and ranges as MAP in scripts/glyph_torch.sh
 const strip = Array.from({ length: 8 }, (_, i) => ({ d: `M185 ${703 - i * 11.4}v-11`, from: 45 + i * 45, to: 90 + i * 45 }))
@@ -89,6 +90,7 @@ const knob = computed(() => {
         <circle cx="324" cy="129" r="22" opacity=".3" />
         <circle cx="324" cy="129" r="10" />
       </g>
+      <GlyphLight :fill="glyph.fill" :on="glyph.on" />
     </svg>
     <!-- Drag area covers the guide and the phone; the right side stays free for scrolling -->
     <div class="grab" @pointerdown="phoneDown" @pointermove="phoneMove" @pointerup="stop" @pointercancel="stop" />
