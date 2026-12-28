@@ -51,11 +51,6 @@ function arcDown(e: PointerEvent) {
 }
 const stop = () => { dragging.value = false }
 
-// Knob of the faint "slide to fill" guide left of the phone
-const side = computed(() => {
-  const t = glyph.fill / 100
-  return { x: -40 - 120 * t * (1 - t), y: 618 - 468 * t }
-})
 const knob = computed(() => {
   const t = glyph.fill / 100
   return { x: 20 + 260 * t, y: 42 + 110 * t * (1 - t) }
@@ -76,11 +71,12 @@ const knob = computed(() => {
 
     <svg class="phone" :class="{ off: !glyph.on }" viewBox="-110 0 590 768" aria-hidden="true"
       @pointerdown="phoneDown" @pointermove="phoneMove" @pointerup="stop" @pointercancel="stop">
+      <!-- Faint "drag to fill" guide, behind the phone -->
       <g class="hint">
-        <path d="M-40 150Q-100 384 -40 618" class="guide" />
-        <path d="M-52 128l12-14 12 14M-52 640l12 14 12-14" class="chevron" />
-        <text transform="translate(-92 384) rotate(-90)">SLIDE TO FILL</text>
-        <circle :cx="side.x" :cy="side.y" r="13" />
+        <path class="dashes" d="M28 40C5 40-6 55-6 82V200C-6 225 8 240 28 245M28 728C5 728-6 713-6 686V568C-6 543 8 528 28 523M185 190A210 210 0 0 0 185 610" />
+        <path class="dots" d="M-22 172Q-104 394-22 616" />
+        <path class="head" d="M-38 170h16v16M-38 618h16v-16" />
+        <text transform="translate(-86 394) rotate(-90)">↑ DRAG TO FILL</text>
       </g>
       <!-- Soft-edged mask: fades out the metal frame and shadow of the artwork -->
       <mask id="phone-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="370" height="768">
@@ -115,10 +111,12 @@ const knob = computed(() => {
 .fine { appearance: none; width: 36%; height: 24px; margin: 0; background: transparent; }
 .fine::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--md-on-surface-variant) var(--p), var(--md-secondary-container) var(--p)); }
 .fine::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--md-on-surface); }
-.hint { opacity: .3; fill: var(--md-on-surface); }
-.guide, .chevron { fill: none; stroke: var(--md-on-surface); stroke-width: 5; stroke-linecap: round; }
-.guide { stroke-dasharray: 0 18; }
-.hint text { font-size: 24px; letter-spacing: 4px; }
+.hint { opacity: .09; fill: var(--md-on-surface); pointer-events: none; }
+.dashes, .dots, .head { fill: none; stroke: var(--md-on-surface); stroke-linecap: round; }
+.dashes { stroke-width: 3; stroke-dasharray: 14 14; }
+.dots { stroke-width: 7; stroke-dasharray: 0 15; }
+.head { stroke-width: 5; }
+.hint text { font: 24px ui-monospace, monospace; letter-spacing: 5px; text-anchor: middle; }
 .phone { width: min(240px, 74%); align-self: center; touch-action: none; }
 .body { opacity: .65; }
 .led { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; filter: drop-shadow(0 0 3px #fff); }
