@@ -3,7 +3,6 @@ import { computed, onMounted } from 'vue'
 import { touch, loadTouch, scanTouch, applyTouch, type Profile } from '@/utils/touch'
 import Icon from '@/components/md/Icon.vue'
 import Switch from '@/components/md/Switch.vue'
-import Slider from '@/components/md/Slider.vue'
 
 const sliders = [
   { key: 'sens', name: 'Sensitivity', max: 4 },
@@ -58,12 +57,15 @@ onMounted(loadTouch)
         <Switch :model-value="touch.on" label="Enable Nothing Touch" :disabled="!touch.linked" @update:model-value="toggle" />
       </div>
       <div v-for="s in sliders" :key="s.key" class="row control">
-        <div class="head"><span class="title">{{ s.name }}</span><span class="sub">Level {{ touch[s.key] }} of {{ s.max }}</span></div>
-        <Slider v-model="touch[s.key]" :max="s.max" :label="s.name" :disabled="!tunable" @change="applyTouch" />
-        <div class="buttons">
-          <button type="button" class="btn outlined" :disabled="!tunable || touch[s.key] <= 0" :aria-label="'Lower ' + s.name" @click="step(s.key, -1, s.max)"><Icon name="remove" :size="18" />Lower</button>
-          <button type="button" class="btn outlined" :disabled="!tunable || touch[s.key] >= s.max" :aria-label="'Raise ' + s.name" @click="step(s.key, 1, s.max)"><Icon name="add" :size="18" />Higher</button>
+        <div class="bhead">
+          <span><span class="title">{{ s.name }}</span><span class="sub">Level {{ touch[s.key] }} of {{ s.max }}</span></span>
+          <div class="buttons">
+            <button type="button" class="btn outlined" :disabled="!tunable || touch[s.key] <= 0" :aria-label="'Lower ' + s.name" @click="step(s.key, -1, s.max)"><Icon name="remove" :size="18" />Lower</button>
+            <button type="button" class="btn outlined" :disabled="!tunable || touch[s.key] >= s.max" :aria-label="'Raise ' + s.name" @click="step(s.key, 1, s.max)"><Icon name="add" :size="18" />Higher</button>
+          </div>
         </div>
+        <input v-model.number="touch[s.key]" class="thin" type="range" min="0" :max="s.max" step="1" :aria-label="s.name"
+          :disabled="!tunable" :style="{ '--p': (touch[s.key] / s.max) * 100 + '%' }" @change="applyTouch">
       </div>
       <div class="row control">
         <div class="head"><span class="title">Touch Profile</span><span class="sub">{{ touch.profile === 'gaming' ? 'Game mode with the levels above' : 'Panel defaults. Pick Gaming to adjust the levels above' }}</span></div>
