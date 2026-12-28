@@ -51,11 +51,6 @@ function arcDown(e: PointerEvent) {
 }
 const stop = () => { dragging.value = false }
 
-// Knob of the faint "slide to fill" guide left of the phone
-const side = computed(() => {
-  const t = glyph.fill / 100
-  return { x: -40 - 120 * t * (1 - t), y: 618 - 468 * t }
-})
 const knob = computed(() => {
   const t = glyph.fill / 100
   return { x: 20 + 260 * t, y: 42 + 110 * t * (1 - t) }
@@ -74,13 +69,15 @@ const knob = computed(() => {
       <i class="led-dot" />Red-dot indicator<i class="mini" />
     </button>
 
-    <svg class="phone" :class="{ off: !glyph.on }" viewBox="-110 0 590 768" aria-hidden="true"
-      @pointerdown="phoneDown" @pointermove="phoneMove" @pointerup="stop" @pointercancel="stop">
+    <div class="stage">
+    <svg class="phone" :class="{ off: !glyph.on }" viewBox="-290 -60 950 905" aria-hidden="true">
+      <!-- Faint "drag to fill" guide, behind the phone -->
       <g class="hint">
-        <path d="M-40 150Q-100 384 -40 618" class="guide" />
-        <path d="M-52 128l12-14 12 14M-52 640l12 14 12-14" class="chevron" />
-        <text transform="translate(-92 384) rotate(-90)">SLIDE TO FILL</text>
-        <circle :cx="side.x" :cy="side.y" r="13" />
+        <path class="dashes" d="M-27-52C-60-52-85-25-85 10V155C-85 190-60 216-27 216M-27 585C-60 585-85 615-85 650V772C-85 808-60 835-27 835M-10 147A321 321 0 0 0-10 657" />
+        <path class="dots" d="M-128 125Q-328 407-128 690" />
+        <path class="head" d="M-148 127l20-2 3 20M-148 688l20 2 3-20" />
+        <path class="head" d="M-252 507h-28m9-9l-9 9 9 9" />
+        <text transform="translate(-260 390) rotate(-90)">DRAG TO FILL</text>
       </g>
       <!-- Soft-edged mask: fades out the metal frame and shadow of the artwork -->
       <mask id="phone-edge" maskUnits="userSpaceOnUse" x="0" y="0" width="370" height="768">
@@ -93,6 +90,9 @@ const knob = computed(() => {
         <circle cx="324" cy="129" r="10" />
       </g>
     </svg>
+    <!-- Drag area covers the guide and the phone; the right side stays free for scrolling -->
+    <div class="grab" @pointerdown="phoneDown" @pointermove="phoneMove" @pointerup="stop" @pointercancel="stop" />
+    </div>
 
     <div class="dial">
       <span><b>0%</b><small>Min</small></span>
@@ -115,11 +115,15 @@ const knob = computed(() => {
 .fine { appearance: none; width: 36%; height: 24px; margin: 0; background: transparent; }
 .fine::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--md-on-surface-variant) var(--p), var(--md-secondary-container) var(--p)); }
 .fine::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--md-on-surface); }
-.hint { opacity: .3; fill: var(--md-on-surface); }
-.guide, .chevron { fill: none; stroke: var(--md-on-surface); stroke-width: 5; stroke-linecap: round; }
-.guide { stroke-dasharray: 0 18; }
-.hint text { font-size: 24px; letter-spacing: 4px; }
-.phone { width: min(240px, 74%); align-self: center; touch-action: none; }
+.hint { opacity: .09; fill: var(--md-on-surface); pointer-events: none; }
+.dashes, .dots, .head { fill: none; stroke: var(--md-on-surface); stroke-linecap: round; }
+.dashes { stroke-width: 3; stroke-dasharray: 18 16; }
+.dots { stroke-width: 7; stroke-dasharray: 0 16; }
+.head { stroke-width: 5; }
+.hint text { font: 23px ui-monospace, monospace; letter-spacing: 2px; text-anchor: middle; }
+.stage { position: relative; }
+.phone { display: block; width: 100%; }
+.grab { position: absolute; inset: 0 auto 0 0; width: 69.5%; touch-action: none; }
 .body { opacity: .65; }
 .led { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; filter: drop-shadow(0 0 3px #fff); }
 .off .led { filter: none; }
