@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, nextTick, computed } from 'vue';
+import { ref, onMounted, onUnmounted, nextTick, computed } from 'vue';
 import { Bridge } from '@/utils/bridge';
 import { useI18n } from 'vue-i18n';
 import AppBar from '@/components/md/AppBar.vue';
@@ -50,9 +50,41 @@ const formattedLog = computed(() => {
   }).join('');
 });
 
+const touchStatus = ref('');
+let touchTimer: number | undefined;
+const touchBusy = computed(() => /^(running|capture|saving)/.test(touchStatus.value));
+const touchMessage = computed(() => {
+  const [state, ...rest] = touchStatus.value.split(' ');
+  const arg = rest.join(' ');
+  if (state === 'running') return t('touch_log_running');
+  if (state === 'capture') return t('touch_log_capture', { secs: arg });
+  if (state === 'saving') return t('touch_log_saving');
+  if (state === 'done') return t('touch_log_done', { path: arg });
+  if (state === 'failed') return t('touch_log_failed');
+  return '';
+});
+
+const pollTouchLog = async () => {
+  window.clearTimeout(touchTimer);
+  touchStatus.value = await Bridge.getTouchLogStatus();
+  if (touchBusy.value) touchTimer = window.setTimeout(pollTouchLog, 1000);
+};
+
+const collectTouchLog = async () => {
+  touchStatus.value = 'running';
+  try {
+    await Bridge.startTouchLog();
+    touchTimer = window.setTimeout(pollTouchLog, 1000);
+  } catch (e) {
+    touchStatus.value = 'failed';
+  }
+};
+
 onMounted(() => {
   fetchLog();
+  pollTouchLog();
 });
+onUnmounted(() => window.clearTimeout(touchTimer));
 </script>
 
 <template>
@@ -61,6 +93,15 @@ onMounted(() => {
   </AppBar>
 
   <main class="page">
+    <div class="card touchlog">
+      <div class="head">
+        <Icon name="terminal" :size="20" /><b>{{ t('touch_log_title') }}</b>
+        <button type="button" class="btn tonal" :disabled="touchBusy" @click="collectTouchLog">{{ t('touch_log_start') }}</button>
+      </div>
+      <p>{{ t('touch_log_hint') }}</p>
+      <p v-if="touchMessage" class="status" aria-live="polite">{{ touchMessage }}</p>
+    </div>
+
     <div class="card log">
       <div class="head"><Icon name="terminal" :size="20" /><b>{{ t('view_log') }}</b><span>daemon.log</span></div>
       <div v-if="loading && !logContent" class="empty">{{ t('loading') }}</div>
@@ -70,8 +111,12 @@ onMounted(() => {
 </template>
 
 <style scoped>
+.touchlog { margin-bottom: 12px; }
+.touchlog .head .btn { margin-left: auto; }
+.touchlog p { margin: 8px 0 0; font-size: 13px; color: var(--md-on-surface-variant); }
+.touchlog .status { color: var(--md-primary); font-weight: 700; overflow-wrap: anywhere; }
 .log { display: flex; flex-direction: column; gap: 12px; height: calc(100vh / var(--ui-scale, 1) - 190px - var(--sat) - var(--sab)); min-height: 240px; }
-.head { display: flex; align-items: center; gap: 8px; }
+.head { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
 .head .md-icon { color: var(--md-primary); }
 .head span { margin-left: auto; font-size: 12px; color: var(--md-on-surface-variant); }
 .body { flex: 1; overflow: auto; padding: 12px; border-radius: 16px; background: var(--md-surface-container-highest); font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }

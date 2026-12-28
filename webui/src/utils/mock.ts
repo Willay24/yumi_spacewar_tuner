@@ -46,6 +46,7 @@ const mockConfig = {
 const mockApps = ['com.android.chrome', 'com.tencent.mm', 'com.miHoYo.GenshinImpact'];
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 let simulatedModeTxt = "balance";
+let touchLogStart = 0;
 
 export const MockBridge = {
   async isDaemonRunning(): Promise<boolean> { await delay(100); return true; },
@@ -79,6 +80,12 @@ export const MockBridge = {
   async saveRulesConfig(config: any): Promise<void> { await delay(400); Object.assign(mockRules, config); },
   async getMainConfig(): Promise<any> { await delay(300); return JSON.parse(JSON.stringify(mockConfig)); },
   async saveMainConfig(config: any): Promise<void> { await delay(400); Object.assign(mockConfig, config); },
+  async startTouchLog(): Promise<void> { touchLogStart = Date.now(); },
+  async getTouchLogStatus(): Promise<string> {
+    if (!touchLogStart) return '';
+    const age = Date.now() - touchLogStart;
+    return age < 2000 ? 'running' : age < 8000 ? 'capture 45' : 'done /sdcard/spacewar_touch_mock.txt.gz';
+  },
   async getDaemonLog(): Promise<string> {
     await delay(300);
     return `[2026-02-23 02:31:07] [INFO] [yumi] daemon is running smoothly.\n[2026-02-23 02:48:18] [INFO] [Scheduler] Active mode: ${simulatedModeTxt}`;

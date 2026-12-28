@@ -105,6 +105,17 @@ const RealBridge = {
   },
   // ============================================
 
+  // Runs detached: the capture continues while the screen is locked
+  async startTouchLog(): Promise<void> {
+    const { errno } = await exec(`echo running > ${MODULE_BASE_PATH}/touch_log.status; nohup sh ${MODULE_BASE_PATH}/scripts/touch_log.sh >/dev/null 2>&1 &`);
+    if (errno !== 0) throw new Error('touch_log.sh');
+  },
+  async getTouchLogStatus(): Promise<string> {
+    // a busy status with no live collector means it was killed (e.g. reboot)
+    const { stdout } = await exec(`cd ${MODULE_BASE_PATH} || exit; s=$(cat touch_log.status 2>/dev/null); case $s in running|capture*|saving) kill -0 $(cat touch_log.lock/pid 2>/dev/null) 2>/dev/null || s=failed;; esac; echo "$s"`);
+    return stdout.trim();
+  },
+
   async getDaemonLog(): Promise<string> {
     try {
       const raw = await this.readFile(PATHS.DAEMON_LOG);
