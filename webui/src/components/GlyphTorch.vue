@@ -40,11 +40,5 @@ onMounted(loadGlyph)
 
 <style scoped>
 .control { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 16px; }
-.bhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-.bhead .title, .bhead .sub { display: block; }
-.buttons { display: flex; gap: 8px; }
-.thin { appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; }
-.thin::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--md-primary) var(--p), var(--md-secondary-container) var(--p)); }
-.thin::-webkit-slider-thumb { appearance: none; width: 4px; height: 20px; margin-top: -8px; border-radius: 2px; background: var(--md-primary); box-shadow: 0 0 0 4px var(--md-surface-container, transparent); }
 .locked { opacity: .42; filter: grayscale(1); }
 </style>

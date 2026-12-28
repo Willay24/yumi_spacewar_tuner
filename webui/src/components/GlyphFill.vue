@@ -115,8 +115,8 @@ const knob = computed(() => {
 .fine { appearance: none; width: 36%; height: 24px; margin: 0; background: transparent; }
 .fine::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--md-on-surface-variant) var(--p), var(--md-secondary-container) var(--p)); }
 .fine::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--md-on-surface); }
-.hint { opacity: .3; fill: var(--md-on-surface); }
-.guide, .chevron { fill: none; stroke: var(--md-on-surface); stroke-width: 5; stroke-linecap: round; }
+.hint { opacity: .25; fill: var(--md-on-surface-variant); }
+.guide, .chevron { fill: none; stroke: var(--md-on-surface-variant); stroke-width: 5; stroke-linecap: round; }
 .guide { stroke-dasharray: 0 18; }
 .hint text { font-size: 24px; letter-spacing: 4px; }
 .phone { width: min(240px, 74%); align-self: center; touch-action: none; }
