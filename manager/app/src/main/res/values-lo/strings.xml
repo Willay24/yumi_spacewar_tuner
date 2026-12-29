@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">ກ່ຽວກັບ Spacewar Tuner</string>
+    <string name="about_spacewar">ກ່ຽວກັບ Spacewar Tuner</string>
     <string name="about_source_code">ເບິ່ງລະຫັດຕົ້ນສະບັບທີ່ %1$s&lt;br/&gt;ເຂົ້າຮ່ວມຊ່ອງ %2$s ຂອງພວກເຮົາ</string>
     <string name="accent_color">ສີເນື້ອຫາຫຼັກ</string>
     <string name="all_checks_finished">ກວດສອບທັງໝົດແລ້ວ</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">ການຕັ້ງຄ່າແອັບ</string>
     <string name="appearance">ຮູບລັກ</string>
     <string name="applist_title">ລາຍຊື່ແອັບ</string>
-    <string name="azenith_version">ເວີຊັ່ນ Spacewar Tuner</string>
+    <string name="spacewar_version">ເວີຊັ່ນ Spacewar Tuner</string>
     <string name="balanced_io_scheduler">I/O Scheduler ດຸ່ນດ່ຽງ</string>
     <string name="balanced_io_scheduler_desc">Scheduler ທີ່ໃຊ້ໃນໂປຣໄຟລ໌ດຸ່ນດ່ຽງ</string>
     <string name="balanced_mali_gov">Mali GPU Governor ດຸ່ນດ່ຽງ</string>
@@ -275,7 +275,7 @@
     <string name="selinux_enforcing">ໂໝດ Enforcing</string>
     <string name="selinux_permissive">ໂໝດ Permissive</string>
     <string name="selinux_status">ສະຖານະ SELinux</string>
-    <string name="setting_up">ກຳລັງຕັ້ງຄ່າ AZenith...</string>
+    <string name="setting_up">ກຳລັງຕັ້ງຄ່າ Spacewar...</string>
     <string name="settings">ການຕັ້ງຄ່າ</string>
     <string name="sfl_latency">ຄວາມຊັກຊ້າ SurfaceFlinger</string>
     <string name="sfl_latency_desc">ປັບປຸງຕົວກຳນົດ SurfaceFlinger ເພື່ອຫຼຸດຄວາມຊັກຊ້າການສະແດງຜົນ ແລະ ເພີ່ມຄວາມໄວການຕອບສະໜອງສຳຜັດ</string>
@@ -301,7 +301,7 @@
     <string name="str_author">ຜູ້ສ້າງ</string>
     <string name="str_auto_mode">ໂໝດອັດຕະໂນມັດ</string>
     <string name="str_available_nodes">ໂນດເປົ້າໝາຍທີ່ໃຊ້ງານໄດ້ (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner ພ້ອມໃຊ້ງານແລ້ວ!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner ພ້ອມໃຊ້ງານແລ້ວ!</string>
     <string name="str_backup_configuration">ສຳຮອງການຕັ້ງຄ່າ</string>
     <string name="str_backup_content_detected_select">ກວດພົບເນື້ອຫາທີ່ສຳຮອງໄວ້, ກະລຸນາເລືອກລາຍການທີ່ຕ້ອງການກູ້ຄືນ:</string>
     <string name="str_backup_restore">ສຳຮອງ ແລະ ກູ້ຄືນ</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">ເປີດແອັບ</string>
     <string name="str_launch_compatibility_check">ເປີດການກວດສອບຄວາມເຂົ້າກັນໄດ້</string>
     <string name="str_let_s_adjust_a_few_basic_setti">ພວກເຮົາມາປັບການຕັ້ງຄ່າພື້ນຖານສອງສາມຢ່າງ</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">ກະລຸນາອະນຸຍາດສິດ Root ໃຫ້ Spacewar Tuner</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">ກະລຸນາອະນຸຍາດສິດ Root ໃຫ້ Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">ໂຫຼດໄຟລ໌ສຳຮອງທີ່ບັນທຶກໄວ້</string>
     <string name="str_logs_diagnostics">Logs ແລະ ການວິນິດໄສ</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">ເກັບກຳຂໍ້ມູນ log ລົ້ມເຫຼວ</string>
     <string name="toast_log_save_fail">ບັນທຶກ log ລົ້ມເຫຼວ</string>
     <string name="toast_log_save_success">ບັນທຶກ log ສຳເລັດ!</string>
-    <string name="toast_log_saved">ບັນທຶກ log ໄວ້ທີ່ /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">ບັນທຶກ log ໄວ້ທີ່ /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">ກຳລັງຣີສະຕາດບໍລິການ</string>
     <string name="toast_settings_reset">ຣີເຊັດການຕັ້ງຄ່າແລ້ວ</string>
     <string name="toast_update_success">ຕິດຕັ້ງອັບເດດສຳເລັດ!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">ເວີຊັ່ນ %1$s</string>
     <string name="walt_tunes">ການປັບປຸງ WALT Governor</string>
     <string name="walt_tunes_desc">ປັບປຸງຕົວກຳນົດ WALT governor ເພື່ອເພີ່ມຄວາມໄວການຕອບສະໜອງຂອງ CPU scheduling</string>
-    <string name="welcome_azenith">ຍິນດີຕ້ອນຮັບສູ່ Spacewar Tuner</string>
+    <string name="welcome_spacewar">ຍິນດີຕ້ອນຮັບສູ່ Spacewar Tuner</string>
     <string name="yes">ແມ່ນ</string>
     <string name="str_use_scroll_animation">ໃຊ້ແອນິເມຊັນເລື່ອນ</string>
     <string name="str_use_scroll_animation_summary">ເປີດໃຊ້ງານແອນິເມຊັນປັດລະຫວ່າງໜ້າ</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">ຢຸດການປັບແຕ່ງໂປຣໄຟລ໌, CPU governor ແລະ ຕົວຈັດຕາຕະລາງ I/O ຊົ່ວຄາວ</string>
     <string name="gov_settings">ການຕັ້ງຄ່າ Governor</string>
     <string name="gov_settingsdesc">ກຳນົດຄ່າ Governor ແລະ ຕົວກຳນົດເວລາ</string>
-    <string name="gov_settingsdesc2">ຕັ້ງຄ່າ CPU ແລະ GPU governors ແລະ ຕົວຈັດຕາຕະລາງ I/O ທີ່ນຳໃຊ້ກັບແຕ່ລະໂປຣໄຟລ໌ AZenith.</string>
+    <string name="gov_settingsdesc2">ຕັ້ງຄ່າ CPU ແລະ GPU governors ແລະ ຕົວຈັດຕາຕະລາງ I/O ທີ່ນຳໃຊ້ກັບແຕ່ລະໂປຣໄຟລ໌ Spacewar.</string>
     <string name="presets">ຄ່າທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ</string>
     <string name="str_bypass_need_setup">ຍັງບໍ່ໄດ້ຕັ້ງຄ່າເສັ້ນທາງການສາກແບບບາຍພາດເທື່ອ. ກະລຸນາສຳເລັດການຕັ້ງຄ່າຜ່ານການກວດສອບຄວາມເຂົ້າກັນໄດ້ກ່ອນ.</string>
     <string name="reboot_required_content">ຕົວເລືອກນີ້ຕ້ອງການການຣີສະຕາດເພື່ອໃຫ້ມີຜົນ. ສືບຕໍ່ບໍ?</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">ເປີດໃຊ້ໂດຍກົງດ້ວຍ Spacewar Tuner governor, thermalcore ແລະ ການຈັດຕາຕະລາງ FPSGO</string>
     <string name="gamespace_boost_title">ເລັ່ງເກມ Spacewar Tuner</string>
     <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
-    <string name="launch_azenith_space">ເປີດ Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">ເປີດ Spacewar Tuner Space ເພື່ອໃຊ້ສູນລວມເກມແບບຄອນໂຊລ, ໂປຣໄຟລ໌ດ່ວນ ແລະ ການຄວບຄຸມຜ່ານຈອຍເກມ.</string>
+    <string name="launch_spacewar_space">ເປີດ Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">ເປີດ Spacewar Tuner Space ເພື່ອໃຊ້ສູນລວມເກມແບບຄອນໂຊລ, ໂປຣໄຟລ໌ດ່ວນ ແລະ ການຄວບຄຸມຜ່ານຈອຍເກມ.</string>
     <string name="gamespace_hint_select">ເລືອກ</string>
     <string name="gamespace_hint_play">ຫຼິ້ນ</string>
     <string name="gamespace_hint_open">ເປີດ</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">ລັອກ daemon ໃນໂໝດເຮັດວຽກແທນການຢຸດຊົ່ວຄາວເມື່ອໜ້າຈໍດັບ</string>
     <string name="gamespace_settings_haptic_desc">ການສັ່ນຕອບສະໜອງເມື່ອແຕະ ແລະ ສະຫຼັບປຸ່ມຕ່າງໆ</string>
     <string name="gamespace_settings_toast_desc">ສະແດງຂໍ້ຄວາມແຈ້ງເຕືອນສັ້ນໆເມື່ອສະຫຼັບໂປຣໄຟລ໌ ແລະ ສະຖານະ</string>
-    <string name="gamespace_settings_verbose_log_desc">ຂຽນຂໍ້ມູນວິນິດໄສດີບັກແບບລະອຽດໄປທີ່ /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">ຂຽນຂໍ້ມູນວິນິດໄສດີບັກແບບລະອຽດໄປທີ່ /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">ສະແດງໄອຄອນແອັບ Spacewar Tuner ໃນໜ້າຈໍຫຼັກ</string>
     <string name="gamespace_restart_failed">ເລີ່ມໃໝ່ບໍ່ສຳເລັດ</string>
     <string name="gamespace_saving">ກຳລັງບັນທຶກ…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">ການຕັ້ງຄ່າແອັບ</string>
     <string name="gamespace_app_configuration_desc">ການປັບແຕ່ງປະສິດທິພາບ, ການສະແດງຜົນ ແລະ ການເຣນເດີສະເພາະແອັບ</string>
     <string name="gamespace_reset_overrides">ຣີເຊັດການປັບແຕ່ງສະເພາະ</string>
-    <string name="gamespace_azenith_service">ບໍລິການ Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">ບໍລິການ Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">ການເຊື່ອມຕໍ່ໂປຣໄຟລ໌ທີ່ໃຊ້ງານ</string>
     <string name="cd_crosshair_dot">ຊັ້ນຈຸດກາງ</string>
     <string name="cd_crosshair_cross">ຊັ້ນເສັ້ນຕັດ</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">ບັນທຶກໜ້າຈໍ</string>
     <string name="screenrec_recording_timer">ກຳລັງບັນທຶກ • %1$s</string>
     <string name="screenrec_recording_in_progress">ກຳລັງບັນທຶກຢູ່</string>
-    <string name="screenrec_saved_location">ບັນທຶກໄປທີ່ Movies/AZenith ແລ້ວ</string>
+    <string name="screenrec_saved_location">ບັນທຶກໄປທີ່ Movies/Spacewar ແລ້ວ</string>
     <string name="screenrec_audio_internal">ພາຍໃນເຄື່ອງ</string>
     <string name="screenrec_audio_mic">ໄມໂຄຣໂຟນ</string>
     <string name="screenrec_audio_both">ພາຍໃນ + ໄມໂຄຣໂຟນ</string>

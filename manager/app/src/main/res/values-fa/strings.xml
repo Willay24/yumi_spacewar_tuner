@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">درباره Spacewar Tuner</string>
+    <string name="about_spacewar">درباره Spacewar Tuner</string>
     <string name="about_source_code">مشاهده کد منبع در %1$s&lt;br/&gt;به کانال %2$s ما بپیوندید</string>
     <string name="accent_color">رنگ تاکیدی</string>
     <string name="all_checks_finished">همه بررسی‌ها به پایان رسید</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">تنظیمات برنامه</string>
     <string name="appearance">ظاهر</string>
     <string name="applist_title">لیست برنامه‌ها</string>
-    <string name="azenith_version">نسخه Spacewar Tuner</string>
+    <string name="spacewar_version">نسخه Spacewar Tuner</string>
     <string name="balanced_io_scheduler">زمان‌بند I/O متوازن</string>
     <string name="balanced_io_scheduler_desc">زمان‌بند مورد استفاده در پیکربندی متوازن</string>
     <string name="balanced_mali_gov">Governor Mali متوازن</string>
@@ -166,7 +166,7 @@
     <string name="label_recommended">توصیه شده</string>
     <string name="label_system">سیستم</string>
     <string name="learn_more">بیشتر بدانید</string>
-    <string name="learn_more_desc">مستندات، کد منبع، تاریخچه تغییرات و توضیح اصول بنیادی AZenith. نحوه پیاده‌سازی ویژگی‌ها و روش‌های سفارشی‌سازی ایمن را بیاموزید</string>
+    <string name="learn_more_desc">مستندات، کد منبع، تاریخچه تغییرات و توضیح اصول بنیادی Spacewar. نحوه پیاده‌سازی ویژگی‌ها و روش‌های سفارشی‌سازی ایمن را بیاموزید</string>
     <string name="lets_go">شروع کنید</string>
     <string name="master_switch">سوئیچ اصلی</string>
     <string name="master_switch_desc">اجازه به Spacewar Tuner برای پیکربندی این برنامه</string>
@@ -275,7 +275,7 @@
     <string name="selinux_enforcing">حالت اجباری</string>
     <string name="selinux_permissive">حالت مجاز</string>
     <string name="selinux_status">وضعیت SELinux</string>
-    <string name="setting_up">در حال تنظیم AZenith...</string>
+    <string name="setting_up">در حال تنظیم Spacewar...</string>
     <string name="settings">تنظیمات</string>
     <string name="sfl_latency">تأخیر SurfaceFlinger</string>
     <string name="sfl_latency_desc">بهینه‌سازی پارامترهای SurfaceFlinger برای کاهش تأخیر نمایش و بهبود سرعت پاسخگویی لمسی</string>
@@ -301,7 +301,7 @@
     <string name="str_author">نویسنده</string>
     <string name="str_auto_mode">حالت خودکار</string>
     <string name="str_available_nodes">گره‌های هدف موجود (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner آماده است!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner آماده است!</string>
     <string name="str_backup_configuration">پشتیبان‌گیری از پیکربندی</string>
     <string name="str_backup_content_detected_select">محتوای پشتیبان شناسایی شد، لطفاً مواردی را که می‌خواهید بازیابی کنید انتخاب کنید:</string>
     <string name="str_backup_restore">پشتیبان و بازیابی</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">اجرای برنامه</string>
     <string name="str_launch_compatibility_check">اجرای بررسی سازگاری</string>
     <string name="str_let_s_adjust_a_few_basic_setti">بیایید چند تنظیمات پایه را تنظیم کنیم</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">لطفاً به Spacewar Tuner دسترسی روت بدهید</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">لطفاً به Spacewar Tuner دسترسی روت بدهید</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">بارگیری یک فایل پشتیبان قبلاً ذخیره شده</string>
     <string name="str_logs_diagnostics">لاگ‌ها و تشخیص</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">جمع‌آوری لاگ ناموفق بود</string>
     <string name="toast_log_save_fail">ذخیره لاگ ناموفق بود</string>
     <string name="toast_log_save_success">لاگ با موفقیت ذخیره شد!</string>
-    <string name="toast_log_saved">لاگ در /sdcard/AZenith.log ذخیره شد</string>
+    <string name="toast_log_saved">لاگ در /sdcard/Spacewar.log ذخیره شد</string>
     <string name="toast_restarting_service">در حال راه‌اندازی مجدد سرویس</string>
     <string name="toast_settings_reset">تنظیمات بازنشانی شد</string>
     <string name="toast_update_success">به‌روزرسانی با موفقیت نصب شد!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">نسخه %1$s</string>
     <string name="walt_tunes">بهینه‌سازی Governor WALT</string>
     <string name="walt_tunes_desc">بهینه‌سازی پارامترهای Governor WALT برای بهبود سرعت پاسخگویی زمان‌بندی CPU</string>
-    <string name="welcome_azenith">به Spacewar Tuner خوش آمدید</string>
+    <string name="welcome_spacewar">به Spacewar Tuner خوش آمدید</string>
     <string name="yes">بله</string>
     <string name="str_use_scroll_animation">استفاده از پویانمایی پیمایش</string>
     <string name="str_use_scroll_animation_summary">فعال‌سازی پویانمایی کشیدن بین صفحات</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">توقف موقت بهینه‌سازی‌های پروفایل، گاورنر CPU و بازنویسی‌های زمان‌بند I/O</string>
     <string name="gov_settings">تنظیمات گاورنر</string>
     <string name="gov_settingsdesc">پیکربندی گاورنر و زمان‌بندها</string>
-    <string name="gov_settingsdesc2">پیکربندی گاورنرهای CPU و GPU و زمان‌بندهای I/O اعمال‌شده برای هر پروفایل AZenith.</string>
+    <string name="gov_settingsdesc2">پیکربندی گاورنرهای CPU و GPU و زمان‌بندهای I/O اعمال‌شده برای هر پروفایل Spacewar.</string>
     <string name="presets">پیش‌تنظیم‌ها</string>
     <string name="str_bypass_need_setup">مسیر شارژ مستقیم هنوز تنظیم نشده است. لطفاً ابتدا راه‌اندازی را از طریق بررسی سازگاری تکمیل کنید.</string>
     <string name="reboot_required_content">برای اعمال این گزینه به راه‌اندازی مجدد نیاز است. ادامه می‌دهید؟</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">اجرای مستقیم با گاورنر Spacewar Tuner، thermalcore و زمان‌بندی FPSGO</string>
     <string name="gamespace_boost_title">تقویت بازی Spacewar Tuner</string>
     <string name="gamespace_engine_store">موتور Spacewar Tuner</string>
-    <string name="launch_azenith_space">اجرای Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">اجرای Spacewar Tuner Space برای هاب بازی به سبک کنسول، پروفایل‌های سریع و کنترل‌های ویژه دسته بازی.</string>
+    <string name="launch_spacewar_space">اجرای Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">اجرای Spacewar Tuner Space برای هاب بازی به سبک کنسول، پروفایل‌های سریع و کنترل‌های ویژه دسته بازی.</string>
     <string name="gamespace_hint_select">انتخاب</string>
     <string name="gamespace_hint_play">اجرا</string>
     <string name="gamespace_hint_open">باز کردن</string>
@@ -635,7 +635,7 @@
     <string name="gamespace_tuned">فعال</string>
     <string name="gamespace_untuned">غیرفعال</string>
     <string name="gamespace_exit_title">خروج از Game Space؟</string>
-    <string name="gamespace_exit_desc">بستن پوسته Game Space و بازگشت به Spacewar Tuner، یا بستن کامل AZenith.</string>
+    <string name="gamespace_exit_desc">بستن پوسته Game Space و بازگشت به Spacewar Tuner، یا بستن کامل Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">خروج از Game Space</string>
     <string name="gamespace_exit_shell_subtitle">بازگشت به نمای استاندارد برنامه</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">قفل کردن دیمن در حالت فعال به‌جای توقف هنگام خاموش بودن صفحه</string>
     <string name="gamespace_settings_haptic_desc">بازخورد لمسی ضربه‌ای هنگام ضربه و تغییر کلیدهای تعاملی</string>
     <string name="gamespace_settings_toast_desc">نمایش اعلان‌های کوتاه هنگام تغییر پروفایل و وضعیت</string>
-    <string name="gamespace_settings_verbose_log_desc">نوشتن گزارش‌های گسترده اشکال‌زدایی در /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">نوشتن گزارش‌های گسترده اشکال‌زدایی در /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">نمایش آیکون لانچر Spacewar Tuner در صفحه اصلی</string>
     <string name="gamespace_restart_failed">راه‌اندازی مجدد ناموفق بود</string>
     <string name="gamespace_saving">در حال ذخیره…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">پیکربندی برنامه</string>
     <string name="gamespace_app_configuration_desc">بازنویسی‌های عملکرد، نمایشگر و رندرینگ برای هر برنامه</string>
     <string name="gamespace_reset_overrides">بازنشانی بازنویسی‌ها</string>
-    <string name="gamespace_azenith_service">سرویس Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">سرویس Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">قلاب‌های پروفایل فعال</string>
     <string name="cd_crosshair_dot">لایه نقطه مرکزی</string>
     <string name="cd_crosshair_cross">لایه خطوط متقاطع</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">ضبط صفحه</string>
     <string name="screenrec_recording_timer">در حال ضبط • %1$s</string>
     <string name="screenrec_recording_in_progress">ضبط در حال انجام است</string>
-    <string name="screenrec_saved_location">در Movies/AZenith ذخیره شد</string>
+    <string name="screenrec_saved_location">در Movies/Spacewar ذخیره شد</string>
     <string name="screenrec_audio_internal">داخلی</string>
     <string name="screenrec_audio_mic">میکروفون</string>
     <string name="screenrec_audio_both">داخلی + میکروفون</string>

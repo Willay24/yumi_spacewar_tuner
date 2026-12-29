@@ -17,8 +17,8 @@
 #
 
 readonly MODDIR="${0%/*}"
-readonly MODULE_CONFIG="/data/adb/.config/AZenith"
-LOCK_FILE="/dev/.azenithSingleInstance"
+readonly MODULE_CONFIG="/data/adb/.config/Spacewar"
+LOCK_FILE="/dev/.spacewarSingleInstance"
 
 # Single Instance Lock
 # Ksu in Metamodule mode, post-fs-data runs twice within the same boot.
@@ -45,26 +45,26 @@ echo "$now_ts" > "$LOCK_FILE"
 # KSU Run Stop in Emulated Soft Reboot, but our daemon is running as detached process, making ksu failed to kill the daemon
 # So we have to kill it here before anti-bootloop or module.prop updates run.
 # Clear old process
-for p in $(/system/bin/toybox pidof sys.azenith-service); do
+for p in $(/system/bin/toybox pidof sys.spacewar-service); do
     kill -TERM "$p" 2>/dev/null
 done
-for p in $(/system/bin/toybox pidof sys.azenith-appmonitoring); do
+for p in $(/system/bin/toybox pidof sys.spacewar-appmonitoring); do
     kill -TERM "$p" 2>/dev/null
 done
 
 # Wait briefly for old processes to exit before continuing
 wait_i=0
 while [ "$wait_i" -lt 20 ]; do
-    svc_pids=$(/system/bin/toybox pidof sys.azenith-service 2>/dev/null)
-    mon_pids=$(/system/bin/toybox pidof sys.azenith-appmonitoring 2>/dev/null)
+    svc_pids=$(/system/bin/toybox pidof sys.spacewar-service 2>/dev/null)
+    mon_pids=$(/system/bin/toybox pidof sys.spacewar-appmonitoring 2>/dev/null)
     [ -z "$svc_pids" ] && [ -z "$mon_pids" ] && break
     sleep 0.1
     wait_i=$((wait_i + 1))
 done
-for p in $(/system/bin/toybox pidof sys.azenith-service 2>/dev/null); do
+for p in $(/system/bin/toybox pidof sys.spacewar-service 2>/dev/null); do
     kill -KILL "$p" 2>/dev/null
 done
-for p in $(/system/bin/toybox pidof sys.azenith-appmonitoring 2>/dev/null); do
+for p in $(/system/bin/toybox pidof sys.spacewar-appmonitoring 2>/dev/null); do
     kill -KILL "$p" 2>/dev/null
 done
 
@@ -79,10 +79,10 @@ BOOTCOUNT=0
 
 BOOTCOUNT=$(( BOOTCOUNT + 1))
 
-if [ ! -f "/data/adb/modules/AZenith/explicit_I_want_a_bootloop" ] && [ "$BOOTCOUNT" -gt 2 ]; then
+if [ ! -f "/data/adb/modules/Spacewar/explicit_I_want_a_bootloop" ] && [ "$BOOTCOUNT" -gt 2 ]; then
     touch "$MODDIR/disable"
     rm -f "$MODDIR/count.sh"
-    rm -f /data/adb/service.d/.azenith_cleanup.sh
+    rm -f /data/adb/service.d/.spacewar_cleanup.sh
     string="description=anti-bootloop triggered. module disabled. enable to activate."
     sed -i "s/^description=.*/$string/g" "$MODDIR/module.prop"
     exit 1

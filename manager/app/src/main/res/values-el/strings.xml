@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Σχετικά με το Spacewar Tuner</string>
+    <string name="about_spacewar">Σχετικά με το Spacewar Tuner</string>
     <string name="about_source_code">Δείτε τον πηγαίο κώδικα στο %1$s&lt;br/&gt;Εγγραφείτε στο κανάλι μας %2$s</string>
     <string name="accent_color">Χρώμα έμφασης</string>
     <string name="all_checks_finished">Όλοι οι έλεγχοι ολοκληρώθηκαν</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Ρυθμίσεις εφαρμογής</string>
     <string name="appearance">Εμφάνιση</string>
     <string name="applist_title">Λίστα εφαρμογών</string>
-    <string name="azenith_version">Έκδοση Spacewar Tuner</string>
+    <string name="spacewar_version">Έκδοση Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Ισορροπημένος χρονοπρογραμματιστής I/O</string>
     <string name="balanced_io_scheduler_desc">Χρονοπρογραμματιστής που χρησιμοποιείται στο ισορροπημένο προφίλ</string>
     <string name="balanced_mali_gov">Ισορροπημένος ρυθμιστής Mali GPU</string>
@@ -167,7 +167,7 @@
     <string name="label_recommended">Προτεινόμενο</string>
     <string name="label_system">Σύστημα</string>
     <string name="learn_more">Μάθετε περισσότερα</string>
-    <string name="learn_more_desc">Έγγραφα, πηγαίος κώδικας, αρχείο αλλαγών και επεξήγηση βασικών αρχών AZenith. Μάθετε πώς υλοποιούνται οι λειτουργίες και πώς να προσαρμόζετε με ασφάλεια.</string>
+    <string name="learn_more_desc">Έγγραφα, πηγαίος κώδικας, αρχείο αλλαγών και επεξήγηση βασικών αρχών Spacewar. Μάθετε πώς υλοποιούνται οι λειτουργίες και πώς να προσαρμόζετε με ασφάλεια.</string>
     <string name="lets_go">Ας ξεκινήσουμε</string>
     <string name="master_switch">Γενικός διακόπτης</string>
     <string name="master_switch_desc">Να επιτρέπεται στο Spacewar Tuner να ρυθμίζει αυτήν την εφαρμογή</string>
@@ -302,14 +302,14 @@
     <string name="str_author">Συγγραφέας</string>
     <string name="str_auto_mode">Αυτόματη λειτουργία</string>
     <string name="str_available_nodes">Διαθέσιμοι κόμβοι στόχοι (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Το Spacewar Tuner είναι έτοιμο!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Το Spacewar Tuner είναι έτοιμο!</string>
     <string name="str_backup_configuration">Δημιουργία αντιγράφου ασφαλείας διαμόρφωσης</string>
     <string name="str_backup_content_detected_select">Ανιχνεύθηκε περιεχόμενο αντιγράφου ασφαλείας. Επιλέξτε στοιχεία προς επαναφορά:</string>
     <string name="str_backup_restore">Αντίγραφο ασφαλείας και επαναφορά</string>
     <string name="str_banner_updated">Η εικόνα ενημερώθηκε</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Ημερομηνία κατασκευής</string>
-    <string name="str_by_using_per_app_refresh_rate">Ενεργοποιώντας τον ρυθμό ανανέωσης ανά εφαρμογή, ο ρυθμός ανανέωσης οθόνης ελέγχεται πλήρως από το AZenith.</string>
+    <string name="str_by_using_per_app_refresh_rate">Ενεργοποιώντας τον ρυθμό ανανέωσης ανά εφαρμογή, ο ρυθμός ανανέωσης οθόνης ελέγχεται πλήρως από το Spacewar.</string>
     <string name="str_changelog">Αρχείο αλλαγών</string>
     <string name="str_channel">Κανάλι</string>
     <string name="str_check_environment">Έλεγχος περιβάλλοντος λειτουργίας</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Εκκίνηση εφαρμογής</string>
     <string name="str_launch_compatibility_check">Εκκίνηση ελέγχου συμβατότητας</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Ας ρυθμίσουμε μερικές βασικές παραμέτρους</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Παρακαλώ χορηγήστε πρόσβαση Root στο Spacewar Tuner</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Παρακαλώ χορηγήστε πρόσβαση Root στο Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Φόρτωση αποθηκευμένου αντιγράφου ασφαλείας</string>
     <string name="str_logs_diagnostics">Καταγραφή και διαγνωστικά</string>
@@ -405,20 +405,20 @@
     <string name="toast_log_gather_fail">Αποτυχία συλλογής καταγραφών</string>
     <string name="toast_log_save_fail">Αποτυχία αποθήκευσης καταγραφών</string>
     <string name="toast_log_save_success">Οι καταγραφές αποθηκεύτηκαν επιτυχώς!</string>
-    <string name="toast_log_saved">Οι καταγραφές αποθηκεύτηκαν στο /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Οι καταγραφές αποθηκεύτηκαν στο /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Επανεκκίνηση υπηρεσίας</string>
     <string name="toast_settings_reset">Οι ρυθμίσεις επαναφέρθηκαν</string>
     <string name="toast_update_success">Η ενημέρωση εγκαταστάθηκε επιτυχώς!</string>
     <string name="trim_filesystem">Βελτιστοποίηση συστήματος αρχείων (Trim)</string>
     <string name="trim_filesystem_desc">Ανασυλλογή αχρησιμοποίητων μπλοκ flash στο διαμέρισμα συστήματος για βελτίωση απόδοσης I/O</string>
     <string name="uninstall">Απεγκατάσταση</string>
-    <string name="uninstall_confirm_content">Η απεγκατάσταση της μονάδας θα διαγράψει όλα τα αρχεία AZenith. Απαιτείται επανεκκίνηση συσκευής. Θέλετε να συνεχίσετε;</string>
+    <string name="uninstall_confirm_content">Η απεγκατάσταση της μονάδας θα διαγράψει όλα τα αρχεία Spacewar. Απαιτείται επανεκκίνηση συσκευής. Θέλετε να συνεχίσετε;</string>
     <string name="unknown_app">Άγνωστη εφαρμογή</string>
     <string name="unknown_package">Άγνωστο πακέτο</string>
     <string name="version_format">Έκδοση %1$s</string>
     <string name="walt_tunes">Βελτιστοποίηση ρυθμιστή WALT</string>
     <string name="walt_tunes_desc">Βελτιστοποίηση παραμέτρων ρυθμιστή WALT για βελτίωση απόκρισης χρονοπρογραμματισμού CPU</string>
-    <string name="welcome_azenith">Καλώς ορίσατε στο Spacewar Tuner</string>
+    <string name="welcome_spacewar">Καλώς ορίσατε στο Spacewar Tuner</string>
     <string name="yes">Ναι</string>
     <string name="str_use_scroll_animation">Χρήση κινούμενης εικόνας κύλισης</string>
     <string name="str_use_scroll_animation_summary">Ενεργοποίηση κίνησης σάρωσης μεταξύ σελίδων</string>
@@ -426,7 +426,7 @@
     <string name="disable_tweak_desc">Παύση βελτιστοποιήσεων προφίλ, ρυθμιστή CPU και χρονοπρογραμματιστή I/O</string>
     <string name="gov_settings">Ρυθμίσεις ρυθμιστή</string>
     <string name="gov_settingsdesc">Διαμόρφωση ρυθμιστή και προγραμματιστών</string>
-    <string name="gov_settingsdesc2">Ρυθμίστε τους ρυθμιστές CPU/GPU και τους χρονοπρογραμματιστές I/O για κάθε προφίλ AZenith.</string>
+    <string name="gov_settingsdesc2">Ρυθμίστε τους ρυθμιστές CPU/GPU και τους χρονοπρογραμματιστές I/O για κάθε προφίλ Spacewar.</string>
     <string name="presets">Προεπιλογές</string>
     <string name="str_bypass_need_setup">Η διαδρομή παράκαμψης φόρτισης δεν έχει ρυθμιστεί ακόμα. Ολοκληρώστε πρώτα τη ρύθμιση μέσω του Ελέγχου συμβατότητας.</string>
     <string name="reboot_required_content">Αυτή η επιλογή απαιτεί επανεκκίνηση για να εφαρμοστεί. Συνέχεια;</string>
@@ -615,8 +615,8 @@
     <string name="gamespace_boost_desc">Άμεση εκκίνηση με ρυθμιστή Spacewar Tuner, thermalcore και χρονοπρογραμματισμό FPSGO</string>
     <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
     <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
-    <string name="launch_azenith_space">Εκκίνηση Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Εκκινήστε το Spacewar Tuner Space για ένα κέντρο παιχνιδιών τύπου κονσόλας, γρήγορα προφίλ και έλεγχο με χειριστήριο.</string>
+    <string name="launch_spacewar_space">Εκκίνηση Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Εκκινήστε το Spacewar Tuner Space για ένα κέντρο παιχνιδιών τύπου κονσόλας, γρήγορα προφίλ και έλεγχο με χειριστήριο.</string>
     <string name="gamespace_hint_select">Επιλογή</string>
     <string name="gamespace_hint_play">Παίξε</string>
     <string name="gamespace_hint_open">Άνοιγμα</string>
@@ -636,7 +636,7 @@
     <string name="gamespace_tuned">Ενεργό</string>
     <string name="gamespace_untuned">Ανενεργό</string>
     <string name="gamespace_exit_title">Έξοδος από το Game Space;</string>
-    <string name="gamespace_exit_desc">Κλείσιμο του περιβάλλοντος Game Space και επιστροφή στο Spacewar Tuner, ή κλείσιμο και του AZenith.</string>
+    <string name="gamespace_exit_desc">Κλείσιμο του περιβάλλοντος Game Space και επιστροφή στο Spacewar Tuner, ή κλείσιμο και του Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Έξοδος από το Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Επιστροφή στην τυπική προβολή</string>
@@ -902,7 +902,7 @@
     <string name="gamespace_settings_auto_mode_desc">Κλείδωμα δαίμονα σε ενεργή λειτουργία αντί παύσης με κλειστή οθόνη</string>
     <string name="gamespace_settings_haptic_desc">Απτική ανάδραση σε πατήματα και διακόπτες</string>
     <string name="gamespace_settings_toast_desc">Σύντομες ειδοποιήσεις κατά την αλλαγή προφίλ και κατάστασης</string>
-    <string name="gamespace_settings_verbose_log_desc">Εγγραφή εκτεταμένων διαγνωστικών στο /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Εγγραφή εκτεταμένων διαγνωστικών στο /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Εμφάνιση εικονιδίου Spacewar Tuner στην αρχική οθόνη</string>
     <string name="gamespace_restart_failed">Αποτυχία επανεκκίνησης</string>
     <string name="gamespace_saving">Αποθήκευση…</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Διαμόρφωση εφαρμογής</string>
     <string name="gamespace_app_configuration_desc">Παρακάμψεις απόδοσης, οθόνης και απόδοσης γραφικών ανά εφαρμογή</string>
     <string name="gamespace_reset_overrides">Επαναφορά παρακάμψεων</string>
-    <string name="gamespace_azenith_service">Υπηρεσία Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">Υπηρεσία Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Ενεργά άγκιστρα προφίλ</string>
     <string name="cd_crosshair_dot">Επίπεδο κεντρικής κουκκίδας</string>
     <string name="cd_crosshair_cross">Επίπεδο σταυρωτών γραμμών</string>
@@ -1273,7 +1273,7 @@
     <string name="screenrec_widget_title">Εγγραφή οθόνης</string>
     <string name="screenrec_recording_timer">Εγγραφή • %1$s</string>
     <string name="screenrec_recording_in_progress">Εγγραφή σε εξέλιξη</string>
-    <string name="screenrec_saved_location">Αποθηκεύτηκε στο Movies/AZenith</string>
+    <string name="screenrec_saved_location">Αποθηκεύτηκε στο Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Εσωτερικός</string>
     <string name="screenrec_audio_mic">Μικρόφωνο</string>
     <string name="screenrec_audio_both">Εσωτερικός + Μικρόφωνο</string>

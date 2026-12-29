@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Spacewar Tuner ගැන</string>
+    <string name="about_spacewar">Spacewar Tuner ගැන</string>
     <string name="about_source_code">%1$s හි මූලාශ්‍ර කේතය බලන්න&lt;br/&gt;අපගේ %2$s නාලිකාවට සම්බන්ධ වන්න</string>
     <string name="accent_color">තේමා වර්ණය</string>
     <string name="all_checks_finished">සියලුම පරීක්ෂණ අවසන්</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">යෙදුම් සැකසුම්</string>
     <string name="appearance">පෙනුම</string>
     <string name="applist_title">යෙදුම් ලැයිස්තුව</string>
-    <string name="azenith_version">Spacewar Tuner අනුවාදය</string>
+    <string name="spacewar_version">Spacewar Tuner අනුවාදය</string>
     <string name="balanced_io_scheduler">සමතුලිත I/O උපලේඛකය</string>
     <string name="balanced_io_scheduler_desc">සමතුලිත වින්‍යාසයේ භාවිතා කරන උපලේඛකය</string>
     <string name="balanced_mali_gov">සමතුලිත Mali GPU නියාමකය</string>
@@ -301,7 +301,7 @@
     <string name="str_author">කතෘ</string>
     <string name="str_auto_mode">ස්වයංක්‍රීය ප්‍රකාරය</string>
     <string name="str_available_nodes">පවතින ඉලක්ක නෝඩ (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner සූදානම්!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner සූදානම්!</string>
     <string name="str_backup_configuration">වින්‍යාසය උපස්ථ කරන්න</string>
     <string name="str_backup_content_detected_select">උපස්ථ අන්තර්ගතය හමු විය, ප්‍රතිස්ථාපනය කළ යුතු අයිතම තෝරන්න:</string>
     <string name="str_backup_restore">උපස්ථ සහ ප්‍රතිස්ථාපනය</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">යෙදුම ආරම්භ කරන්න</string>
     <string name="str_launch_compatibility_check">ගැළපුම් පරීක්ෂාව ආරම්භ කරන්න</string>
     <string name="str_let_s_adjust_a_few_basic_setti">අපි මූලික සැකසුම් කිහිපයක් සකස් කරමු</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">කරුණාකර Spacewar Tuner වෙත Root ප්‍රවේශය ලබා දෙන්න</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">කරුණාකර Spacewar Tuner වෙත Root ප්‍රවේශය ලබා දෙන්න</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">සුරකින ලද උපස්ථ ගොනුවක් පූරණය කරන්න</string>
     <string name="str_logs_diagnostics">ලොග් සහ රෝග විනිශ්චය</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">ලොග් එකතු කිරීම අසමත් විය</string>
     <string name="toast_log_save_fail">ලොග් සුරැකීම අසමත් විය</string>
     <string name="toast_log_save_success">ලොග් සාර්ථකව සුරකින ලදී!</string>
-    <string name="toast_log_saved">ලොග් /sdcard/AZenith.log වෙත සුරකින ලදී</string>
+    <string name="toast_log_saved">ලොග් /sdcard/Spacewar.log වෙත සුරකින ලදී</string>
     <string name="toast_restarting_service">සේවාව නැවත ආරම්භ කරමින්</string>
     <string name="toast_settings_reset">සැකසුම් යළි සකසන ලදී</string>
     <string name="toast_update_success">යාවත්කාලීනය සාර්ථකව ස්ථාපනය කර ඇත!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">අනුවාදය %1$s</string>
     <string name="walt_tunes">WALT නියාමක සුසර කිරීම</string>
     <string name="walt_tunes_desc">WALT නියාමක පරාමිතීන් ප්‍රශස්ත කර CPU උපලේඛන ප්‍රතිචාර වේගය වැඩි කරන්න</string>
-    <string name="welcome_azenith">Spacewar Tuner වෙත සාදරයෙන් පිළිගනිමු</string>
+    <string name="welcome_spacewar">Spacewar Tuner වෙත සාදරයෙන් පිළිගනිමු</string>
     <string name="yes">ඔව්</string>
     <string name="str_use_scroll_animation">අනුචලන සජීවිකරණය භාවිතා කරන්න</string>
     <string name="str_use_scroll_animation_summary">පිටු අතර ස්වයිප් සජීවිකරණය සක්‍රීය කරන්න</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Spacewar Tuner governor, thermalcore සහ FPSGO කාලසටහන්ගත කිරීම සමඟ සෘජුවම දියත් කරන්න</string>
     <string name="gamespace_boost_title">Spacewar Tuner ක්‍රීඩා බූස්ට්</string>
     <string name="gamespace_engine_store">Spacewar Tuner එන්ජිම</string>
-    <string name="launch_azenith_space">Spacewar Tuner Space දියත් කරන්න</string>
-    <string name="launch_azenith_space_desc">කොන්සෝල ආකාරයේ ක්‍රීඩා මධ්‍යස්ථානයක්, ඉක්මන් පැතිකඩ සහ gamepad-ප්‍රමුඛ පාලන සඳහා Spacewar Tuner Space දියත් කරන්න.</string>
+    <string name="launch_spacewar_space">Spacewar Tuner Space දියත් කරන්න</string>
+    <string name="launch_spacewar_space_desc">කොන්සෝල ආකාරයේ ක්‍රීඩා මධ්‍යස්ථානයක්, ඉක්මන් පැතිකඩ සහ gamepad-ප්‍රමුඛ පාලන සඳහා Spacewar Tuner Space දියත් කරන්න.</string>
     <string name="gamespace_hint_select">තෝරන්න</string>
     <string name="gamespace_hint_play">ක්‍රීඩා කරන්න</string>
     <string name="gamespace_hint_open">විවෘත කරන්න</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">තිරය නිවා ඇති විට විරාම ගැන්වීම වෙනුවට ඩීමනය සක්‍රිය ප්‍රකාරයේ අගුළු දමන්න</string>
     <string name="gamespace_settings_haptic_desc">අන්තර්ක්‍රියාකාරී තට්ටු කිරීම් සහ ටොගල මත ස්පර්ශ ප්‍රතිචාර</string>
     <string name="gamespace_settings_toast_desc">පැතිකඩ සහ තත්ත්ව මාරු වීම්වලදී කෙටි දැනුම්දීම් පෙන්වන්න</string>
-    <string name="gamespace_settings_verbose_log_desc">දීර්ඝ දෝෂ නිදොස් රෝග විනිශ්චය /data/adb/.config/AZenith වෙත ලියන්න</string>
+    <string name="gamespace_settings_verbose_log_desc">දීර්ඝ දෝෂ නිදොස් රෝග විනිශ්චය /data/adb/.config/Spacewar වෙත ලියන්න</string>
     <string name="gamespace_settings_show_icon_desc">මුල් තිරයේ Spacewar Tuner launcher අයිකනය පෙන්වන්න</string>
     <string name="gamespace_restart_failed">නැවත ආරම්භ කිරීම අසමත් විය</string>
     <string name="gamespace_saving">සුරකිමින්…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">යෙදුම් වින්‍යාසය</string>
     <string name="gamespace_app_configuration_desc">යෙදුම් අනුව කාර්යසාධන, දර්ශන සහ විදැහුම් අභිබැවීම්</string>
     <string name="gamespace_reset_overrides">අභිබැවීම් යළි පිහිටුවන්න</string>
-    <string name="gamespace_azenith_service">Spacewar Tuner සේවාව</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner සේවාව</string>
     <string name="gamespace_active_profile_hooks">සක්‍රිය පැතිකඩ කොකු</string>
     <string name="cd_crosshair_dot">මධ්‍ය තිත් ස්තරය</string>
     <string name="cd_crosshair_cross">හරස් රේඛා ස්තරය</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">තිර පටිගත කිරීම</string>
     <string name="screenrec_recording_timer">පටිගත වෙමින් • %1$s</string>
     <string name="screenrec_recording_in_progress">පටිගත කිරීම සිදු වෙමින් පවතී</string>
-    <string name="screenrec_saved_location">Movies/AZenith වෙත සුරැකිණි</string>
+    <string name="screenrec_saved_location">Movies/Spacewar වෙත සුරැකිණි</string>
     <string name="screenrec_audio_internal">අභ්‍යන්තර</string>
     <string name="screenrec_audio_mic">මයික්‍රෆෝනය</string>
     <string name="screenrec_audio_both">අභ්‍යන්තර + මයික්‍රෆෝනය</string>

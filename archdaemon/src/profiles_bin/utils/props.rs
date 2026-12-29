@@ -5,19 +5,19 @@
 //! the Magisk/KSU tool can delete properties and override `ro.*` ones.
 
 use crate::profiles_bin::utils::logging::log_error;
-use archconfig::AZenithConfig;
+use archconfig::SpacewarConfig;
 use std::fs;
 use std::sync::RwLock;
 use std::time::UNIX_EPOCH;
 
-pub const CONFIG_PATH: &str = "/data/adb/.config/AZenith";
+pub const CONFIG_PATH: &str = "/data/adb/.config/Spacewar";
 
-static CACHED_CFG: RwLock<Option<(u64, &'static AZenithConfig)>> = RwLock::new(None);
+static CACHED_CFG: RwLock<Option<(u64, &'static SpacewarConfig)>> = RwLock::new(None);
 
-/// Access the cached `AZenithConfig`, reloaded when `config.json` changes.
+/// Access the cached `SpacewarConfig`, reloaded when `config.json` changes.
 /// (This code used to run as a one-shot binary, so a process-lifetime
 /// `OnceLock` was fine; inside the daemon it must pick up manager edits.)
-pub fn cfg() -> &'static AZenithConfig {
+pub fn cfg() -> &'static SpacewarConfig {
     let mtime = fs::metadata(archconfig::CONFIG_PATH)
         .and_then(|m| m.modified())
         .ok()
@@ -33,7 +33,7 @@ pub fn cfg() -> &'static AZenithConfig {
     }
     // One small leak per config change; bounded by how often the manager
     // rewrites config.json, and it buys a stable &'static reference.
-    let fresh: &'static AZenithConfig = Box::leak(Box::new(archconfig::load()));
+    let fresh: &'static SpacewarConfig = Box::leak(Box::new(archconfig::load()));
     if let Ok(mut guard) = CACHED_CFG.write() {
         *guard = Some((mtime, fresh));
     }
@@ -104,7 +104,7 @@ pub fn get_clearapps() -> bool {
 }
 
 pub fn get_litemode() -> bool {
-    getprop("sys.azenith.litemode") == "1"
+    getprop("sys.spacewar.litemode") == "1"
 }
 
 pub fn get_curprofile() -> String {

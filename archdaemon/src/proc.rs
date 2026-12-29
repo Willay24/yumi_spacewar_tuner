@@ -21,7 +21,7 @@ use crate::sysprop::set;
 // ---------------------------------------------------------------------------
 pub fn setspid() {
     let pid = std::process::id();
-    let _ = set("sys.azenith.service", &pid.to_string());
+    let _ = set("sys.spacewar.service", &pid.to_string());
 }
 
 // ---------------------------------------------------------------------------

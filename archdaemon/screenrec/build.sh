@@ -11,14 +11,14 @@ BUILD_TMP="$SCRIPT_DIR/target/dex-build"
 
 mkdir -p "$ASSETS_DIR" "$BUILD_TMP"
 
-echo "[1/3] Building libazenith_screenrec_arm64.so (aarch64-linux-android)..."
+echo "[1/3] Building libspacewar_screenrec_arm64.so (aarch64-linux-android)..."
 (
     cd "$SCRIPT_DIR"
     cargo build --release
 )
-cp "$SCRIPT_DIR/target/release/libazenith_screenrec.so" "$ASSETS_DIR/libazenith_screenrec_arm64.so"
+cp "$SCRIPT_DIR/target/release/libspacewar_screenrec.so" "$ASSETS_DIR/libspacewar_screenrec_arm64.so"
 
-echo "[2/3] Building libazenith_screenrec_arm32.so (armv7-linux-androideabi)..."
+echo "[2/3] Building libspacewar_screenrec_arm32.so (armv7-linux-androideabi)..."
 ARM32_WRAPPER="$BUILD_TMP/cc-arm32.sh"
 cat > "$ARM32_WRAPPER" <<EOF
 #!/usr/bin/env bash
@@ -30,18 +30,18 @@ if (
     CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$ARM32_WRAPPER" \
         cargo build --release --target armv7-linux-androideabi 2>/dev/null
 ); then
-    cp "$SCRIPT_DIR/target/armv7-linux-androideabi/release/libazenith_screenrec.so" \
-       "$ASSETS_DIR/libazenith_screenrec_arm32.so"
+    cp "$SCRIPT_DIR/target/armv7-linux-androideabi/release/libspacewar_screenrec.so" \
+       "$ASSETS_DIR/libspacewar_screenrec_arm32.so"
 else
     echo "    (skipped arm32: armv7-linux-androideabi rlibs not installed on this host)"
 fi
 
-echo "[3/3] Building azenith_screenrec.dex..."
+echo "[3/3] Building spacewar_screenrec.dex..."
 javac --release 11 -cp "$ANDROID_JAR" -d "$BUILD_TMP" \
-    "$SCRIPT_DIR/java/zx/azenith/screenrec/ScreenRecMain.java"
+    "$SCRIPT_DIR/java/zx/spacewar/screenrec/ScreenRecMain.java"
 java -cp "$D8_JAR" com.android.tools.r8.D8 --min-api 26 --output "$BUILD_TMP" \
-    "$BUILD_TMP/zx/azenith/screenrec/"*.class
-cp "$BUILD_TMP/classes.dex" "$ASSETS_DIR/azenith_screenrec.dex"
+    "$BUILD_TMP/zx/spacewar/screenrec/"*.class
+cp "$BUILD_TMP/classes.dex" "$ASSETS_DIR/spacewar_screenrec.dex"
 
-rm -f "$ASSETS_DIR/libazenith_screenrec.so"
+rm -f "$ASSETS_DIR/libspacewar_screenrec.so"
 ls -lh "$ASSETS_DIR/"*

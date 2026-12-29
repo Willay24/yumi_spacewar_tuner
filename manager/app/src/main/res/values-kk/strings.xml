@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Spacewar Tuner туралы</string>
+    <string name="about_spacewar">Spacewar Tuner туралы</string>
     <string name="about_source_code">%1$s бастапқы кодты қарау&lt;br/&gt;%2$s арнамызға қосылыңыз</string>
     <string name="accent_color">Негізгі түс</string>
     <string name="all_checks_finished">Барлық тексерулер аяқталды</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Қолданба параметрлері</string>
     <string name="appearance">Сыртқы түрі</string>
     <string name="applist_title">Қолданбалар тізімі</string>
-    <string name="azenith_version">Spacewar Tuner нұсқасы</string>
+    <string name="spacewar_version">Spacewar Tuner нұсқасы</string>
     <string name="balanced_io_scheduler">Теңдестірілген I/O жоспарлаушысы</string>
     <string name="balanced_io_scheduler_desc">Теңдестірілген конфигурация схемасында қолданылатын жоспарлаушы</string>
     <string name="balanced_mali_gov">Теңдестірілген Mali GPU реттегіші</string>
@@ -169,7 +169,7 @@
     <string name="learn_more_desc">Құжаттама, бастапқы код, жаңарту журналы және Spacewar Tuner негізгі принциптерінің түсіндірмесі, функцияларды іске асыру тәсілдері мен қауіпсіз теңшеу әдістерімен танысыңыз</string>
     <string name="lets_go">Қолдануды бастау</string>
     <string name="master_switch">Бас қосқыш</string>
-    <string name="master_switch_desc">AZenith-ке бұл қолданбаны баптауға рұқсат беру</string>
+    <string name="master_switch_desc">Spacewar-ке бұл қолданбаны баптауға рұқсат беру</string>
     <string name="max_val">Максимум (%1$d)</string>
     <string name="memory_killer">Жадты тазалау</string>
     <string name="memory_killer_desc">Ойын іске қосылғанда RAM жадын босату</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Автор</string>
     <string name="str_auto_mode">Автоматты режим</string>
     <string name="str_available_nodes">Қолжетімді мақсатты түйіндер (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner дайын!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner дайын!</string>
     <string name="str_backup_configuration">Конфигурацияны сақтық көшірмеге алу</string>
     <string name="str_backup_content_detected_select">Сақтық көшірме мазмұны анықталды, қалпына келтіретін элементтерді таңдаңыз:</string>
     <string name="str_backup_restore">Сақтық көшірме және қалпына келтіру</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Қолданбаны іске қосу</string>
     <string name="str_launch_compatibility_check">Үйлесімділікті тексеруді іске қосу</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Бірнеше негізгі параметрлерді реттейміз</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">AZenith-ке Root рұқсатын беріңіз</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Spacewar-ке Root рұқсатын беріңіз</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Сақталған сақтық көшірме файлын жүктеу</string>
     <string name="str_logs_diagnostics">Журналдар мен диагностика</string>
@@ -390,7 +390,7 @@
     <string name="str_welcome_to">Қош келдіңіз</string>
     <string name="str_you_re_all_set">Орнату аяқталды</string>
     <string name="support_us">Бізді қолдаңыз</string>
-    <string name="support_us_desc">Әзірлеуге көмектесіңіз, AZenith-ті одан әрі жақсартуға мүмкіндік беріңіз</string>
+    <string name="support_us_desc">Әзірлеуге көмектесіңіз, Spacewar-ті одан әрі жақсартуға мүмкіндік беріңіз</string>
     <string name="tap_haptic_feedback">Тактильді қайтарым</string>
     <string name="theme">Тақырып</string>
     <string name="theme_desc">Теңшелетін тақырып пен негізгі түс</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">Журналдарды жинау сәтсіз аяқталды</string>
     <string name="toast_log_save_fail">Журналды сақтау сәтсіз аяқталды</string>
     <string name="toast_log_save_success">Журнал сәтті сақталды!</string>
-    <string name="toast_log_saved">Журнал /sdcard/AZenith.log қалтасына сақталды</string>
+    <string name="toast_log_saved">Журнал /sdcard/Spacewar.log қалтасына сақталды</string>
     <string name="toast_restarting_service">Қызмет қайта іске қосылуда</string>
     <string name="toast_settings_reset">Параметрлер қалпына келтірілді</string>
     <string name="toast_update_success">Жаңарту сәтті орнатылды!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Нұсқа %1$s</string>
     <string name="walt_tunes">WALT реттегішін оңтайландыру</string>
     <string name="walt_tunes_desc">WALT реттегішінің параметрлерін оңтайландырып, CPU жоспарлау жауап беру жылдамдығын арттыру</string>
-    <string name="welcome_azenith">AZenith-ке қош келдіңіз</string>
+    <string name="welcome_spacewar">Spacewar-ке қош келдіңіз</string>
     <string name="yes">Иә</string>
     <string name="str_use_scroll_animation">Айналдыру анимациясын пайдалану</string>
     <string name="str_use_scroll_animation_summary">Беттер арасында сырғыту анимациясын қосу</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Spacewar Tuner реттегіші, ThermalCore және FPSGO жоспарлауымен тікелей іске қосу</string>
     <string name="gamespace_boost_title">Spacewar Tuner ойын үдеткіші</string>
     <string name="gamespace_engine_store">Spacewar Tuner қозғалтқышы</string>
-    <string name="launch_azenith_space">Spacewar Tuner Space іске қосу</string>
-    <string name="launch_azenith_space_desc">Консоль стиліндегі ойын хабы, жылдам профильдер және геймпадқа арналған басқару үшін Spacewar Tuner Space іске қосыңыз.</string>
+    <string name="launch_spacewar_space">Spacewar Tuner Space іске қосу</string>
+    <string name="launch_spacewar_space_desc">Консоль стиліндегі ойын хабы, жылдам профильдер және геймпадқа арналған басқару үшін Spacewar Tuner Space іске қосыңыз.</string>
     <string name="gamespace_hint_select">Таңдау</string>
     <string name="gamespace_hint_play">Ойнау</string>
     <string name="gamespace_hint_open">Ашу</string>
@@ -635,12 +635,12 @@
     <string name="gamespace_tuned">Қосулы</string>
     <string name="gamespace_untuned">Өшірулі</string>
     <string name="gamespace_exit_title">Game Space-тен шығу керек пе?</string>
-    <string name="gamespace_exit_desc">Game Space қабығын жауып AZenith-ке оралыңыз немесе AZenith-ті де жабыңыз.</string>
+    <string name="gamespace_exit_desc">Game Space қабығын жауып Spacewar-ке оралыңыз немесе Spacewar-ті де жабыңыз.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Game Space-тен шығу</string>
     <string name="gamespace_exit_shell_subtitle">Қалыпты қолданба көрінісіне оралу</string>
-    <string name="gamespace_exit_app">AZenith-тен шығу</string>
-    <string name="gamespace_exit_app_subtitle">AZenith-ті толық жабу</string>
+    <string name="gamespace_exit_app">Spacewar-тен шығу</string>
+    <string name="gamespace_exit_app_subtitle">Spacewar-ті толық жабу</string>
     <string name="gamespace_info_module">Модуль күйі</string>
     <string name="gamespace_info_pid">Қызмет PID</string>
     <string name="gamespace_info_battery">Батарея</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Экран өшкенде кідіртудің орнына демонды белсенді режимде бекіту</string>
     <string name="gamespace_settings_haptic_desc">Түртулер мен ауыстырғыштар кезінде дірілдік жауап</string>
     <string name="gamespace_settings_toast_desc">Профиль мен күй ауысқанда қысқа қалқымалы хабарламаларды көрсету</string>
-    <string name="gamespace_settings_verbose_log_desc">Кеңейтілген жөндеу диагностикасын /data/adb/.config/AZenith ішіне жазу</string>
+    <string name="gamespace_settings_verbose_log_desc">Кеңейтілген жөндеу диагностикасын /data/adb/.config/Spacewar ішіне жазу</string>
     <string name="gamespace_settings_show_icon_desc">Негізгі экранда Spacewar Tuner белгішесін көрсету</string>
     <string name="gamespace_restart_failed">Қайта іске қосу сәтсіз аяқталды</string>
     <string name="gamespace_saving">Сақталуда…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Қолданба баптауы</string>
     <string name="gamespace_app_configuration_desc">Қолданба бойынша өнімділік, экран және рендеринг баптаулары</string>
     <string name="gamespace_reset_overrides">Баптауларды тастау</string>
-    <string name="gamespace_azenith_service">Spacewar Tuner қызметі</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner қызметі</string>
     <string name="gamespace_active_profile_hooks">Белсенді профиль ілмектері</string>
     <string name="cd_crosshair_dot">Орталық нүкте қабаты</string>
     <string name="cd_crosshair_cross">Айқас сызықтар қабаты</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Экранды жазу</string>
     <string name="screenrec_recording_timer">Жазылуда • %1$s</string>
     <string name="screenrec_recording_in_progress">Жазу жүріп жатыр</string>
-    <string name="screenrec_saved_location">Movies/AZenith қалтасына сақталды</string>
+    <string name="screenrec_saved_location">Movies/Spacewar қалтасына сақталды</string>
     <string name="screenrec_audio_internal">Ішкі</string>
     <string name="screenrec_audio_mic">Микрофон</string>
     <string name="screenrec_audio_both">Ішкі + Микрофон</string>

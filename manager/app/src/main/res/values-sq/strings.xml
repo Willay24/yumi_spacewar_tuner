@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Rreth Spacewar Tuner</string>
+    <string name="about_spacewar">Rreth Spacewar Tuner</string>
     <string name="about_source_code">Shikoni kodin burim në %1$s&lt;br/&gt;Bashkohuni në kanalin tonë %2$s</string>
     <string name="accent_color">Ngjyra kryesore</string>
     <string name="all_checks_finished">Të gjitha kontrollet përfunduan</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Cilësimet e aplikacionit</string>
     <string name="appearance">Pamja</string>
     <string name="applist_title">Lista e aplikacioneve</string>
-    <string name="azenith_version">Versioni Spacewar Tuner</string>
+    <string name="spacewar_version">Versioni Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Planifikues I/O i balancuar</string>
     <string name="balanced_io_scheduler_desc">Planifikuesi i përdorur në planin e balancuar</string>
     <string name="balanced_mali_gov">Rregullator GPU Mali i balancuar</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Autori</string>
     <string name="str_auto_mode">Modaliteti automatik</string>
     <string name="str_available_nodes">Nyje të disponueshme (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner është gati për përdorim!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner është gati për përdorim!</string>
     <string name="str_backup_configuration">Kopjo konfigurimin</string>
     <string name="str_backup_content_detected_select">U zbulua përmbajtje rezervë. Ju lutem zgjidhni artikujt për t\'u rivendosur:</string>
     <string name="str_backup_restore">Kopjo dhe rivendos</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Hap aplikacionin</string>
     <string name="str_launch_compatibility_check">Fillo kontrollin e përputhshmërisë</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Le të rregullojmë disa cilësime bazë</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Ju lutem jepni Spacewar Tuner qasje Root</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Ju lutem jepni Spacewar Tuner qasje Root</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Ngarko një skedar rezervë të ruajtur më parë</string>
     <string name="str_logs_diagnostics">Regjistrat dhe diagnostikimi</string>
@@ -404,20 +404,20 @@
     <string name="toast_log_gather_fail">Mbledhja e regjistrave dështoi</string>
     <string name="toast_log_save_fail">Ruajtja e regjistrave dështoi</string>
     <string name="toast_log_save_success">Regjistrat u ruajtën me sukses!</string>
-    <string name="toast_log_saved">Regjistrat u ruajtën në /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Regjistrat u ruajtën në /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Duke rinisur shërbimin</string>
     <string name="toast_settings_reset">Cilësimet u rivendosën</string>
     <string name="toast_update_success">Përditësimi u instalua me sukses!</string>
     <string name="trim_filesystem">Optimizo sistemin e skedarëve Trim</string>
     <string name="trim_filesystem_desc">Rikthe blloqet e lira të memories në ndarjen e sistemit për të përmirësuar performancën I/O</string>
     <string name="uninstall">Çinstalo</string>
-    <string name="uninstall_confirm_content">Çinstalimi i modulit do të fshijë të gjithë skedarët e AZenith. Kërkohet rinisje. A dëshironi të vazhdoni?</string>
+    <string name="uninstall_confirm_content">Çinstalimi i modulit do të fshijë të gjithë skedarët e Spacewar. Kërkohet rinisje. A dëshironi të vazhdoni?</string>
     <string name="unknown_app">Aplikacion i panjohur</string>
     <string name="unknown_package">Paketë e panjohur</string>
     <string name="version_format">Versioni %1$s</string>
     <string name="walt_tunes">Rregullimi i rregullatorit WALT</string>
     <string name="walt_tunes_desc">Optimizo parametrat e rregullatorit WALT për të përmirësuar përgjigjen e planifikimit CPU</string>
-    <string name="welcome_azenith">Mirë se vini në Spacewar Tuner</string>
+    <string name="welcome_spacewar">Mirë se vini në Spacewar Tuner</string>
     <string name="yes">Po</string>
     <string name="str_use_scroll_animation">Përdor animacionin e lëvizjes</string>
     <string name="str_use_scroll_animation_summary">Aktivizo animacionin e rrëshqitjes midis faqeve</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">Pezullo modifikimet e profilit, guvernatorin CPU dhe mbishkrimet I/O</string>
     <string name="gov_settings">Cilësimet e guvernatorit</string>
     <string name="gov_settingsdesc">Konfiguro guvernatorin dhe planifikuesit</string>
-    <string name="gov_settingsdesc2">Konfiguro guvernatorët CPU/GPU dhe planifikuesit I/O për çdo profil AZenith.</string>
+    <string name="gov_settingsdesc2">Konfiguro guvernatorët CPU/GPU dhe planifikuesit I/O për çdo profil Spacewar.</string>
     <string name="presets">Paracaktimet</string>
     <string name="str_bypass_need_setup">Rruga e karikimit anashkalues nuk është konfiguruar ende. Ju lutemi plotësoni fillimisht konfigurimin përmes Kontrollit të Përputhshmërisë.</string>
     <string name="reboot_required_content">Ky opsion kërkon një rindezje për t\'u zbatuar. Të vazhdohet?</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Nis direkt me guvernatorin Spacewar Tuner, thermalcore dhe planifikimin FPSGO</string>
     <string name="gamespace_boost_title">Përforcim lojërash Spacewar Tuner</string>
     <string name="gamespace_engine_store">Motori Spacewar Tuner</string>
-    <string name="launch_azenith_space">Hap Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Hap Spacewar Tuner Space për një qendër lojërash si konsolë, profile të shpejta dhe kontrolle për gamepad.</string>
+    <string name="launch_spacewar_space">Hap Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Hap Spacewar Tuner Space për një qendër lojërash si konsolë, profile të shpejta dhe kontrolle për gamepad.</string>
     <string name="gamespace_hint_select">Zgjidh</string>
     <string name="gamespace_hint_play">Luaj</string>
     <string name="gamespace_hint_open">Hap</string>
@@ -635,7 +635,7 @@
     <string name="gamespace_tuned">Aktivizuar</string>
     <string name="gamespace_untuned">Çaktivizuar</string>
     <string name="gamespace_exit_title">Të dilet nga Game Space?</string>
-    <string name="gamespace_exit_desc">Mbyll ndërfaqen Game Space dhe kthehu te Spacewar Tuner, ose mbyll edhe AZenith.</string>
+    <string name="gamespace_exit_desc">Mbyll ndërfaqen Game Space dhe kthehu te Spacewar Tuner, ose mbyll edhe Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Dil nga Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Kthehu te pamja standarde e aplikacionit</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Mbaj daemon-in aktiv në vend që të pezullohet kur ekrani fiket</string>
     <string name="gamespace_settings_haptic_desc">Reagim me dridhje në prekje dhe çelësa interaktivë</string>
     <string name="gamespace_settings_toast_desc">Shfaq njoftime të shkurtra kur ndërrohen profili dhe gjendja</string>
-    <string name="gamespace_settings_verbose_log_desc">Shkruaj diagnostika të zgjeruara korrigjimi te /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Shkruaj diagnostika të zgjeruara korrigjimi te /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Shfaq ikonën e Spacewar Tuner në ekranin bazë</string>
     <string name="gamespace_restart_failed">Rinisja dështoi</string>
     <string name="gamespace_saving">Duke ruajtur…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Konfigurimi i aplikacionit</string>
     <string name="gamespace_app_configuration_desc">Mbishkrime të performancës, ekranit dhe renderimit sipas aplikacionit</string>
     <string name="gamespace_reset_overrides">Rivendos mbishkrimet</string>
-    <string name="gamespace_azenith_service">Shërbimi Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">Shërbimi Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Ndërhyrjet e profilit aktiv</string>
     <string name="cd_crosshair_dot">Shtresa e pikës qendrore</string>
     <string name="cd_crosshair_cross">Shtresa e vijave kryq</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Regjistrim ekrani</string>
     <string name="screenrec_recording_timer">Po regjistron • %1$s</string>
     <string name="screenrec_recording_in_progress">Regjistrimi në proces</string>
-    <string name="screenrec_saved_location">Ruajtur te Movies/AZenith</string>
+    <string name="screenrec_saved_location">Ruajtur te Movies/Spacewar</string>
     <string name="screenrec_audio_internal">E brendshme</string>
     <string name="screenrec_audio_mic">Mikrofoni</string>
     <string name="screenrec_audio_both">E brendshme + Mikrofoni</string>

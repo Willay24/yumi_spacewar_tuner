@@ -25,7 +25,7 @@ use std::sync::Once;
 use std::sync::atomic::AtomicBool;
 
 pub const PENDING_RESTORE_FILE: &str =
-    "/data/adb/.config/AZenith/bypasschgconfig/pending_restore";
+    "/data/adb/.config/Spacewar/bypasschgconfig/pending_restore";
 
 pub(super) static RESTORE_REQUESTED: AtomicBool = AtomicBool::new(false);
 pub(super) static TEST_SIGNAL_HANDLERS: Once = Once::new();

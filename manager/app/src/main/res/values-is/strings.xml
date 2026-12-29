@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Um Spacewar Tuner</string>
+    <string name="about_spacewar">Um Spacewar Tuner</string>
     <string name="about_source_code">Skoða frumkóða á %1$s&lt;br/&gt;Vertu með í %2$s rásinni okkar</string>
     <string name="accent_color">Áherslulitur</string>
     <string name="all_checks_finished">Öll skoðun lokið</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Forritastillingar</string>
     <string name="appearance">Útlit</string>
     <string name="applist_title">Forritalisti</string>
-    <string name="azenith_version">Spacewar Tuner útgáfa</string>
+    <string name="spacewar_version">Spacewar Tuner útgáfa</string>
     <string name="balanced_io_scheduler">Jafnvægisskipuleggjandi I/O</string>
     <string name="balanced_io_scheduler_desc">Skipuleggjandi notaður í jafnvægisstillingu</string>
     <string name="balanced_mali_gov">Jafnvægisstjórnandi Mali GPU</string>
@@ -127,7 +127,7 @@
     <string name="filter_system_hide">Fela</string>
     <string name="game_preload">Forhlaða leik</string>
     <string name="game_preload_desc">Forhlaða keyrslubókasöfnum þegar leikur ræsist</string>
-    <string name="gamespace_boot_link">Tengist AZenith-púkanum</string>
+    <string name="gamespace_boot_link">Tengist Spacewar-púkanum</string>
     <string name="gamespace_boot_ready">Tilbúið</string>
     <string name="gamespace_boot_scan">Skannar leikjasafnið</string>
     <string name="gamespace_boot_tune">Virkjar afkastasniðið</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Höfundur</string>
     <string name="str_auto_mode">Sjálfvirk stilling</string>
     <string name="str_available_nodes">Tiltæk markhnút (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner er tilbúið!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner er tilbúið!</string>
     <string name="str_backup_configuration">Öryggisafrit stillinga</string>
     <string name="str_backup_content_detected_select">Fann innihald öryggisafrits, veldu atriði til að endurheimta:</string>
     <string name="str_backup_restore">Öryggisafrit og endurheimt</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Ræsa forrit</string>
     <string name="str_launch_compatibility_check">Ræsa samhæfisskoðun</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Við stillum nokkrar grunnstillingar</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Vinsamlegast veittu Spacewar Tuner root heimild</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Vinsamlegast veittu Spacewar Tuner root heimild</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Hlaða vistuðu öryggisafriti</string>
     <string name="str_logs_diagnostics">Annálar og greining</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">Mistókst að safna annálum</string>
     <string name="toast_log_save_fail">Mistókst að vista annál</string>
     <string name="toast_log_save_success">Annál vistaður með góðum árangri!</string>
-    <string name="toast_log_saved">Annál vistaður á /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Annál vistaður á /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Endurræsi þjónustu</string>
     <string name="toast_settings_reset">Stillingar endurstilltar</string>
     <string name="toast_update_success">Uppfærsla sett upp með góðum árangri!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Útgáfa %1$s</string>
     <string name="walt_tunes">WALT stjórnandi fínstilling</string>
     <string name="walt_tunes_desc">Fínstilla WALT stjórnandafæribreytur til að bæta CPU forgangsröðun viðbragðshraða</string>
-    <string name="welcome_azenith">Velkomin/nn til Spacewar Tuner</string>
+    <string name="welcome_spacewar">Velkomin/nn til Spacewar Tuner</string>
     <string name="yes">Já</string>
     <string name="str_use_scroll_animation">Nota skrununarmyndhreyfingu</string>
     <string name="str_use_scroll_animation_summary">Virkja strjúkmyndhreyfingu á milli síðna</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">Stöðva sniðstillingar, CPU-stjóra og I/O-tímaáætlanir tímabundið</string>
     <string name="gov_settings">Stillingar stýris</string>
     <string name="gov_settingsdesc">Stilla stýri og forgangsraðara</string>
-    <string name="gov_settingsdesc2">Stilla CPU- og GPU-stjóra og I/O-tímaáætlanir fyrir hvert AZenith-snið.</string>
+    <string name="gov_settingsdesc2">Stilla CPU- og GPU-stjóra og I/O-tímaáætlanir fyrir hvert Spacewar-snið.</string>
     <string name="presets">Forstillingar</string>
     <string name="str_bypass_need_setup">Hjáveituhleðsluslóð hefur ekki verið sett upp ennþá. Vinsamlegast ljúktu uppsetningu fyrst með samhæfnisprófun.</string>
     <string name="reboot_required_content">Þessi valkostur krefst endurræsingar til að taka gildi. Halda áfram?</string>
@@ -611,11 +611,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Ólokið (endurheimt)</string>
     <string name="gamespace_active_profiles">Virk snið</string>
     <string name="gamespace_all_apps">Öll forrit</string>
-    <string name="gamespace_boost_desc">Ræsa beint með AZenith-stjóra, thermalcore og FPSGO-tímaáætlun</string>
+    <string name="gamespace_boost_desc">Ræsa beint með Spacewar-stjóra, thermalcore og FPSGO-tímaáætlun</string>
     <string name="gamespace_boost_title">Spacewar Tuner leikjahröðun</string>
     <string name="gamespace_engine_store">Spacewar Tuner vél</string>
-    <string name="launch_azenith_space">Ræsa Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Ræstu Spacewar Tuner Space fyrir leikjamiðstöð í leikjatölvustíl, snöggsnið og fjarstýringarviðmót.</string>
+    <string name="launch_spacewar_space">Ræsa Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Ræstu Spacewar Tuner Space fyrir leikjamiðstöð í leikjatölvustíl, snöggsnið og fjarstýringarviðmót.</string>
     <string name="gamespace_hint_select">Velja</string>
     <string name="gamespace_hint_play">Spila</string>
     <string name="gamespace_hint_open">Opna</string>
@@ -759,7 +759,7 @@
     <string name="bgm_playlist_desc">Stjórna lögum, bæta við hljóðskrám (OGG, MP3, FLAC) eða skipta um tónlist</string>
     <string name="bgm_add_track">Bæta við tónlist</string>
     <string name="bgm_reset_playlist">Endurstilla í sjálfgefið</string>
-    <string name="bgm_default_track_name">AZenith-stef</string>
+    <string name="bgm_default_track_name">Spacewar-stef</string>
     <string name="bgm_delete_track">Fjarlægja lag</string>
     <string name="bgm_playing">Í spilun</string>
     <string name="bgm_stopped">Í bið</string>
@@ -856,7 +856,7 @@
     <string name="thermalcore_learn_more">Fræðast meira</string>
     <string name="thermalcore_vendor_handoff_title">Yfirfærsla hitastýringar</string>
     <string name="thermalcore_vendor_handoff_info">Að virkja ThermalCore stöðvar á öruggan hátt stangandi hitapúka framleiðanda og skiptir stefnu hitasvæða yfir í user_space á meðan thermal_zone-skynjarar eru áfram lesanlegir. Óvirkjun endurheimtir kjarnastefnur og endurræsir hitaþjónustur framleiðanda; mælt er með endurræsingu ef hitaeiginleikar voru stöðvaðir.</string>
-    <string name="uninstall_desc">Fjarlægja AZenith-einingu og skrár hennar af þessu tæki</string>
+    <string name="uninstall_desc">Fjarlægja Spacewar-einingu og skrár hennar af þessu tæki</string>
     <string name="pers_corner_rounded">Rúnnað</string>
     <string name="pers_corner_smooth">Mjúkt</string>
     <string name="pers_corner_soft">Afslappað</string>
@@ -901,8 +901,8 @@
     <string name="gamespace_settings_auto_mode_desc">Læsa púka í virkum ham í stað þess að gera hlé þegar skjár er slökktur</string>
     <string name="gamespace_settings_haptic_desc">Snertiviðbrögð við snertingu og rofa</string>
     <string name="gamespace_settings_toast_desc">Birta stuttar tilkynningar við breytingar á sniði og stöðu</string>
-    <string name="gamespace_settings_verbose_log_desc">Skrifa ítarlegar villuleitargreiningar í /data/adb/.config/AZenith</string>
-    <string name="gamespace_settings_show_icon_desc">Sýna AZenith-táknmyndina á heimaskjánum</string>
+    <string name="gamespace_settings_verbose_log_desc">Skrifa ítarlegar villuleitargreiningar í /data/adb/.config/Spacewar</string>
+    <string name="gamespace_settings_show_icon_desc">Sýna Spacewar-táknmyndina á heimaskjánum</string>
     <string name="gamespace_restart_failed">Endurræsing mistókst</string>
     <string name="gamespace_saving">Vistar…</string>
     <string name="gamespace_saved">Vistað</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Stillingar forrits</string>
     <string name="gamespace_app_configuration_desc">Hneppingar á afköstum, skjá og myndgerð fyrir hvert forrit</string>
     <string name="gamespace_reset_overrides">Endurstilla hneppingar</string>
-    <string name="gamespace_azenith_service">AZenith-þjónusta</string>
+    <string name="gamespace_spacewar_service">Spacewar-þjónusta</string>
     <string name="gamespace_active_profile_hooks">Virk sniðtengsl</string>
     <string name="cd_crosshair_dot">Miðjupunktslag</string>
     <string name="cd_crosshair_cross">Krosslínulag</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Skjáupptaka</string>
     <string name="screenrec_recording_timer">Tekur upp • %1$s</string>
     <string name="screenrec_recording_in_progress">Upptaka í gangi</string>
-    <string name="screenrec_saved_location">Vistað í Movies/AZenith</string>
+    <string name="screenrec_saved_location">Vistað í Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Innra hljóð</string>
     <string name="screenrec_audio_mic">Hljóðnemi</string>
     <string name="screenrec_audio_both">Innra + hljóðnemi</string>
@@ -1365,7 +1365,7 @@
     <string name="sidepanel_toast_no_active_game">Enginn virkur leikur</string>
     <string name="sidepanel_toast_cannot_float_current_game">Ekki hægt að opna núverandi leik í fljótandi glugga</string>
     <string name="sidepanel_toast_recording_saved">Upptaka vistuð</string>
-    <string name="sidepanel_toast_daemon_not_running">AZenith-púki er ekki í gangi</string>
+    <string name="sidepanel_toast_daemon_not_running">Spacewar-púki er ekki í gangi</string>
     <string name="sidepanel_toast_screenrec_requires_root">Skjáupptaka krefst root-aðgangs</string>
     <string name="sidepanel_toast_recording_started">Upptaka hafin</string>
     <string name="sidepanel_toast_touchrec_requires_root">Root-aðgangur nauðsynlegur fyrir snertiupptöku</string>

@@ -14,12 +14,12 @@ plugins {
 
 
 android {
-    namespace = "zx.azenith"
+    namespace = "zx.spacewar"
     compileSdk = 37
     compileSdkMinor = 2
 
     defaultConfig {
-        applicationId = "zx.azenith"
+        applicationId = "zx.spacewar"
         minSdk = 29
         targetSdk = 37
         versionCode = 1
@@ -33,7 +33,7 @@ android {
 
     signingConfigs {
         create("release") {
-            val ksFile = file("azenith.jks")
+            val ksFile = file("spacewar.jks")
             val pwd = System.getenv("KS_PWD")
             val alias = System.getenv("KS_ALIAS")
             if (ksFile.exists() && ksFile.length() > 0 &&

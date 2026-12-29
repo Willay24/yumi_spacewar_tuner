@@ -56,7 +56,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "azenith-service"
+name = "spacewar-service"
 version = "1.0.0"
 dependencies = [
  "archconfig",

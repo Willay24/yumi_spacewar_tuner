@@ -22,7 +22,7 @@ use super::*;
 // handle_dynamic_bypass
 // ---------------------------------------------------------------------------
 /// Command file written by `binder_ipc` (`TX_SET_SESSION_BYPASS`) and watched via inotify.
-pub const BYPASS_CMD_PATH: &str = "/data/adb/.config/AZenith/API/bypass_cmd";
+pub const BYPASS_CMD_PATH: &str = "/data/adb/.config/Spacewar/API/bypass_cmd";
 
 /// Hardcoded minimum battery level below which Standby Charge never pauses charging.
 pub const STANDBY_CHARGE_FLOOR_PCT: i32 = 20;
@@ -175,7 +175,7 @@ mod tests {
     fn tmp_file(tag: &str, content: &str) -> std::path::PathBuf {
         let n = SEQ.fetch_add(1, Ordering::Relaxed);
         let p = std::env::temp_dir().join(format!(
-            "azenith_test_{}_{}_{}",
+            "spacewar_test_{}_{}_{}",
             std::process::id(),
             tag,
             n
@@ -348,7 +348,7 @@ mod tests {
 
         // Unwritable target: a directory. It lives in its own subdir because
         // replay chmods the target, and that must not hit the shared temp dir.
-        let dir = std::env::temp_dir().join(format!("azenith_restore_{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("spacewar_restore_{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let pending = tmp_file(
             "pending",
@@ -371,7 +371,7 @@ mod tests {
 
     #[test]
     fn replay_without_record_is_a_noop() {
-        let missing = std::env::temp_dir().join("azenith_pending_missing");
+        let missing = std::env::temp_dir().join("spacewar_pending_missing");
         assert_eq!(replay_pending_at(missing.to_str().unwrap()), Ok(false));
     }
 
@@ -429,7 +429,7 @@ mod tests {
         GameConfig::set_field(&mut ctx.opts.bypass_charging, "true");
         assert!(standby_charge_allowed_for_session(&ctx));
 
-        // Without an active AZenith app, PerformanceProfile alone does NOT enable it.
+        // Without an active Spacewar app, PerformanceProfile alone does NOT enable it.
         ctx.game.gamestart = None;
         ctx.profile.cur_mode = ProfileMode::PerformanceProfile;
         ctx.config.standby_chg = true;

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Spacewar Tuner সম্পর্কে</string>
+    <string name="about_spacewar">Spacewar Tuner সম্পর্কে</string>
     <string name="about_source_code">%1$s-এ সোর্স কোড দেখুন&lt;br/&gt;আমাদের %2$s চ্যানেলে যোগ দিন</string>
     <string name="accent_color">মূল রঙ</string>
     <string name="all_checks_finished">সমস্ত পরীক্ষা শেষ</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">অ্যাপ সেটিংস</string>
     <string name="appearance">চেহারা</string>
     <string name="applist_title">অ্যাপ তালিকা</string>
-    <string name="azenith_version">Spacewar Tuner সংস্করণ</string>
+    <string name="spacewar_version">Spacewar Tuner সংস্করণ</string>
     <string name="balanced_io_scheduler">সুষম I/O শিডিউলার</string>
     <string name="balanced_io_scheduler_desc">সুষম কনফিগারেশন স্কিমের জন্য ব্যবহৃত শিডিউলার</string>
     <string name="balanced_mali_gov">সুষম Mali GPU গভর্নর</string>
@@ -170,7 +170,7 @@
     <string name="learn_more_desc">ডকুমেন্টেশন, সোর্স কোড, পরিবর্তন লগ এবং Spacewar Tuner এর মৌলিক নীতি ব্যাখ্যা, ফাংশন বাস্তবায়ন ও নিরাপদ কাস্টমাইজেশন পদ্ধতি জানুন</string>
     <string name="lets_go">শুরু করুন</string>
     <string name="master_switch">মাস্টার সুইচ</string>
-    <string name="master_switch_desc">AZenith-কে এই অ্যাপটি কনফিগার করার অনুমতি দিন</string>
+    <string name="master_switch_desc">Spacewar-কে এই অ্যাপটি কনফিগার করার অনুমতি দিন</string>
     <string name="max_val">সর্বোচ্চ (%1$d)</string>
     <string name="memory_killer">মেমরি ক্লিনিং</string>
     <string name="memory_killer_desc">গেম শুরু করার সময় RAM মেমরি মুক্তি দেয়</string>
@@ -302,7 +302,7 @@
     <string name="str_author">লেখক</string>
     <string name="str_auto_mode">অটো মোড</string>
     <string name="str_available_nodes">উপলব্ধ টার্গেট নোড (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner প্রস্তুত!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner প্রস্তুত!</string>
     <string name="str_backup_configuration">ব্যাকআপ কনফিগারেশন</string>
     <string name="str_backup_content_detected_select">ব্যাকআপ বিষয়বস্তু সনাক্ত করা হয়েছে, পুনরুদ্ধার করতে আইটেম নির্বাচন করুন:</string>
     <string name="str_backup_restore">ব্যাকআপ ও পুনরুদ্ধার</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">অ্যাপ চালু করুন</string>
     <string name="str_launch_compatibility_check">সামঞ্জস্যতা পরীক্ষা শুরু করুন</string>
     <string name="str_let_s_adjust_a_few_basic_setti">আমরা কিছু মৌলিক সেটিংস সামঞ্জস্য করি</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">অনুগ্রহ করে Spacewar Tuner কে রুট অ্যাক্সেস প্রদান করুন</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">অনুগ্রহ করে Spacewar Tuner কে রুট অ্যাক্সেস প্রদান করুন</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">সংরক্ষিত ব্যাকআপ ফাইল লোড করুন</string>
     <string name="str_logs_diagnostics">লগ ও ডায়াগনস্টিক</string>
@@ -405,7 +405,7 @@
     <string name="toast_log_gather_fail">লগ সংগ্রহ করতে ব্যর্থ</string>
     <string name="toast_log_save_fail">লগ সংরক্ষণ করতে ব্যর্থ</string>
     <string name="toast_log_save_success">লগ সফলভাবে সংরক্ষিত!</string>
-    <string name="toast_log_saved">লগ /sdcard/AZenith.log এ সংরক্ষিত হয়েছে</string>
+    <string name="toast_log_saved">লগ /sdcard/Spacewar.log এ সংরক্ষিত হয়েছে</string>
     <string name="toast_restarting_service">পরিষেবা পুনরায় শুরু হচ্ছে</string>
     <string name="toast_settings_reset">সেটিংস রিসেট করা হয়েছে</string>
     <string name="toast_update_success">আপডেট সফলভাবে ইনস্টল!</string>
@@ -418,7 +418,7 @@
     <string name="version_format">সংস্করণ %1$s</string>
     <string name="walt_tunes">WALT গভর্নর টিউনিং</string>
     <string name="walt_tunes_desc">WALT গভর্নর প্যারামিটার অপ্টিমাইজ করে CPU শিডিউলিং রেসপন্স গতি বাড়ায়</string>
-    <string name="welcome_azenith">Spacewar Tuner এ স্বাগতম</string>
+    <string name="welcome_spacewar">Spacewar Tuner এ স্বাগতম</string>
     <string name="yes">হ্যাঁ</string>
     <string name="str_use_scroll_animation">স্ক্রোল অ্যানিমেশন ব্যবহার করুন</string>
     <string name="str_use_scroll_animation_summary">পৃষ্ঠাগুলির মধ্যে সোয়াইপ অ্যানিমেশন সক্ষম করুন</string>
@@ -615,8 +615,8 @@
     <string name="gamespace_boost_desc">Spacewar Tuner গভর্নর, thermalcore এবং FPSGO শিডিউলিং সহ সরাসরি চালু করুন</string>
     <string name="gamespace_boost_title">Spacewar Tuner গেম বুস্ট</string>
     <string name="gamespace_engine_store">Spacewar Tuner ইঞ্জিন</string>
-    <string name="launch_azenith_space">Spacewar Tuner Space চালু করুন</string>
-    <string name="launch_azenith_space_desc">কনসোল-স্টাইল গেম হাব, দ্রুত প্রোফাইল এবং গেমপ্যাড-প্রথম নিয়ন্ত্রণের জন্য Spacewar Tuner Space চালু করুন।</string>
+    <string name="launch_spacewar_space">Spacewar Tuner Space চালু করুন</string>
+    <string name="launch_spacewar_space_desc">কনসোল-স্টাইল গেম হাব, দ্রুত প্রোফাইল এবং গেমপ্যাড-প্রথম নিয়ন্ত্রণের জন্য Spacewar Tuner Space চালু করুন।</string>
     <string name="gamespace_hint_select">নির্বাচন</string>
     <string name="gamespace_hint_play">খেলুন</string>
     <string name="gamespace_hint_open">খুলুন</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">সেটিংস</string>
     <string name="gamespace_hint_wallpaper">ওয়ালপেপার</string>
     <string name="gamespace_perf_thermal">পারফরম্যান্স ও থার্মাল</string>
-    <string name="gamespace_perf_thermal_desc">AZenith-কে আপনার জন্য FPSGO, GPU এবং থার্মাল সীমা টিউন করতে দিন।</string>
+    <string name="gamespace_perf_thermal_desc">Spacewar-কে আপনার জন্য FPSGO, GPU এবং থার্মাল সীমা টিউন করতে দিন।</string>
     <string name="gamespace_play_game">গেম খেলুন</string>
     <string name="gamespace_spotlight">স্পটলাইট</string>
     <string name="gamespace_tab_games">গেমস</string>
@@ -636,7 +636,7 @@
     <string name="gamespace_tuned">সক্রিয়</string>
     <string name="gamespace_untuned">নিষ্ক্রিয়</string>
     <string name="gamespace_exit_title">Game Space থেকে বের হবেন?</string>
-    <string name="gamespace_exit_desc">Game Space শেল বন্ধ করে AZenith-এ ফিরে যান, অথবা AZenith-ও বন্ধ করুন।</string>
+    <string name="gamespace_exit_desc">Game Space শেল বন্ধ করে Spacewar-এ ফিরে যান, অথবা Spacewar-ও বন্ধ করুন।</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Game Space বন্ধ করুন</string>
     <string name="gamespace_exit_shell_subtitle">সাধারণ অ্যাপ ভিউতে ফিরে যান</string>
@@ -902,7 +902,7 @@
     <string name="gamespace_settings_auto_mode_desc">স্ক্রিন বন্ধ থাকাকালীন বিরতি দেওয়ার পরিবর্তে ডেমনকে সক্রিয় মোডে লক রাখুন</string>
     <string name="gamespace_settings_haptic_desc">ইন্টারেক্টিভ ট্যাপ এবং টগলে হ্যাপটিক ফিডব্যাক</string>
     <string name="gamespace_settings_toast_desc">প্রোফাইল এবং অবস্থা পরিবর্তনে সংক্ষিপ্ত টোস্ট বিজ্ঞপ্তি দেখান</string>
-    <string name="gamespace_settings_verbose_log_desc">/data/adb/.config/AZenith-এ বিস্তারিত ডিবাগ ডায়াগনস্টিক লিখুন</string>
+    <string name="gamespace_settings_verbose_log_desc">/data/adb/.config/Spacewar-এ বিস্তারিত ডিবাগ ডায়াগনস্টিক লিখুন</string>
     <string name="gamespace_settings_show_icon_desc">হোম স্ক্রিনে Spacewar Tuner লঞ্চার আইকন দেখান</string>
     <string name="gamespace_restart_failed">পুনরায় চালু করা যায়নি</string>
     <string name="gamespace_saving">সংরক্ষণ হচ্ছে…</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">অ্যাপ কনফিগারেশন</string>
     <string name="gamespace_app_configuration_desc">প্রতিটি অ্যাপের জন্য পারফরম্যান্স, ডিসপ্লে এবং রেন্ডারিং ওভাররাইড</string>
     <string name="gamespace_reset_overrides">ওভাররাইড রিসেট করুন</string>
-    <string name="gamespace_azenith_service">Spacewar Tuner সার্ভিস</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner সার্ভিস</string>
     <string name="gamespace_active_profile_hooks">সক্রিয় প্রোফাইল হুক</string>
     <string name="cd_crosshair_dot">কেন্দ্রের বিন্দু লেয়ার</string>
     <string name="cd_crosshair_cross">ক্রস লাইন লেয়ার</string>
@@ -1273,7 +1273,7 @@
     <string name="screenrec_widget_title">স্ক্রিন রেকর্ড</string>
     <string name="screenrec_recording_timer">রেকর্ডিং • %1$s</string>
     <string name="screenrec_recording_in_progress">রেকর্ডিং চলছে</string>
-    <string name="screenrec_saved_location">Movies/AZenith-এ সংরক্ষিত</string>
+    <string name="screenrec_saved_location">Movies/Spacewar-এ সংরক্ষিত</string>
     <string name="screenrec_audio_internal">অভ্যন্তরীণ</string>
     <string name="screenrec_audio_mic">মাইক</string>
     <string name="screenrec_audio_both">অভ্যন্তরীণ + মাইক</string>

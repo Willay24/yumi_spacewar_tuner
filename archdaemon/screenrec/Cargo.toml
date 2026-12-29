@@ -1,10 +1,10 @@
 [package]
-name = "azenith_screenrec"
+name = "spacewar_screenrec"
 version = "0.1.0"
 edition = "2021"
 
 [lib]
-name = "azenith_screenrec"
+name = "spacewar_screenrec"
 crate-type = ["cdylib"]
 
 [profile.release]

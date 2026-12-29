@@ -15,11 +15,11 @@
 //! Hand-written POSIX `getopt`-compatible CLI frontend for `vmtouch` v1.4.1 parity.
 //!
 //! Zero external CLI dependencies. Supports two modes:
-//! - `CliMode::StrictCompat` (`argv[0]` = `sys.azenith-preloadbin` / `preloadbin` / `vmtouch`):
+//! - `CliMode::StrictCompat` (`argv[0]` = `sys.spacewar-preloadbin` / `preloadbin` / `vmtouch`):
 //!   exact original C behavior (`--help` and `-?` exit 1).
-//! - `CliMode::Subcommand` (`sys.azenith-service preload ...`):
+//! - `CliMode::Subcommand` (`sys.spacewar-service preload ...`):
 //!   `--help` and `-?` print usage to stdout and exit 0, with only the `Usage:`
-//!   line changed to `Usage: sys.azenith-service preload [OPTIONS] ... FILES OR DIRECTORIES ...`.
+//!   line changed to `Usage: sys.spacewar-service preload [OPTIONS] ... FILES OR DIRECTORIES ...`.
 //!   `-h` is ALWAYS hardlink counting, never help.
 
 use std::ffi::{CStr, CString, OsStr, OsString};
@@ -336,7 +336,7 @@ fn print_usage(mode: CliMode) {
     let usage_line = match mode {
         CliMode::StrictCompat => "Usage: vmtouch [OPTIONS] ... FILES OR DIRECTORIES ...",
         CliMode::Subcommand => {
-            "Usage: sys.azenith-service preload [OPTIONS] ... FILES OR DIRECTORIES ..."
+            "Usage: sys.spacewar-service preload [OPTIONS] ... FILES OR DIRECTORIES ..."
         }
     };
     let mut out = io::stdout().lock();

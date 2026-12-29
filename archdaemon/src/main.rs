@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! AZenith Service Daemon — Rust rewrite of archdaemon.
+//! Spacewar Service Daemon — Rust rewrite of archdaemon.
 //! CLI entry point.
 
 mod android_ffi;
@@ -144,17 +144,17 @@ fn real_main() -> c_int {
         .and_then(|n| n.to_str())
         .unwrap_or("");
 
-    // Multicall compatibility shim for `sys.azenith-preloadbin` / `preloadbin` / `vmtouch`.
-    if matches!(prog, "sys.azenith-preloadbin" | "preloadbin" | "vmtouch") {
+    // Multicall compatibility shim for `sys.spacewar-preloadbin` / `preloadbin` / `vmtouch`.
+    if matches!(prog, "sys.spacewar-preloadbin" | "preloadbin" | "vmtouch") {
         return crate::preload::cli::run_cli(
             &os_args[1..],
             crate::preload::cli::CliMode::StrictCompat,
         );
     }
 
-    // Multicall: the former sys.azenith-profilesettings binary now lives
+    // Multicall: the former sys.spacewar-profilesettings binary now lives
     // in this binary (module `profiles_bin`) and is reached by name.
-    if prog == "sys.azenith-profilesettings" {
+    if prog == "sys.spacewar-profilesettings" {
         let args: Vec<String> = os_args
             .iter()
             .map(|s| s.to_string_lossy().into_owned())
@@ -162,9 +162,9 @@ fn real_main() -> c_int {
         return profiles_bin::run(args);
     }
 
-    // Multicall: the former sys.azenith-rianixiathermalcore binary now
+    // Multicall: the former sys.spacewar-rianixiathermalcore binary now
     // lives in this binary (module `thermalcore_bin`) and is reached by name.
-    if prog == "sys.azenith-rianixiathermalcore" {
+    if prog == "sys.spacewar-rianixiathermalcore" {
         let args: Vec<String> = os_args
             .iter()
             .map(|s| s.to_string_lossy().into_owned())
@@ -192,14 +192,14 @@ fn real_main() -> c_int {
 
     // Internal: child-process profile application (see profiles_bin::run_detached).
     if args.get(1).map(|s| s.as_str()) == Some("--profiles-run") {
-        let mut run_args = vec!["sys.azenith-profilesettings".to_string()];
+        let mut run_args = vec!["sys.spacewar-profilesettings".to_string()];
         run_args.extend(args[2..].iter().cloned());
         return profiles_bin::run(run_args);
     }
 
     // Internal: child-process thermal control loop (see thermalcore_bin::spawn_loop).
     if args.get(1).map(|s| s.as_str()) == Some("--thermal-run") {
-        let mut run_args = vec!["sys.azenith-rianixiathermalcore".to_string()];
+        let mut run_args = vec!["sys.spacewar-rianixiathermalcore".to_string()];
         run_args.extend(args[2..].iter().cloned());
         return thermalcore_bin::daemon_entry::run(run_args);
     }
@@ -301,7 +301,7 @@ fn real_main() -> c_int {
         return 1;
     }
 
-    // Former sys.azenith-profilesettings utility commands, now zx flags.
+    // Former sys.spacewar-profilesettings utility commands, now zx flags.
     // Like --config-*, these need root (checked above) but not the daemon.
     if matches!(
         cmd.as_str(),
@@ -341,14 +341,14 @@ fn real_main() -> c_int {
         }
         if cmd == "--thermal-simulate" {
             return thermalcore_bin::daemon_entry::run(vec![
-                "sys.azenith-rianixiathermalcore".to_string(),
+                "sys.spacewar-rianixiathermalcore".to_string(),
                 "--simulate".to_string(),
                 args[2].clone(),
             ]);
         }
         if cmd == "--thermal-replay" {
             return thermalcore_bin::daemon_entry::run(vec![
-                "sys.azenith-rianixiathermalcore".to_string(),
+                "sys.spacewar-rianixiathermalcore".to_string(),
                 "--replay".to_string(),
                 args[2].clone(),
             ]);
@@ -359,7 +359,7 @@ fn real_main() -> c_int {
                 return 1;
             }
             return thermalcore_bin::daemon_entry::run(vec![
-                "sys.azenith-rianixiathermalcore".to_string(),
+                "sys.spacewar-rianixiathermalcore".to_string(),
                 "--train-bandit".to_string(),
                 args[2].clone(),
                 args[3].clone(),
@@ -411,7 +411,7 @@ fn real_main() -> c_int {
 fn open_app_main_activity() {
     crate::shell::run_tool(
         "am",
-        &["start", "-a", "android.intent.action.MAIN", "zx.azenith/.MainActivity"],
+        &["start", "-a", "android.intent.action.MAIN", "zx.spacewar/.MainActivity"],
     );
 }
 

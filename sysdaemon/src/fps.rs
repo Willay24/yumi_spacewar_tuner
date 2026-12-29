@@ -90,22 +90,22 @@ use crate::log::{debug, info, warn};
 
 /// "<fps> <epoch_ms>", read by the manager's live monitor. Holds `NO_GAME_MARKER` while the
 /// gate is closed.
-pub(crate) const FPS_FILE: &str = "/data/adb/.config/AZenith/API/current_fps";
+pub(crate) const FPS_FILE: &str = "/data/adb/.config/Spacewar/API/current_fps";
 /// "<epoch_ms> <gen> <source> <frames> <sum_us> <hist>", cumulative per-frame intervals
 /// for archdaemon. Holds `NO_GAME_MARKER` while the gate is closed (same pattern). The
 /// `windowmanager` source publishes source `none` with empty counters (rate only).
-pub(crate) const FT_FILE: &str = "/data/adb/.config/AZenith/API/current_frametime";
+pub(crate) const FT_FILE: &str = "/data/adb/.config/Spacewar/API/current_frametime";
 /// Directory `FPS_FILE` lives in; the surfaceflinger source may be the first writer.
-const FPS_DIR: &str = "/data/adb/.config/AZenith/API";
+const FPS_DIR: &str = "/data/adb/.config/Spacewar/API";
 /// "<package> <pid> <uid>" while a game runs, "NULL 0 0" otherwise. Watched with inotify.
-const GAMEINFO_FILE: &str = "/data/adb/.config/AZenith/API/gameinfo";
+const GAMEINFO_FILE: &str = "/data/adb/.config/Spacewar/API/gameinfo";
 /// "true" keeps the fps counter on without a game. Watched with inotify.
-const ALWAYS_ON_FLAG: &str = "/data/adb/.config/AZenith/debug/fps_counter_alwayson";
+const ALWAYS_ON_FLAG: &str = "/data/adb/.config/Spacewar/debug/fps_counter_alwayson";
 /// Manager SharedPreferences holding the sidepanel toggle; read as root and
 /// watched with inotify. The fps sources only run for a game while this says
 /// the sidepanel is enabled — their only live consumer is the sidepanel
 /// (plus the recorder it starts). ALWAYS_ON_FLAG bypasses this gate.
-const SIDEPANEL_PREFS: &str = "/data/data/zx.azenith/shared_prefs/settings.xml";
+const SIDEPANEL_PREFS: &str = "/data/data/zx.spacewar/shared_prefs/settings.xml";
 const SIDEPANEL_PREF_KEY: &str = "gamespace_sidepanel_enabled";
 /// Content of `FPS_FILE` while no game runs and always-on is off.
 pub(crate) const NO_GAME_MARKER: &str = "NO_ACTIVE_GAME";
@@ -124,10 +124,10 @@ const FT_OVERFLOW_US: u64 = 500_000;
 /// confirms or corrects this value.
 const SF_LATENCY_ACTUAL_COL: usize = 5;
 /// Source pin, see the module docs. Missing or empty means automatic.
-const METHOD_FLAG: &str = "/data/adb/.config/AZenith/debug/explicit_fps_mthd";
+const METHOD_FLAG: &str = "/data/adb/.config/Spacewar/debug/explicit_fps_mthd";
 /// Per-package fps rules, one `<package> <rule>` per line (managed via
-/// `azenith-service -aR`). Re-read on every supervisor cycle / focus scan.
-const RULES_FLAG: &str = "/data/adb/.config/AZenith/debug/fps_rules";
+/// `spacewar-service -aR`). Re-read on every supervisor cycle / focus scan.
+const RULES_FLAG: &str = "/data/adb/.config/Spacewar/debug/fps_rules";
 /// Packages that never get the uprobe attached, even without a rules-file
 /// entry. Delta Force is builtin: ACE titles must not be instrumented.
 const BUILTIN_NO_UPROBE: &[&str] = &["com.tencent.tmgp.dfm"];
@@ -1882,7 +1882,7 @@ mod binder {
 }
 
 /// Tracefs side of the binder-tracepoint source: no aya, no BPF program. The
-/// `aztracefs` crate owns a dedicated tracefs instance (`azenithTracefs`) so
+/// `aztracefs` crate owns a dedicated tracefs instance (`spacewarTracefs`) so
 /// the event filter and `trace_pipe` stay isolated from atrace/perfetto. Sender
 /// tgid filtering happens in userspace because tracefs only exposes the
 /// sending thread id (`common_pid`); the kernel filter already narrows the
@@ -1895,7 +1895,7 @@ mod tracefs {
 
     use super::{BinderSource, FRAME_TRANSACTION_CODE};
 
-    const INSTANCE: &str = "azenithTracefs";
+    const INSTANCE: &str = "spacewarTracefs";
     const EVENT: &str = "binder/binder_transaction";
     /// Kernel ring entries kept per CPU for this instance (KB).
     const BUFFER_KB: u32 = 64;

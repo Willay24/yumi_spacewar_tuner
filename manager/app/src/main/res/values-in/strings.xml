@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Tentang Spacewar Tuner</string>
+    <string name="about_spacewar">Tentang Spacewar Tuner</string>
     <string name="about_source_code">Lihat kode sumber di %1$s&lt;br/&gt;Bergabung dengan saluran %2$s kami</string>
     <string name="accent_color">Warna aksen</string>
     <string name="all_checks_finished">Semua pemeriksaan selesai</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Pengaturan aplikasi</string>
     <string name="appearance">Tampilan</string>
     <string name="applist_title">Daftar aplikasi</string>
-    <string name="azenith_version">Versi Spacewar Tuner</string>
+    <string name="spacewar_version">Versi Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Penjadwal I/O seimbang</string>
     <string name="balanced_io_scheduler_desc">Penjadwal yang digunakan oleh profil seimbang</string>
     <string name="balanced_mali_gov">Governor GPU Mali seimbang</string>
@@ -198,7 +198,7 @@
     <string name="label_recommended">Direkomendasikan</string>
     <string name="label_system">Sistem</string>
     <string name="learn_more">Pelajari lebih lanjut</string>
-    <string name="learn_more_desc">Dokumentasi, kode sumber, log perubahan, dan internal AZenith. Pelajari cara kerja fitur dan cara menyesuaikannya dengan aman.</string>
+    <string name="learn_more_desc">Dokumentasi, kode sumber, log perubahan, dan internal Spacewar. Pelajari cara kerja fitur dan cara menyesuaikannya dengan aman.</string>
     <string name="lets_go">Mulai</string>
     <string name="master_switch">Layanan Spacewar Tuner</string>
     <string name="master_switch_desc">Izinkan Spacewar Tuner mengonfigurasi aplikasi ini</string>
@@ -333,7 +333,7 @@
     <string name="str_author">Penulis</string>
     <string name="str_auto_mode">Mode otomatis</string>
     <string name="str_available_nodes">Node target tersedia (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner sudah siap!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner sudah siap!</string>
     <string name="str_backup_configuration">Cadangan konfigurasi</string>
     <string name="str_backup_content_detected_select">Konten cadangan terdeteksi, pilih item yang akan dipulihkan:</string>
     <string name="str_backup_restore">Cadangan dan pemulihan</string>
@@ -374,7 +374,7 @@
     <string name="str_launch_app">Buka aplikasi</string>
     <string name="str_launch_compatibility_check">Mulai pemeriksaan kompatibilitas</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Kami akan menyesuaikan beberapa pengaturan dasar</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Harap berikan Spacewar Tuner akses Root</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Harap berikan Spacewar Tuner akses Root</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Muat file cadangan yang disimpan</string>
     <string name="str_logs_diagnostics">Log dan diagnostik</string>
@@ -437,20 +437,20 @@
     <string name="toast_log_gather_fail">Gagal mengumpulkan log</string>
     <string name="toast_log_save_fail">Gagal menyimpan log</string>
     <string name="toast_log_save_success">Log berhasil disimpan!</string>
-    <string name="toast_log_saved">Log disimpan ke /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Log disimpan ke /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Memulai ulang layanan</string>
     <string name="toast_settings_reset">Pengaturan telah direset</string>
     <string name="toast_update_success">Pembaruan berhasil dipasang!</string>
     <string name="trim_filesystem">Optimasi Trim sistem file</string>
     <string name="trim_filesystem_desc">Kembalikan blok flash yang tidak terpakai di partisi sistem, tingkatkan kinerja baca/tulis I/O</string>
     <string name="uninstall">Copot pemasangan</string>
-    <string name="uninstall_confirm_content">Mencopot pemasangan modul akan menghapus semua file terkait AZenith. Perangkat perlu dimulai ulang agar perubahan diterapkan. Lanjutkan?</string>
+    <string name="uninstall_confirm_content">Mencopot pemasangan modul akan menghapus semua file terkait Spacewar. Perangkat perlu dimulai ulang agar perubahan diterapkan. Lanjutkan?</string>
     <string name="unknown_app">Aplikasi tidak dikenal</string>
     <string name="unknown_package">Paket tidak dikenal</string>
     <string name="version_format">Versi %1$s</string>
     <string name="walt_tunes">Penyesuaian governor WALT</string>
     <string name="walt_tunes_desc">Optimalkan parameter governor WALT, tingkatkan respons penjadwalan CPU</string>
-    <string name="welcome_azenith">Selamat datang di Spacewar Tuner</string>
+    <string name="welcome_spacewar">Selamat datang di Spacewar Tuner</string>
     <string name="yes">Ya</string>
     <string name="str_use_scroll_animation">Gunakan Animasi Gulir</string>
     <string name="str_use_scroll_animation_summary">Aktifkan animasi geser antar halaman</string>
@@ -458,7 +458,7 @@
     <string name="disable_tweak_desc">Jeda penyesuaian profil, governor CPU, dan pengaturan khusus penjadwal I/O</string>
     <string name="gov_settings">Pengaturan Governor</string>
     <string name="gov_settingsdesc">Konfigurasi Governor dan Penjadwal</string>
-    <string name="gov_settingsdesc2">Atur governor CPU dan GPU serta penjadwal I/O yang diterapkan pada setiap profil AZenith.</string>
+    <string name="gov_settingsdesc2">Atur governor CPU dan GPU serta penjadwal I/O yang diterapkan pada setiap profil Spacewar.</string>
     <string name="presets">Preset</string>
     <string name="str_bypass_need_setup">Jalur standby charge belum diatur. Harap selesaikan pengaturan melalui Pemeriksaan Kompatibilitas terlebih dahulu.</string>
     <string name="reboot_required_content">Opsi ini memerlukan mulai ulang perangkat untuk diterapkan. Lanjutkan?</string>
@@ -615,8 +615,8 @@
     <string name="gamespace_boost_desc">Luncurkan langsung dengan governor Spacewar Tuner, thermalcore, dan penjadwalan FPSGO</string>
     <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
     <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
-    <string name="launch_azenith_space">Buka Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Buka Spacewar Tuner Space untuk hub game bergaya konsol, profil cepat, dan kontrol khusus gamepad.</string>
+    <string name="launch_spacewar_space">Buka Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Buka Spacewar Tuner Space untuk hub game bergaya konsol, profil cepat, dan kontrol khusus gamepad.</string>
     <string name="gamespace_hint_select">Pilih</string>
     <string name="gamespace_hint_play">Main</string>
     <string name="gamespace_hint_open">Buka</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Kunci daemon dalam mode aktif alih-alih menjeda saat layar mati</string>
     <string name="gamespace_settings_haptic_desc">Umpan balik getaran taktil saat mengetuk dan mengalihkan sakelar</string>
     <string name="gamespace_settings_toast_desc">Tampilkan notifikasi toast singkat saat profil dan status berganti</string>
-    <string name="gamespace_settings_verbose_log_desc">Tulis diagnostik debug lanjutan ke /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Tulis diagnostik debug lanjutan ke /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Tampilkan ikon peluncur Spacewar Tuner di layar beranda</string>
     <string name="gamespace_restart_failed">Gagal memulai ulang</string>
     <string name="gamespace_saving">Menyimpan…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Konfigurasi Aplikasi</string>
     <string name="gamespace_app_configuration_desc">Pengaturan khusus performa, layar, dan rendering per aplikasi</string>
     <string name="gamespace_reset_overrides">Reset pengaturan khusus</string>
-    <string name="gamespace_azenith_service">Layanan Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">Layanan Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Hook profil aktif</string>
     <string name="cd_crosshair_dot">Lapisan titik tengah</string>
     <string name="cd_crosshair_cross">Lapisan garis silang</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Rekam Layar</string>
     <string name="screenrec_recording_timer">Merekam • %1$s</string>
     <string name="screenrec_recording_in_progress">Perekaman berlangsung</string>
-    <string name="screenrec_saved_location">Tersimpan di Movies/AZenith</string>
+    <string name="screenrec_saved_location">Tersimpan di Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Internal</string>
     <string name="screenrec_audio_mic">Mikrofon</string>
     <string name="screenrec_audio_both">Internal + Mikrofon</string>

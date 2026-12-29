@@ -107,7 +107,7 @@ fn load_inner() -> HashMap<&'static str, u32> {
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
         .collect();
-    let cache = format!("/data/adb/.config/AZenith/debug/archcodes.{sdk}.{inc}");
+    let cache = format!("/data/adb/.config/Spacewar/debug/archcodes.{sdk}.{inc}");
     let marker = cache_marker();
 
     if let Ok(t) = fs::read_to_string(&cache) {

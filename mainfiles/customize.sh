@@ -19,15 +19,15 @@
 SKIPUNZIP=1
 
 # Paths
-MODULE_CONFIG="/data/adb/.config/AZenith"
+MODULE_CONFIG="/data/adb/.config/Spacewar"
 HM_DIR="/data/adb/hybrid-mount"
 HM_CONFIG="$HM_DIR/config.toml"
 API_LEVEL=$(getprop ro.build.version.sdk)
 # shellcheck disable=SC2154
-readonly APK_COMP="$MODPATH/AZenith.apk"
+readonly APK_COMP="$MODPATH/Spacewar.apk"
 readonly TMP_DIR="/data/local/tmp"
-readonly TMP_APK="$TMP_DIR/AZenith_install.apk"
-readonly APP_PKG="zx.azenith"
+readonly TMP_APK="$TMP_DIR/Spacewar_install.apk"
+readonly APP_PKG="zx.spacewar"
 
 # Create File
 make_node() {
@@ -134,7 +134,7 @@ abort_api() {
   echo ""
   echo "! Installation Aborted"
   echo "! Unsupported Android Version Detected"
-  echo "! AZenith requires Android 10 (API 29) or newer."
+  echo "! Spacewar requires Android 10 (API 29) or newer."
   abort "! Your device is currently running API $API_LEVEL."
 }
 
@@ -142,7 +142,7 @@ abort_corrupted() {
   clear
   echo ""
   echo "! Installation Aborted"
-  echo "! The AZenith package appears to be corrupted or incomplete."
+  echo "! The Spacewar package appears to be corrupted or incomplete."
   echo "! Required installation files were not found."
   echo ""
   abort "! Please re-download the module and try again."
@@ -152,15 +152,15 @@ abort_arch() {
   clear
   echo "! Installation Aborted"
   echo "! Unsupported CPU Architecture Detected"
-  echo "! Your device architecture is not compatible with this build of AZenith."
+  echo "! Your device architecture is not compatible with this build of Spacewar."
   echo "! Supported architectures:"
   echo "  • arm64-v8a"
   abort "  • armeabi-v7a"
 }
 
 installation_complete() {
-  echo "- AZenith has been successfully installed"
-  echo "- Thank you for choosing AZenith!"
+  echo "- Spacewar has been successfully installed"
+  echo "- Thank you for choosing Spacewar!"
   echo "- Please reboot your device."
   echo "- Open Manager from Action"
   echo "- Don't forget to grant root access."
@@ -168,9 +168,9 @@ installation_complete() {
 
 # Displaybanner
 echo ""
-echo "              AZenith              "
+echo "              Spacewar              "
 echo ""
-echo "- Installing AZenith..."
+echo "- Installing Spacewar..."
 
 # API Level Check (Require API 29+; API 29-30 deprecated)
 [ "$API_LEVEL" -lt 29 ] && abort_api
@@ -208,8 +208,8 @@ case $ARCH in
 esac
 
 echo "- Extracting binaries for $ARCH_TMP..."
-extract "$ZIPFILE" "libs/$ARCH_TMP/sys.azenith-service" "$TMPDIR"
-extract "$ZIPFILE" "libs/$ARCH_TMP/sys.azenith-appmonitoring" "$TMPDIR"
+extract "$ZIPFILE" "libs/$ARCH_TMP/sys.spacewar-service" "$TMPDIR"
+extract "$ZIPFILE" "libs/$ARCH_TMP/sys.spacewar-appmonitoring" "$TMPDIR"
 cp "$TMPDIR/libs/$ARCH_TMP/"* "$MODPATH/system/bin/"
 rm -rf "$TMPDIR/libs"
 echo "- All binaries installed successfully"
@@ -230,11 +230,11 @@ echo "- Extracting uninstall.sh..."
 extract "$ZIPFILE" uninstall.sh "$MODPATH"
 echo "- Extracting sepolicy.rule..."
 extract "$ZIPFILE" sepolicy.rule "$MODPATH"
-if [ ! -f "$MODULE_CONFIG/gamelist/azenithApplist.json" ]; then
+if [ ! -f "$MODULE_CONFIG/gamelist/spacewarApplist.json" ]; then
     echo "- Generating Applist.json from installed games..."
-    BIN_STAGE="$TMP_DIR/sys.azenith-service"
-    if [ -f "$MODPATH/system/bin/sys.azenith-service" ]; then
-        cp "$MODPATH/system/bin/sys.azenith-service" "$BIN_STAGE" && {
+    BIN_STAGE="$TMP_DIR/sys.spacewar-service"
+    if [ -f "$MODPATH/system/bin/sys.spacewar-service" ]; then
+        cp "$MODPATH/system/bin/sys.spacewar-service" "$BIN_STAGE" && {
             chmod 0755 "$BIN_STAGE"
             "$BIN_STAGE" --generate-game-list >/dev/null 2>&1 || true
             rm -f "$BIN_STAGE"
@@ -260,16 +260,16 @@ if [ -f "$HM_CONFIG" ]; then
 
     if [ -n "$HM_BIN" ]; then
         echo "- Found Hybrid Mount CLI at: $HM_BIN"
-        $HM_BIN api config-patch --patch '{"rules":{"AZenith":{"default_mode":"ignore"}}}' --apply-runtime >/dev/null 2>&1
-        echo "- Runtime policy for AZenith updated to 'ignore'."
+        $HM_BIN api config-patch --patch '{"rules":{"Spacewar":{"default_mode":"ignore"}}}' --apply-runtime >/dev/null 2>&1
+        echo "- Runtime policy for Spacewar updated to 'ignore'."
     else
         echo "- Warning: CLI binary not found in standard paths. Skipping live patch."
     fi
 
-    if ! grep -q "\[rules\.AZenith\]" "$HM_CONFIG"; then
+    if ! grep -q "\[rules\.Spacewar\]" "$HM_CONFIG"; then
         {
             echo ""
-            echo "[rules.AZenith]"
+            echo "[rules.Spacewar]"
             echo 'default_mode = "ignore"'
         } >> "$HM_CONFIG"
         echo "- Permanent rule added to config.toml."
@@ -286,13 +286,13 @@ if [ "$KSU" = "true" ] || [ "$APATCH" = "true" ]; then
 	echo "- KSU/AP Detected, skipping module mount (skip_mount)"
 	# symlink ourselves on $PATH
 	manager_paths="/data/adb/ap/bin /data/adb/ksu/bin"
-	BIN_PATH="/data/adb/modules/AZenith/system/bin"
+	BIN_PATH="/data/adb/modules/Spacewar/system/bin"
 	for dir in $manager_paths; do
 		[ -d "$dir" ] && {
 			echo "- Creating symlink in $dir"
-			ln -sf "$BIN_PATH/sys.azenith-service" "$dir/sys.azenith-service"
-			ln -sf "$BIN_PATH/sys.azenith-service" "$dir/zx" # Binary calls for CLI
-			ln -sf "$BIN_PATH/sys.azenith-appmonitoring" "$dir/sys.azenith-appmonitoring"
+			ln -sf "$BIN_PATH/sys.spacewar-service" "$dir/sys.spacewar-service"
+			ln -sf "$BIN_PATH/sys.spacewar-service" "$dir/zx" # Binary calls for CLI
+			ln -sf "$BIN_PATH/sys.spacewar-appmonitoring" "$dir/sys.spacewar-appmonitoring"
 		}
 	done
 fi
@@ -350,9 +350,9 @@ fi
 echo "- Setting up config.json..."
 CONFIG_EXISTED=false
 [ -f "$MODULE_CONFIG/config.json" ] && CONFIG_EXISTED=true
-BIN_STAGE="$TMP_DIR/sys.azenith-service"
-if [ -f "$MODPATH/system/bin/sys.azenith-service" ]; then
-    cp "$MODPATH/system/bin/sys.azenith-service" "$BIN_STAGE" && {
+BIN_STAGE="$TMP_DIR/sys.spacewar-service"
+if [ -f "$MODPATH/system/bin/sys.spacewar-service" ]; then
+    cp "$MODPATH/system/bin/sys.spacewar-service" "$BIN_STAGE" && {
         chmod 0755 "$BIN_STAGE"
         "$BIN_STAGE" --config-set soc_type "$soctype"
         [ "$CONFIG_EXISTED" = "false" ] && "$BIN_STAGE" --config-set debug_mode false
@@ -363,7 +363,7 @@ fi
 # Spacewar Tuner: hardware scripts, keeping settings from earlier installs
 unzip -o "$ZIPFILE" 'scripts/*' -d "$MODPATH" >&2
 for f in touch_tune.conf nt_scan glyph_torch.conf oem_fix.off; do
-    for old in /data/adb/modules/yumi /data/adb/modules/AZenith; do
+    for old in /data/adb/modules/yumi /data/adb/modules/Spacewar; do
         [ -f "$old/$f" ] && cp "$old/$f" "$MODPATH/$f"
     done
 done
@@ -373,7 +373,7 @@ if [ -d /data/adb/modules/yumi ]; then
     ui_print "- Old tuner module will be removed on reboot"
 fi
 
-extract "$ZIPFILE" AZenith.apk "$MODPATH"
+extract "$ZIPFILE" Spacewar.apk "$MODPATH"
 
 # Install Apps
 APP_INSTALLED=false
@@ -381,7 +381,7 @@ APP_INSTALLED=false
 if ! _prepare_apk; then
     echo "[!] Failed to prepare APK. Continuing without installing manager..." >&2
 else
-    if install_manager "$TMP_APK" "AZenith Manager"; then
+    if install_manager "$TMP_APK" "Spacewar Manager"; then
         APP_INSTALLED=true
     fi
     _cleanup_apk
@@ -390,16 +390,16 @@ fi
 # Enable Launcher and grant permissions ONLY if app installed successfully
 if [ "$APP_INSTALLED" = "true" ]; then
     echo "- Enabling Launcher..."
-    pm enable --user 0 zx.azenith/.Launcher > /dev/null 2>&1
+    pm enable --user 0 zx.spacewar/.Launcher > /dev/null 2>&1
 
     # The module is not mounted yet, so the binary is staged to /data/local/tmp instead of
     # being run from $MODPATH; it is removed again as soon as the grants are done.
     # Without SYSTEM_ALERT_WINDOW Game Space cannot draw its overlay, and a fresh install
     # would show none until the device is rebooted.
     echo "- Setting Permissions..."
-    BIN_STAGE="$TMP_DIR/sys.azenith-service"
-    if [ -f "$MODPATH/system/bin/sys.azenith-service" ]; then
-        cp "$MODPATH/system/bin/sys.azenith-service" "$BIN_STAGE" && {
+    BIN_STAGE="$TMP_DIR/sys.spacewar-service"
+    if [ -f "$MODPATH/system/bin/sys.spacewar-service" ]; then
+        cp "$MODPATH/system/bin/sys.spacewar-service" "$BIN_STAGE" && {
             chmod 0755 "$BIN_STAGE"
             "$BIN_STAGE" --setup-access
             rm -f "$BIN_STAGE"
@@ -413,9 +413,9 @@ fi
 # Remove old module files if available
 echo "- Cleaning old files..."
 [ -f "/data/local/tmp/module.avatar.webp" ] && rm -f "/data/local/tmp/module.avatar.webp"
-if pm list packages | grep -q "azenith.toast"; then
+if pm list packages | grep -q "spacewar.toast"; then
     echo "- Uninstalling old components"
-    pm uninstall --user 0 azenith.toast > /dev/null 2>&1
+    pm uninstall --user 0 spacewar.toast > /dev/null 2>&1
 fi
 
 set_perm_recursive "$MODPATH/system/bin" 0 0 0755 0755

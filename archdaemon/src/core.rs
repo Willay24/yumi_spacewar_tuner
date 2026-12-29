@@ -14,34 +14,34 @@
 
 //! Core types shared across the daemon.
 
-use archconfig::AZenithConfig;
+use archconfig::SpacewarConfig;
 use std::collections::HashMap;
 use std::os::raw::c_int;
 
 pub const MAX_GAME_PIDS: usize = 8;
 
-pub const LOG_TAG: &str = "AZenith";
-pub const LOG_TAG_PROFILE: &str = "AZenith_Profiles";
+pub const LOG_TAG: &str = "Spacewar";
+pub const LOG_TAG_PROFILE: &str = "Spacewar_Profiles";
 
-pub const LOCK_FILE: &str = "/data/adb/.config/AZenith/.lock";
-pub const LOG_FILE: &str = "/data/adb/.config/AZenith/debug/AZenith.log";
-pub const LOG_VFILE: &str = "/data/adb/.config/AZenith/debug/AZenithVerbose.log";
-pub const LOG_FILE_PRELOAD: &str = "/data/adb/.config/AZenith/preload/AZenithPR.log";
+pub const LOCK_FILE: &str = "/data/adb/.config/Spacewar/.lock";
+pub const LOG_FILE: &str = "/data/adb/.config/Spacewar/debug/Spacewar.log";
+pub const LOG_VFILE: &str = "/data/adb/.config/Spacewar/debug/SpacewarVerbose.log";
+pub const LOG_FILE_PRELOAD: &str = "/data/adb/.config/Spacewar/preload/SpacewarPR.log";
 
 pub const LOG_MAX_BYTES: usize = 512 * 1024;
 pub const LOG_KEEP_FILES: i32 = 2;
 
-pub const PROFILE_MODE: &str = "/data/adb/.config/AZenith/API/current_profile";
-pub const GAME_INFO: &str = "/data/adb/.config/AZenith/API/gameinfo";
-pub const GAMELIST: &str = "/data/adb/.config/AZenith/gamelist/azenithApplist.json";
-pub const GAMELIST_APP: &str = "/data/data/zx.azenith/API/azenithApplist.json";
-pub const DAEMON_MODES: &str = "/data/adb/.config/AZenith/API/current_modes";
-pub const MODULE_PROP: &str = "/data/adb/modules/AZenith/module.prop";
-pub const BYPASSCHG_CONFIG: &str = "/data/adb/.config/AZenith/bypasschgconfig";
-pub const SYSTEM_STATUS_FILE: &str = "/data/adb/.config/AZenith/API/system_status";
-pub const DAEMON_STATE_FILE: &str = "/data/adb/.config/AZenith/daemon_state";
-pub const BINDER_COMPANION_LOCK_PATH: &str = "/data/adb/.config/AZenith/binder_companion.lock";
-pub const PRELAUNCH_FILE: &str = "/data/adb/.config/AZenith/prelaunch";
+pub const PROFILE_MODE: &str = "/data/adb/.config/Spacewar/API/current_profile";
+pub const GAME_INFO: &str = "/data/adb/.config/Spacewar/API/gameinfo";
+pub const GAMELIST: &str = "/data/adb/.config/Spacewar/gamelist/spacewarApplist.json";
+pub const GAMELIST_APP: &str = "/data/data/zx.spacewar/API/spacewarApplist.json";
+pub const DAEMON_MODES: &str = "/data/adb/.config/Spacewar/API/current_modes";
+pub const MODULE_PROP: &str = "/data/adb/modules/Spacewar/module.prop";
+pub const BYPASSCHG_CONFIG: &str = "/data/adb/.config/Spacewar/bypasschgconfig";
+pub const SYSTEM_STATUS_FILE: &str = "/data/adb/.config/Spacewar/API/system_status";
+pub const DAEMON_STATE_FILE: &str = "/data/adb/.config/Spacewar/daemon_state";
+pub const BINDER_COMPANION_LOCK_PATH: &str = "/data/adb/.config/Spacewar/binder_companion.lock";
+pub const PRELAUNCH_FILE: &str = "/data/adb/.config/Spacewar/prelaunch";
 
 pub const MY_PATH: &str =
     "/system/bin:/system/xbin:/data/adb/ap/bin:/data/adb/ksu/bin:/data/adb/magisk:/debug_ramdisk:/sbin:/sbin/su:/su/bin:/su/xbin:/data/data/com.termux/files/usr/bin";
@@ -337,7 +337,7 @@ impl Default for PowerState {
     }
 }
 
-/// Snapshot of a package's pre-existing GameManager state before AZenith modifies it.
+/// Snapshot of a package's pre-existing GameManager state before Spacewar modifies it.
 #[derive(Debug, Clone, Default)]
 pub struct GameSnapshot {
     pub parsed_ok: bool,
@@ -381,7 +381,7 @@ pub struct DaemonContext {
     pub need_profile_checkup: bool,
     pub pid_retries: i32,
     pub binder_companion_lock_path: String,
-    pub config: AZenithConfig,
+    pub config: SpacewarConfig,
     pub last_freqoffset: [u8; crate::android_ffi::PROP_VALUE_MAX],
     /// Signature of the inputs that dictate whether `applyfreqbalance` must be
     /// re-applied (freqoffset value, screen state, profile mode). Used to turn
@@ -408,7 +408,7 @@ impl DaemonContext {
             need_profile_checkup: false,
             pid_retries: 0,
             binder_companion_lock_path: BINDER_COMPANION_LOCK_PATH.to_string(),
-            config: AZenithConfig::default(),
+            config: SpacewarConfig::default(),
             last_freqoffset: [0; crate::android_ffi::PROP_VALUE_MAX],
             last_balance_sig: String::new(),
             prev_ai_state: [0; 16],

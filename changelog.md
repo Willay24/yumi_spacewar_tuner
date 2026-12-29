@@ -1,7 +1,7 @@
-## AZenith 5.6.0 (MoonShot)
+## Spacewar 5.6.0 (MoonShot)
 ### • Changelog
 - **Manager Overhaul**: Material 3 Expressive redesign, refined animations, new Personalization options, and full 84-language localization.
-- **New AZenith Space**: Landscape, gamepad-first Game Space with Material 3 Expressive UI, Dynamic Waves, custom wallpapers, BGM/SFX, and floating app windows.
+- **New Spacewar Space**: Landscape, gamepad-first Game Space with Material 3 Expressive UI, Dynamic Waves, custom wallpapers, BGM/SFX, and floating app windows.
 - **New Game Assistant Sidepanel**: Customizable in-game dashboard featuring Live Monitor, Crosshair, Touch Macro, Screen Recorder, Per-App Color Scheme, and Quick Tools.
 - **New FPS Telemetry**: Track in-game FPS, frametime pacing, 1% / 0.1% Low, and CPU/GPU load via the new multi-source FPS engine.
 - **New Standby Charge**: Holds your battery level during gaming sessions with a 20% safety floor (replaces Bypass Charging).
@@ -10,7 +10,7 @@
 - Various bug fixes and stability improvements.
 
 
-## AZenith 5.3
+## Spacewar 5.3
 ### • Changelog
 - Fixed an issue where daemon use 100% of cpu usage
 - Fixed an issue where Profile failed to rotate in many A16 Roms
@@ -19,7 +19,7 @@
 - Small Optimization in backend flow
 
 
-## AZenith 5.2
+## Spacewar 5.2
 ### • Changelog
 - Minor UI Improvement: Implemented a scrollable page and simplified design
 - Fixed a blank icons on notifications
@@ -38,7 +38,7 @@
 - Optimized Daemon Flow...
 
 
-## AZenith 5.1
+## Spacewar 5.1
 ### • Changelog
 - Fixed an issue where app Force Closed issue in Miui and HyperOS Roms
 - Fixed an issue where MediaTek Settings / Snapdragon Settings Labeled as unavailable in some Roms
@@ -57,16 +57,16 @@
   pl, pt, ru, tl, tr, vi, zh-rCN) by @YIDYIF
 
 
-## AZenith 5.0.4
+## Spacewar 5.0.4
 ### • Changelog
 - Fixed an Anti-Bootloop issue on KSU Metamodule mode
-- Refactored AZenith Service to a **Fully Event-Driven** 
+- Refactored Spacewar Service to a **Fully Event-Driven** 
 - Removed the refresh rates mapping data (everything related to refresh rates are maintained by manager now)
 - Try Fix an issue where Java Daemon always crashed in Miui Roms
 - Lower the minimum supported Android to **Android 10 (SDK 29)**
 
 
-## AZenith 5.0
+## Spacewar 5.0
 ### • Changelog
 - **Major UI Overhaul**: Implemented a significant redesign of the user interface for a cleaner and more modern experience.
 - Added a new Setup Screen/Onboarding wizard for first-time installations.
@@ -87,8 +87,8 @@
 **Backend & Performance:**
 - **Compatibility Update**: Raised the minimum supported Android version to **Android 11 (SDK 30)**.
 - Fully migrated the **Tweak script** and **Utility script** to **Rust** for maximum execution speed and safety.
-- Integrated a new **Java Companion (System Monitor)** directly into the AZenith App.
-- Refactored AZenith Service to a **semi Event-Driven** architecture for faster response times and improved efficiency.
+- Integrated a new **Java Companion (System Monitor)** directly into the Spacewar App.
+- Refactored Spacewar Service to a **semi Event-Driven** architecture for faster response times and improved efficiency.
 - Added a simple **Antibootloop** protection mechanism to prevent system hangs on startup.
 - Added file-based configuration saving for **Refresh Rate mapping**, fixing a widespread bug where devices incorrectly applied refresh rate values.
 - Added new system optimizations including **TCP tweaks, Schedstat, IO tweaks, and Virtual Memory (VM) tuning**.
@@ -98,7 +98,7 @@
 - Fixed a bug where **MediaTek** devices failed to lock to maximum frequencies in Performance Mode.
 
 
-## AZenith 4.5
+## Spacewar 4.5
 ### • Changelog - CI 1213-57ff2ab
 - Fix initiate logic on Limit Freq slider 
 - Added flag to restore normal frequencies when limit freq is Disabled
@@ -116,7 +116,7 @@
 - Revert Daemon state use properties, and use .lock file instead
 
 
-## AZenith 4.3
+## Spacewar 4.3
 ### • Changelog - CI 1070-b60aaa9
 - Fix data in Device Recognition Files
 
@@ -137,11 +137,11 @@
 - Added Custom Banner (same compatibility as load config)
 - Update Chipset Name recognition databases with 900+ Entries
 - Added Device Name recognition databases with 3000+ Entries
-- Saved applist now doesn't replace the old one after updating azenith
+- Saved applist now doesn't replace the old one after updating spacewar
 - Refactor uninstaller script
 
 
-## AZenith 4.2
+## Spacewar 4.2
 ### • Changelog
 - Added ID, KR, JA, JV, and ZN translation in the WebUI
 - Added gpu mali 'power_policy' for MediaTek
@@ -156,12 +156,12 @@
 - Fix Game Preload toggle won't checked
 
 
-## AZenith 4.0
+## Spacewar 4.0
 ### • Changelog
 - Underscale settings now using option based on percentage
 - Added light theme on webui(follow system)
 - Readded Manual/Idle Mode with new logic
-- Expose the Profiler Interface in the daemon | access by running "sys.azenith-profiler 1|2|3"
+- Expose the Profiler Interface in the daemon | access by running "sys.spacewar-profiler 1|2|3"
 - Drop "dumpsys" detection to reduce overhead
 - Fix CPUfreq limiter to correctly apply the selected frequency
 - Reduce loop interval from 15sec to 5sec (45sec if Preload is active)
@@ -172,7 +172,7 @@
 - Minor optimization in daemon flow...
 
 
-## AZenith 3.8
+## Spacewar 3.8
 ### • Changelog
 - Added I/O Scheduler settings
 - Fix an issue where webui causing a random reboot
@@ -182,12 +182,12 @@
 - Some optimization in background flow...
 
 
-## AZenith 3.6
+## Spacewar 3.6
 ### • Changelog
 - Re Added Lite mode
 - Add Resolution Changer / Underscale
 - Color Scheme a.k.a Color boost now applied on boot
-- Migrate restover azenith config into persistence properties
+- Migrate restover spacewar config into persistence properties
 - Remove force target opp index
 - Remove custom game governor(performance by default)
 - Limit cpu frequency now applied in both balanced and powersaves profiles
@@ -196,23 +196,23 @@
 - Other improvements in backend services
 
 
-## AZenith 3.4
+## Spacewar 3.4
 ### • Changelog 
 - Major changes in backend flow
 - Replace file-based saving value with persistence.prop.
 - Add an option to enable or disable Toast notification(enabled by default).
 - switch cat with getprop to increase efficiency.
 - Resolved issue where cpufreq locked at max in Powersave mode.
-- Implement android logcat (system logging) in daemon and sh script, check using "logcat | grep -i azenith"
+- Implement android logcat (system logging) in daemon and sh script, check using "logcat | grep -i spacewar"
 - Add Disable tracing option.
 - Add JIT(Just In Time) Option.
 - Updated uninstaller.sh to correctly remove symlinks from /ksu/bin and /ap/bin.
-- Daemon state is now stored in system prop, check using "getprop | grep azenith"
+- Daemon state is now stored in system prop, check using "getprop | grep spacewar"
 - Improving logging messages for better readability
 - Restructuring codes...
 
 
-## AZenith 3.3
+## Spacewar 3.3
 ### • Changelog
 - Fix CPU Governor Permission and Cpu Frequency anomalies
 - Fix Webui Governor Settings (missing permissions)
@@ -227,14 +227,14 @@
 - Improve ksu exec logic
 
 
-## AZenith 3.1
+## Spacewar 3.1
 ### • Changelog
 - Add searchbar for gamelist edit in WebUi
 - Update mediatek disable thermal
 - Refactoring codes...
 
 
-## AZenith 3.0
+## Spacewar 3.0
 ### • Changelog
 - Compile with ndk-build to support MultiArch
 - Rebrand to universal performance module
@@ -246,7 +246,7 @@
 - Fix missing custom governor file in installation
 
 
-## AZenith 2.8
+## Spacewar 2.8
 ### • Changelog
 - Update : Initial Support for Snapdragon
 - Change : FSTrim is not set on boot now
@@ -257,7 +257,7 @@
 - Change : Refactoring script and other improvement on flow and Logic
 
 
-## AZenith 2.6
+## Spacewar 2.6
 ### • Changelog
 - Change : Change the logic of the slider in webUi and optimize it for low end devices
 - Change : Compress webui and convert it gif to Webp
@@ -265,7 +265,7 @@
 - Change : increase the interval for Real time monitoring
 
 
-## AZenith 2.5
+## Spacewar 2.5
 ### • Changelog
 - Update : Added color scheme settings based on Zirelia 1.0
 - Change : Removed Lite Mode
@@ -295,27 +295,27 @@
 - Change : Decrease perf_cpu_time_max_percent from 3 => 1
 
 
-## AZenith 2.4
+## Spacewar 2.4
 ### • Changelog
 - Changes : Redesign the WebUI a little bit to enhance stability and user experiences
 - Updates : Add 2 new profiles, ECO Mode(Powersave) and Balanced Performance(Lite Mode)
 - Updates : Remove toggle to force performance profile manually because it's buggy and unstable
 - Fixes : Fix a problem where webui won't load after restarting Daemon
-- Fixes : Restarting Daemon now doesn't take times and restart immediately (It took 45 Seconds in AZenith 2.0)
+- Fixes : Restarting Daemon now doesn't take times and restart immediately (It took 45 Seconds in Spacewar 2.0)
 - Changes : Remove button to Kill the service since we don't really have to use it
-- Changes : Move all startup process from service.sh to main AZenith Process for faster process and reduce child process
+- Changes : Move all startup process from service.sh to main Spacewar Process for faster process and reduce child process
 - Update : Add new logic to change from Balanced profile to ECO Mode and vice versa
 - Change : New Logging method for better Readability, I also added Preload Log to check all game libraries that has been processed by VMT
 - Update : New Logic to change profiler, using 2 different dumpsys in different flow but still in the same loop, this is prevent a bug where performance profile always run without opening any games.
 - Changes : Daemon now run directly to improve responsiveness and faster process
-- Changes : Move all AZenith file libraries from /AZenith/libs to /AZenith/system/bin
+- Changes : Move all Spacewar file libraries from /Spacewar/libs to /Spacewar/system/bin
 - Changes : Merge some small process to one single flow
 - Updates : Add toggle to enable Lite Mode (balanced Performance)
 - Changes : Limit Max Frequency now only work on ECO Mode and Lock High Frequency works only in High Performance Mode
 - Updates : Add new path to bypass charging : /mt-battery/disable_charger
 
 
-## AZenith 2.0
+## Spacewar 2.0
 ### • Changelog
 - Increase Loop delay to 35 Seconds when Using GamePreload to reduce usage
 - Fix bootloop issue on some devices
@@ -325,7 +325,7 @@
 - Bypass charge now only supports Specific Devices!
 
 
-## AZenith 1.9
+## Spacewar 1.9
 ### • Changelog
 - Introducing Game Preload, Preload game libs to memory to reduce load time and minimize lag
 - Ram Freed, Kill background apps when entering performance profiles to reduce ram usage
@@ -334,21 +334,21 @@
 - Removed the script to kill mlbb when it's in the background for too long
 - Adjust the monitoring loops to 15 S
 - Drop PID detection and using dumpsys activity recents instead
-- Refining Module Logging, now it has 2 logging files, /data/AZenith/AZenith.log && /data/AZenith/AZenithMon.log thanks to @kanaochar
+- Refining Module Logging, now it has 2 logging files, /data/Spacewar/Spacewar.log && /data/Spacewar/SpacewarMon.log thanks to @kanaochar
 
 
-## AZenith 1.8 R2
+## Spacewar 1.8 R2
 ### • Changelog
 - Fix Profiler, some settings wouldn't work without this one
 
 
-## AZenith 1.8 R1
+## Spacewar 1.8 R1
 ### • Changelog
 - Optimizing Script
 - Added a script to clear background apps on Performance Profiles
 
 
-## AZenith 1.7
+## Spacewar 1.7
 ### • Changelog
 - Optimize Performance Script and Tweak
 - Added Feature to Underclock CPU Frequency
@@ -359,7 +359,7 @@
 - Fix a bug where ML High Prior always killed the Monitoring Service
 
 
-## AZenith 1.2
+## Spacewar 1.2
 ### • Changelog
 - Fix a bug where service won't start again after being disabled
 - Fix Volt Opt wont save the Value before Disabling it
@@ -370,7 +370,7 @@
 - Some rework on Monitoring Service (Background Service)
 
 
-## AZenith 1.0
+## Spacewar 1.0
 ### • Changelog
 - Initial Release on Github
 - Sync with Encore 2.3 WebUi

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">AZenith-ийн тухай</string>
+    <string name="about_spacewar">Spacewar-ийн тухай</string>
     <string name="about_source_code">%1$s-ээр эх кодыг үзэх&lt;br/&gt;манай %2$s сувагт нэгдэх</string>
     <string name="accent_color">Өнгөний схем</string>
     <string name="all_checks_finished">Бүх шалгалт дууссан</string>
-    <string name="all_set">Бүх зүйл бэлэн, та одоо AZenith-ийг ашиглаж болно</string>
+    <string name="all_set">Бүх зүйл бэлэн, та одоо Spacewar-ийг ашиглаж болно</string>
     <string name="allow_verbose_log">Дэлгэрэнгүй бүртгэл гаргах (демон)</string>
     <string name="android_version">Android хувилбар</string>
     <string name="app_name">Spacewar Tuner</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Програмын тохиргоо</string>
     <string name="appearance">Гадаад байдал</string>
     <string name="applist_title">Програмын жагсаалт</string>
-    <string name="azenith_version">Spacewar Tuner хувилбар</string>
+    <string name="spacewar_version">Spacewar Tuner хувилбар</string>
     <string name="balanced_io_scheduler">Тэнцвэртэй I/O хуваарьлагч</string>
     <string name="balanced_io_scheduler_desc">Тэнцвэртэй тохиргоонд ашиглах хуваарьлагч</string>
     <string name="balanced_mali_gov">Тэнцвэртэй Mali GPU зохицуулагч</string>
     <string name="balanced_mali_gov_desc">Тэнцвэртэй тохиргоонд ашиглах GPU зохицуулагч</string>
     <string name="banner">Тууз</string>
     <string name="bcharging">Давхар цахилгаан хангамж</string>
-    <string name="bcharging_desc">AZenith-ийн давхар цахилгаан хангамжийн функцийг тохируулах</string>
+    <string name="bcharging_desc">Spacewar-ийн давхар цахилгаан хангамжийн функцийг тохируулах</string>
     <string name="bypass_not_supported">Энэ төхөөрөмж дээр энэ функц дэмжигдэхгүй</string>
     <string name="cd_app_icon">Програмын дүрс</string>
     <string name="cd_back">Буцах</string>
@@ -166,10 +166,10 @@
     <string name="label_recommended">Санал болгож буй</string>
     <string name="label_system">Систем</string>
     <string name="learn_more">Дэлгэрэнгүй</string>
-    <string name="learn_more_desc">Баримт бичиг, эх код, өөрчлөлтийн бүртгэл болон AZenith-ийн үндсэн зарчмуудын тайлбар. Функцийг хэрхэн хэрэгжүүлэх, аюулгүй өөрчлөх аргыг олж мэдэх</string>
+    <string name="learn_more_desc">Баримт бичиг, эх код, өөрчлөлтийн бүртгэл болон Spacewar-ийн үндсэн зарчмуудын тайлбар. Функцийг хэрхэн хэрэгжүүлэх, аюулгүй өөрчлөх аргыг олж мэдэх</string>
     <string name="lets_go">Эхлүүлэх</string>
     <string name="master_switch">Ерөнхий унтраалга</string>
-    <string name="master_switch_desc">AZenith-д энэ аппыг тохируулахыг зөвшөөрөх</string>
+    <string name="master_switch_desc">Spacewar-д энэ аппыг тохируулахыг зөвшөөрөх</string>
     <string name="max_val">Хамгийн их (%1$d)</string>
     <string name="memory_killer">Санах ой цэвэрлэгч</string>
     <string name="memory_killer_desc">Тоглоом эхлэх үед RAM санах ойг чөлөөлөх</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Зохиогч</string>
     <string name="str_auto_mode">Автомат горим</string>
     <string name="str_available_nodes">Боломжтой зорилтот цэгүүд (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner бэлэн боллоо!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner бэлэн боллоо!</string>
     <string name="str_backup_configuration">Тохиргоог нөөцлөх</string>
     <string name="str_backup_content_detected_select">Нөөц агуулга илэрсэн. Сэргээх зүйлээ сонгоно уу:</string>
     <string name="str_backup_restore">Нөөц ба сэргээлт</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Програмыг ажиллуулах</string>
     <string name="str_launch_compatibility_check">Тохирох шалгалтыг эхлүүлэх</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Цөөн хэдэн үндсэн тохиргоог тохируулъя</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">AZenith-д Root эрх олгоно уу</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Spacewar-д Root эрх олгоно уу</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Өмнө хадгалсан нөөц файлыг ачаалах</string>
     <string name="str_logs_diagnostics">Бүртгэл ба оношлогоо</string>
@@ -390,7 +390,7 @@
     <string name="str_welcome_to">Тавтай морилно уу</string>
     <string name="str_you_re_all_set">Тохиргоо дууссан</string>
     <string name="support_us">Биднийг дэмжих</string>
-    <string name="support_us_desc">Хөгжүүлэлтэд туслаж, AZenith-ийг үргэлжлүүлэн сайжруулахад дэмжлэг үзүүлэх</string>
+    <string name="support_us_desc">Хөгжүүлэлтэд туслаж, Spacewar-ийг үргэлжлүүлэн сайжруулахад дэмжлэг үзүүлэх</string>
     <string name="tap_haptic_feedback">Мэдрэгчтэй хариу үйлдэл</string>
     <string name="theme">Сэдэв</string>
     <string name="theme_desc">Сэдэв болон өнгөний схемийг өөрчлөх</string>
@@ -404,20 +404,20 @@
     <string name="toast_log_gather_fail">Бүртгэл цуглуулахад алдаа гарлаа</string>
     <string name="toast_log_save_fail">Бүртгэл хадгалахад алдаа гарлаа</string>
     <string name="toast_log_save_success">Бүртгэл амжилттай хадгалагдлаа!</string>
-    <string name="toast_log_saved">Бүртгэл /sdcard/AZenith.log-д хадгалагдлаа</string>
+    <string name="toast_log_saved">Бүртгэл /sdcard/Spacewar.log-д хадгалагдлаа</string>
     <string name="toast_restarting_service">Үйлчилгээг дахин эхлүүлж байна</string>
     <string name="toast_settings_reset">Тохиргоо сэргээгдсэн</string>
     <string name="toast_update_success">Шинэчлэлт амжилттай суулгагдлаа!</string>
     <string name="trim_filesystem">Файлын систем Trim оновчлол</string>
     <string name="trim_filesystem_desc">Системийн хуваалтад ашиглагдаагүй флаш санах ойн блокуудыг чөлөөлж, I/O унших/бичих гүйцэтгэлийг сайжруулах</string>
     <string name="uninstall">Устгах</string>
-    <string name="uninstall_confirm_content">Модулийг устгах нь AZenith-ийн бүх файлыг устгана. Төхөөрөмжийг дахин эхлүүлэх шаардлагатай. Үргэлжлүүлэх үү?</string>
+    <string name="uninstall_confirm_content">Модулийг устгах нь Spacewar-ийн бүх файлыг устгана. Төхөөрөмжийг дахин эхлүүлэх шаардлагатай. Үргэлжлүүлэх үү?</string>
     <string name="unknown_app">Тодорхойгүй програм</string>
     <string name="unknown_package">Тодорхойгүй багц</string>
     <string name="version_format">Хувилбар %1$s</string>
     <string name="walt_tunes">WALT зохицуулагчийн тохируулга</string>
     <string name="walt_tunes_desc">WALT зохицуулагчийн параметрүүдийг оновчтой болгож, CPU хуваарийн хариу үйлдлийн хурдыг сайжруулах</string>
-    <string name="welcome_azenith">AZenith-д тавтай морилно уу</string>
+    <string name="welcome_spacewar">Spacewar-д тавтай морилно уу</string>
     <string name="yes">Тийм</string>
     <string name="str_use_scroll_animation">Гүйлгэх хөдөлгөөнт дүрсийг ашиглах</string>
     <string name="str_use_scroll_animation_summary">Хуудас хооронд шудрах хөдөлгөөнт дүрсийг идэвхжүүлэх</string>
@@ -446,7 +446,7 @@
     <string name="personalization_title">Хувийн тохиргоо</string>
     <string name="personalization_desc">Онцлох өнгө, баннер зураг болон интерфейсийн эффект</string>
     <string name="show_notifications">Одоогийн профайлын мэдэгдэл харуулах</string>
-    <string name="dialog_exit_confirm_title">AZenith-ийг хаах уу?</string>
+    <string name="dialog_exit_confirm_title">Spacewar-ийг хаах уу?</string>
     <string name="dialog_exit_confirm_content">Та аппаас гарахдаа итгэлтэй байна уу?</string>
     <string name="dialog_exit_confirm_button">Гарах</string>
     <string name="spec_material_you">Материал Та</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Spacewar Tuner зохицуулагч, ThermalCore болон FPSGO төлөвлөлтөөр шууд ажиллуулах</string>
     <string name="gamespace_boost_title">Spacewar Tuner тоглоом хурдасгуур</string>
     <string name="gamespace_engine_store">Spacewar Tuner хөдөлгүүр</string>
-    <string name="launch_azenith_space">Spacewar Tuner Space нээх</string>
-    <string name="launch_azenith_space_desc">Консол маягийн тоглоомын төв, хурдан профайл болон геймпад удирдлагатай Spacewar Tuner Space-г нээнэ үү.</string>
+    <string name="launch_spacewar_space">Spacewar Tuner Space нээх</string>
+    <string name="launch_spacewar_space_desc">Консол маягийн тоглоомын төв, хурдан профайл болон геймпад удирдлагатай Spacewar Tuner Space-г нээнэ үү.</string>
     <string name="gamespace_hint_select">Сонгох</string>
     <string name="gamespace_hint_play">Тоглох</string>
     <string name="gamespace_hint_open">Нээх</string>
@@ -625,7 +625,7 @@
     <string name="gamespace_hint_tuning">Тохиргоо</string>
     <string name="gamespace_hint_wallpaper">Дэвсгэр зураг</string>
     <string name="gamespace_perf_thermal">Гүйцэтгэл ба Дулаан</string>
-    <string name="gamespace_perf_thermal_desc">AZenith-ээр FPSGO, GPU болон дулааны хязгаарыг тохируулна уу.</string>
+    <string name="gamespace_perf_thermal_desc">Spacewar-ээр FPSGO, GPU болон дулааны хязгаарыг тохируулна уу.</string>
     <string name="gamespace_play_game">Тоглох</string>
     <string name="gamespace_spotlight">Онцлох</string>
     <string name="gamespace_tab_games">Тоглоом</string>
@@ -635,12 +635,12 @@
     <string name="gamespace_tuned">Идэвхтэй</string>
     <string name="gamespace_untuned">Идэвхгүй</string>
     <string name="gamespace_exit_title">GameSpace-ээс гарах уу?</string>
-    <string name="gamespace_exit_desc">GameSpace орчныг хааж Spacewar Tuner руу буцах, эсвэл AZenith-ийг мөн хаана уу.</string>
+    <string name="gamespace_exit_desc">GameSpace орчныг хааж Spacewar Tuner руу буцах, эсвэл Spacewar-ийг мөн хаана уу.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">GameSpace-ээс гарах</string>
     <string name="gamespace_exit_shell_subtitle">Энгийн апп харагдац руу буцах</string>
-    <string name="gamespace_exit_app">AZenith-ээс гарах</string>
-    <string name="gamespace_exit_app_subtitle">AZenith-ийг бүрэн хаах</string>
+    <string name="gamespace_exit_app">Spacewar-ээс гарах</string>
+    <string name="gamespace_exit_app_subtitle">Spacewar-ийг бүрэн хаах</string>
     <string name="gamespace_info_module">Модулийн төлөв</string>
     <string name="gamespace_info_pid">Үйлчилгээний PID</string>
     <string name="gamespace_info_battery">Батерей</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Дэлгэц унтарсан үед түр зогсоохын оронд үйлчилгээг идэвхтэй горимд түгжих</string>
     <string name="gamespace_settings_haptic_desc">Товч болон сэлгүүр дарахад чичиргээт хариу өгөх</string>
     <string name="gamespace_settings_toast_desc">Профайл болон төлөв солигдоход товч мэдэгдэл харуулах</string>
-    <string name="gamespace_settings_verbose_log_desc">Дэлгэрэнгүй дибаг логийг /data/adb/.config/AZenith руу бичих</string>
+    <string name="gamespace_settings_verbose_log_desc">Дэлгэрэнгүй дибаг логийг /data/adb/.config/Spacewar руу бичих</string>
     <string name="gamespace_settings_show_icon_desc">Нүүр дэлгэцэд Spacewar Tuner дүрсийг харуулах</string>
     <string name="gamespace_restart_failed">Дахин эхлүүлж чадсангүй</string>
     <string name="gamespace_saving">Хадгалж байна…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Аппын тохиргоо</string>
     <string name="gamespace_app_configuration_desc">Апп тус бүрийн гүйцэтгэл, дэлгэц ба рендерийн тусгай тохиргоо</string>
     <string name="gamespace_reset_overrides">Тусгай тохиргоо сэргээх</string>
-    <string name="gamespace_azenith_service">Spacewar Tuner үйлчилгээ</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner үйлчилгээ</string>
     <string name="gamespace_active_profile_hooks">Идэвхтэй профайлын холбоос</string>
     <string name="cd_crosshair_dot">Төвийн цэгийн давхарга</string>
     <string name="cd_crosshair_cross">Хөндлөн зураасны давхарга</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Дэлгэц бичих</string>
     <string name="screenrec_recording_timer">Бичиж байна • %1$s</string>
     <string name="screenrec_recording_in_progress">Бичлэг хийгдэж байна</string>
-    <string name="screenrec_saved_location">Movies/AZenith-д хадгалагдлаа</string>
+    <string name="screenrec_saved_location">Movies/Spacewar-д хадгалагдлаа</string>
     <string name="screenrec_audio_internal">Дотоод</string>
     <string name="screenrec_audio_mic">Микрофон</string>
     <string name="screenrec_audio_both">Дотоод + Микрофон</string>

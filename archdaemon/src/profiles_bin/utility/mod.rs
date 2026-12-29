@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! Utility commands merged from `binutils` (`sys.azenith-utilityconf`).
+//! Utility commands merged from `binutils` (`sys.spacewar-utilityconf`).
 
 use crate::profiles_bin::utils::logging::{log_debug, log_error, log_info, log_warn};
 use crate::profiles_bin::utils::{cfg, chmod, getprop, resetprop, setprop, systemv};
@@ -197,8 +197,8 @@ pub fn setrefreshrates(rate: &str) {
 
     let rate_arg = target_fps.to_string();
     let ok = crate::shell::am_broadcast(
-        "zx.azenith.SET_FPS",
-        "zx.azenith/.RefreshRateReceiver",
+        "zx.spacewar.SET_FPS",
+        "zx.spacewar/.RefreshRateReceiver",
         &["--ei", "fps", &rate_arg],
     );
 
@@ -209,7 +209,7 @@ pub fn setrefreshrates(rate: &str) {
     }
 }
 
-/// Pids of the running service daemon (`sys.azenith-service --run`),
+/// Pids of the running service daemon (`sys.spacewar-service --run`),
 /// excluding this process. Matched on argv exactly, unlike `pkill -f`
 /// patterns, so a short-lived CLI invocation of this same binary can
 /// restart the daemon without matching (and killing) itself.
@@ -260,7 +260,7 @@ fn daemon_pids() -> Vec<i32> {
         if parts.len() >= 2 {
             let argv0 = String::from_utf8_lossy(parts[0]);
             let base = argv0.rsplit('/').next().unwrap_or("");
-            if matches!(base, "sys.azenith-service" | "zx")
+            if matches!(base, "sys.spacewar-service" | "zx")
                 && matches!(parts[1], b"--run" | b"-r")
             {
                 out.push(pid);
@@ -274,7 +274,7 @@ pub fn restartservice() {
     let mut targets: Vec<i32> = Vec::new();
     targets.extend(crate::thermalcore_bin::loop_pids());
     targets.extend(daemon_pids());
-    targets.extend(pids_containing("sys.azenith-appmonitoring"));
+    targets.extend(pids_containing("sys.spacewar-appmonitoring"));
     targets.sort_unstable();
     targets.dedup();
 
@@ -299,9 +299,9 @@ pub fn restartservice() {
         }
     }
 
-    setprop("sys.azenith.state", "stopped");
+    setprop("sys.spacewar.state", "stopped");
 
-    if systemv("AZENITH_KEEP_LOGS=1 sh /data/adb/modules/AZenith/service.sh &") != 0 {
+    if systemv("SPACEWAR_KEEP_LOGS=1 sh /data/adb/modules/Spacewar/service.sh &") != 0 {
         log_error("daemon", "service restart failed");
     } else {
         log_info("daemon", "services restarted");

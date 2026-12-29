@@ -20,11 +20,11 @@ q() {
     pkill -9 -f "$1"
 }
 
-resetprop | awk -F'[][]' '/persist\.sys\.azenith/ {print $2}' | while read -r prop; do
+resetprop | awk -F'[][]' '/persist\.sys\.spacewar/ {print $2}' | while read -r prop; do
     resetprop -p --delete "$prop"
 done
 
-for prop in sys.azenith.state sys.azenith.service sys.azenith.litemode; do
+for prop in sys.spacewar.state sys.spacewar.service sys.spacewar.litemode; do
     resetprop --delete "$prop" 2>/dev/null
 done
 
@@ -39,11 +39,11 @@ for prop in \
     resetprop -p --delete "$prop"
 done
 
-: > "/data/adb/modules/AZenith/remove"
+: > "/data/adb/modules/Spacewar/remove"
 
 # Stop running daemons before removing config directories so they cannot
 # recreate files during uninstall.
-for bin in sys.azenith-rianixiathermalcore sys.azenith-service sys.azenith-appmonitoring; do
+for bin in sys.spacewar-rianixiathermalcore sys.spacewar-service sys.spacewar-appmonitoring; do
     for p in $(/system/bin/toybox pidof "$bin" 2>/dev/null); do
         kill -TERM "$p" 2>/dev/null
     done
@@ -51,33 +51,33 @@ done
 wait_i=0
 while [ "$wait_i" -lt 20 ]; do
     alive=""
-    for bin in sys.azenith-rianixiathermalcore sys.azenith-service sys.azenith-appmonitoring; do
+    for bin in sys.spacewar-rianixiathermalcore sys.spacewar-service sys.spacewar-appmonitoring; do
         [ -n "$(/system/bin/toybox pidof "$bin" 2>/dev/null)" ] && alive=1
     done
     [ -z "$alive" ] && break
     sleep 0.1
     wait_i=$((wait_i + 1))
 done
-for bin in sys.azenith-rianixiathermalcore sys.azenith-service sys.azenith-appmonitoring; do
+for bin in sys.spacewar-rianixiathermalcore sys.spacewar-service sys.spacewar-appmonitoring; do
     for p in $(/system/bin/toybox pidof "$bin" 2>/dev/null); do
         kill -KILL "$p" 2>/dev/null
     done
 done
-q zx.azenith.screenrec.ScreenRecMain
+q zx.spacewar.screenrec.ScreenRecMain
 
 rm -rf \
-    "/data/adb/.config/AZenith" \
-    "/data/AZenith" \
-    "/data/local/tmp/azenith_screenrec" \
-    "/data/local/tmp/azenith_gamelist"
+    "/data/adb/.config/Spacewar" \
+    "/data/Spacewar" \
+    "/data/local/tmp/spacewar_screenrec" \
+    "/data/local/tmp/spacewar_gamelist"
         
-pm uninstall zx.azenith >/dev/null 2>&1 &
+pm uninstall zx.spacewar >/dev/null 2>&1 &
 
 for dir in "/data/adb/ap/bin" "/data/adb/ksu/bin"; do
     { [ -L "$dir/zx" ] || [ -e "$dir/zx" ]; } && rm -rf "$dir/zx"
 done
 
 for dir in "/data/adb/ap/bin" "/data/adb/ksu/bin"; do
-    [ -d "$dir" ] && find "$dir" -name "sys.azenith-*" -exec rm -f {} +
+    [ -d "$dir" ] && find "$dir" -name "sys.spacewar-*" -exec rm -f {} +
 done
 

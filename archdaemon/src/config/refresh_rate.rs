@@ -37,7 +37,7 @@ pub fn get_current_refresh_rate() -> i32 {
     refresh_rate
 }
 
-const RR_MODES_PATH: &str = "/data/adb/.config/AZenith/rr_modes.json";
+const RR_MODES_PATH: &str = "/data/adb/.config/Spacewar/rr_modes.json";
 
 fn distinct_rr_mode_count() -> Option<usize> {
     let raw = std::fs::read_to_string(RR_MODES_PATH).ok()?;

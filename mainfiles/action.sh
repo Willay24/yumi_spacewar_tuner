@@ -17,14 +17,14 @@
 #
 
 readonly MODDIR="${0%/*}"
-readonly BIN_SVC="$MODDIR/system/bin/sys.azenith-service"
-readonly APK_COMP="$MODDIR/AZenith.apk"
+readonly BIN_SVC="$MODDIR/system/bin/sys.spacewar-service"
+readonly APK_COMP="$MODDIR/Spacewar.apk"
 readonly TMP_DIR="/data/local/tmp"
-readonly TMP_APK="$TMP_DIR/AZenith_install.apk"
+readonly TMP_APK="$TMP_DIR/Spacewar_install.apk"
 
 # Check if app is installed
 _app_installed() {
-	pm path zx.azenith >/dev/null 2>&1
+	pm path zx.spacewar >/dev/null 2>&1
 }
 
 # Check if service binary exists
@@ -60,8 +60,8 @@ install_manager() {
 			install_output=$(cmd package install -r -d --user 0 "$TMP_APK" 2>&1)
 		fi
 		if echo "$install_output" | grep -iqE "UPDATE_INCOMPATIBLE|INCONSISTENT_CERTIFICATES|signatures do not match"; then
-			pm uninstall --user 0 zx.azenith >/dev/null 2>&1 \
-				|| cmd package uninstall --user 0 zx.azenith >/dev/null 2>&1
+			pm uninstall --user 0 zx.spacewar >/dev/null 2>&1 \
+				|| cmd package uninstall --user 0 zx.spacewar >/dev/null 2>&1
 			install_output=$(pm install -r -d --user 0 "$TMP_APK" 2>&1)
 			if ! echo "$install_output" | grep -iq "Success"; then
 				install_output=$(cmd package install -r -d --user 0 "$TMP_APK" 2>&1)
@@ -78,11 +78,11 @@ install_manager() {
 	while kill -0 "$pid" 2>/dev/null; do
 		clear
 		case $((i % 4)) in
-		0) echo "[-] Installing AZenith Manager..." ;;
-		1) echo "[/] Installing AZenith Manager..." ;;
-		2) echo "[|] Installing AZenith Manager..." ;;
-		3) echo "[\] Installing AZenith Manager..." ;;
-		*) echo "[-] Installing AZenith Manager..." ;;
+		0) echo "[-] Installing Spacewar Manager..." ;;
+		1) echo "[/] Installing Spacewar Manager..." ;;
+		2) echo "[|] Installing Spacewar Manager..." ;;
+		3) echo "[\] Installing Spacewar Manager..." ;;
+		*) echo "[-] Installing Spacewar Manager..." ;;
 		esac
 		sleep 0.1
 		i=$((i + 1))
@@ -104,22 +104,22 @@ install_manager() {
 	rm -f "$tmp_log"
 
 	if echo "$result" | grep -iq "Success"; then
-		printf "[✓] AZenith Manager installed successfully\n"
+		printf "[✓] Spacewar Manager installed successfully\n"
 
-		pm enable --user 0 zx.azenith/.Launcher >/dev/null 2>&1
+		pm enable --user 0 zx.spacewar/.Launcher >/dev/null 2>&1
 
 		echo "- Launching manager..."
 		sleep 1
 		return 0
 	else
-		echo "[!] Failed to install AZenith Manager"
+		echo "[!] Failed to install Spacewar Manager"
 		if echo "$result" | grep -iq "Timeout"; then
 			echo "  Error: Installation failed due to Timeout"
             echo "  Possible reason: Your Rom blocking background install."
 		else
 			echo "  Log: $result"
 		fi
-		echo "  Please install AZenith.apk manually."
+		echo "  Please install Spacewar.apk manually."
 		sleep 3
 		return 1
 	fi
@@ -152,7 +152,7 @@ if ! _app_installed; then
 	fi
 else
 	if _service_exists; then
-		echo "[*] Launching AZenith Manager..."
+		echo "[*] Launching Spacewar Manager..."
 		exec "$BIN_SVC" --appactivity >/dev/null 2>&1
 	else
 		echo "[!] Service binary not found at $BIN_SVC" >&2

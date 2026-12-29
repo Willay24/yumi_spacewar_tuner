@@ -354,8 +354,8 @@ pub(crate) fn write_atomic(path: &str, data: &str) -> bool {
     true
 }
 
-const GAMEINFO_PATH: &str = "/data/adb/.config/AZenith/API/gameinfo";
-const GAMELIST_PATH: &str = "/data/adb/.config/AZenith/gamelist/azenithApplist.json";
+const GAMEINFO_PATH: &str = "/data/adb/.config/Spacewar/API/gameinfo";
+const GAMELIST_PATH: &str = "/data/adb/.config/Spacewar/gamelist/spacewarApplist.json";
 /// How long a session package may stay out of the foreground before the
 /// drop_foreground timeout clears it (mirrors archdaemon's former limit).
 const SESSION_AWAY_TIMEOUT: Duration = Duration::from_secs(30);
@@ -1100,8 +1100,8 @@ pub(crate) fn seed() {
     // Legacy outputs from before the system_status rename: no reader
     // remains for either file, delete them so they cannot be mistaken
     // for current state.
-    let _ = fs::remove_file("/data/adb/.config/AZenith/app_status");
-    let _ = fs::remove_file("/data/adb/.config/AZenith/background_apps");
+    let _ = fs::remove_file("/data/adb/.config/Spacewar/app_status");
+    let _ = fs::remove_file("/data/adb/.config/Spacewar/background_apps");
     flush_session_gameinfo();
     publish("startup");
 }

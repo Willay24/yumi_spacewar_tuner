@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">AZenith-i buruz</string>
+    <string name="about_spacewar">Spacewar-i buruz</string>
     <string name="about_source_code">Ikusi iturburua %1$s helbidean&lt;br/&gt;Sartu gure %2$s kanalera</string>
     <string name="accent_color">Kolore nagusia</string>
     <string name="all_checks_finished">Egiaztapen guztiak amaituta</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Aplikazioaren ezarpenak</string>
     <string name="appearance">Itxura</string>
     <string name="applist_title">Aplikazioen zerrenda</string>
-    <string name="azenith_version">Spacewar Tuner bertsioa</string>
+    <string name="spacewar_version">Spacewar Tuner bertsioa</string>
     <string name="balanced_io_scheduler">I/O plangintza orekatua</string>
     <string name="balanced_io_scheduler_desc">Profil orekatuan erabilitako plangintza</string>
     <string name="balanced_mali_gov">Mali GPU erregulatzaile orekatua</string>
     <string name="balanced_mali_gov_desc">Profil orekatuan erabilitako GPU erregulatzailea</string>
     <string name="banner">Banner-a</string>
     <string name="bcharging">Alboko elikadura</string>
-    <string name="bcharging_desc">Konfiguratu AZenith-en alboko elikadura funtzioa</string>
+    <string name="bcharging_desc">Konfiguratu Spacewar-en alboko elikadura funtzioa</string>
     <string name="bypass_not_supported">Gailu honek ez du funtzio hau onartzen</string>
     <string name="cd_app_icon">Aplikazioaren ikonoa</string>
     <string name="cd_back">Atzera</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Berrabiarazi behar da</string>
     <string name="dialog_restore_confirm">Berreskuratu</string>
     <string name="dialog_restore_fail_title">Berreskuratzeak huts egin du</string>
-    <string name="dialog_start_hw_test_content">AZenith-ek tentsio jaitsiera proba egingo du bateria barneko nodoetan. Prozesua segurua da, segundo batzuk irauten ditu.</string>
+    <string name="dialog_start_hw_test_content">Spacewar-ek tentsio jaitsiera proba egingo du bateria barneko nodoetan. Prozesua segurua da, segundo batzuk irauten ditu.</string>
     <string name="dialog_start_hw_test_title">Hasiera hardware proba?</string>
     <string name="dialog_switch_node_content">Behartu alboko elikaduraren helburua [%1$s] nodora aldatzea?</string>
     <string name="dialog_switch_node_title">Aldatu kontrol nodoa?</string>
@@ -166,10 +166,10 @@
     <string name="label_recommended">Gomendatua</string>
     <string name="label_system">Sistema</string>
     <string name="learn_more">Gehiago jakin</string>
-    <string name="learn_more_desc">Dokumentazioa, iturburu kodea, aldaketa-egunkaria eta AZenith-en oinarrizko funtzionamendua ezagutu</string>
+    <string name="learn_more_desc">Dokumentazioa, iturburu kodea, aldaketa-egunkaria eta Spacewar-en oinarrizko funtzionamendua ezagutu</string>
     <string name="lets_go">Hasi</string>
     <string name="master_switch">Etengailu nagusia</string>
-    <string name="master_switch_desc">Baimendu AZenith-i aplikazio hau konfiguratzea</string>
+    <string name="master_switch_desc">Baimendu Spacewar-i aplikazio hau konfiguratzea</string>
     <string name="max_val">Gehienez (%1$d)</string>
     <string name="memory_killer">Memoria garbiketa</string>
     <string name="memory_killer_desc">Jokoa abiatzean RAM memoria askatu</string>
@@ -301,14 +301,14 @@
     <string name="str_author">Egilea</string>
     <string name="str_auto_mode">Modu automatikoa</string>
     <string name="str_available_nodes">Nodo erabilgarriak (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner prest dago!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner prest dago!</string>
     <string name="str_backup_configuration">Konfigurazioaren segurtasun-kopia</string>
     <string name="str_backup_content_detected_select">Segurtasun-kopia edukia detektatu da. Aukeratu berreskuratu beharreko elementuak:</string>
     <string name="str_backup_restore">Segurtasun-kopia eta berreskuratzea</string>
     <string name="str_banner_updated">Irudia eguneratu da</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Eraikuntza data</string>
-    <string name="str_by_using_per_app_refresh_rate">Aplikazio honen freskatze-maiztasuna gaituta, pantailaren freskatze-maiztasuna AZenith-ek kudeatuko du erabat</string>
+    <string name="str_by_using_per_app_refresh_rate">Aplikazio honen freskatze-maiztasuna gaituta, pantailaren freskatze-maiztasuna Spacewar-ek kudeatuko du erabat</string>
     <string name="str_changelog">Aldaketa-egunkaria</string>
     <string name="str_channel">Kanala</string>
     <string name="str_check_environment">Egiaztatu exekuzio-ingurunea</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Abiarazi aplikazioa</string>
     <string name="str_launch_compatibility_check">Abiarazi bateragarritasun egiaztapena</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Doitu ditzagun oinarrizko ezarpen batzuk</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Eman AZenith-i Root baimena</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Eman Spacewar-i Root baimena</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Kargatu gordetako segurtasun-kopia fitxategia</string>
     <string name="str_logs_diagnostics">Erregistroak eta diagnostikoa</string>
@@ -364,7 +364,7 @@
     <string name="str_preview">Aurrebista</string>
     <string name="str_restore_configuration">Berreskuratu konfigurazioa</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Root baimena ukatu da. AZenith-ek Root baimena behar du funtzionatzeko</string>
+    <string name="str_root_access_denied">Root baimena ukatu da. Spacewar-ek Root baimena behar du funtzionatzeko</string>
     <string name="str_root_access_granted">Root baimena lortu da, dena prest!</string>
     <string name="str_run_diagnostics_above_or_check">Exekutatu goiko diagnostikoa, edo egiaztatu kernelak alboko elikadura nodorik duen</string>
     <string name="str_safely_test">Egiaztatu gailuaren bateragarritasuna segurtasunez</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">Huts egin du erregistroa biltzeak</string>
     <string name="toast_log_save_fail">Huts egin du erregistroa gordetzeak</string>
     <string name="toast_log_save_success">Erregistroa gorde da!</string>
-    <string name="toast_log_saved">Erregistroa /sdcard/AZenith.log helbidean gorde da</string>
+    <string name="toast_log_saved">Erregistroa /sdcard/Spacewar.log helbidean gorde da</string>
     <string name="toast_restarting_service">Zerbitzua berrabiarazten</string>
     <string name="toast_settings_reset">Ezarpenak berrezarri dira</string>
     <string name="toast_update_success">Eguneraketa instalazioa arrakastatsua!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Bertsioa %1$s</string>
     <string name="walt_tunes">WALT erregulatzailearen doikuntza</string>
     <string name="walt_tunes_desc">Optimizatu WALT erregulatzailearen parametroak, CPU plangintzaren erantzuna hobetzeko</string>
-    <string name="welcome_azenith">Ongi etorri AZenith-era</string>
+    <string name="welcome_spacewar">Ongi etorri Spacewar-era</string>
     <string name="yes">Bai</string>
     <string name="str_use_scroll_animation">Erabili korritze-animazioa</string>
     <string name="str_use_scroll_animation_summary">Gaitu orrien arteko irristatze-animazioa</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Abiarazi zuzenean Spacewar Tuner gobernadorearekin, thermalcore-rekin eta FPSGO programazioarekin</string>
     <string name="gamespace_boost_title">Spacewar Tuner joko-azelerazioa</string>
     <string name="gamespace_engine_store">Spacewar Tuner motorra</string>
-    <string name="launch_azenith_space">Abiarazi Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Abiarazi Spacewar Tuner Space kontsola estiloko joko-guneaz, profil azkarrez eta aginterako kontrolez gozatzeko.</string>
+    <string name="launch_spacewar_space">Abiarazi Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Abiarazi Spacewar Tuner Space kontsola estiloko joko-guneaz, profil azkarrez eta aginterako kontrolez gozatzeko.</string>
     <string name="gamespace_hint_select">Hautatu</string>
     <string name="gamespace_hint_play">Jokatu</string>
     <string name="gamespace_hint_open">Ireki</string>
@@ -625,7 +625,7 @@
     <string name="gamespace_hint_tuning">Ezarpenak</string>
     <string name="gamespace_hint_wallpaper">Horma-irudia</string>
     <string name="gamespace_perf_thermal">Errendimendua eta tenperatura</string>
-    <string name="gamespace_perf_thermal_desc">Utzi AZenith-i FPSGO, GPU eta muga termikoak zuretzat doitzen.</string>
+    <string name="gamespace_perf_thermal_desc">Utzi Spacewar-i FPSGO, GPU eta muga termikoak zuretzat doitzen.</string>
     <string name="gamespace_play_game">Jokatu</string>
     <string name="gamespace_spotlight">Nabarmendua</string>
     <string name="gamespace_tab_games">Jokoak</string>
@@ -635,11 +635,11 @@
     <string name="gamespace_tuned">Gaituta</string>
     <string name="gamespace_untuned">Desgaituta</string>
     <string name="gamespace_exit_title">Game Space-tik irten?</string>
-    <string name="gamespace_exit_desc">Itxi Game Space ingurunea eta itzuli AZenith-era, edo itxi Spacewar Tuner ere.</string>
+    <string name="gamespace_exit_desc">Itxi Game Space ingurunea eta itzuli Spacewar-era, edo itxi Spacewar Tuner ere.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Irten Game Space-tik</string>
     <string name="gamespace_exit_shell_subtitle">Itzuli aplikazioaren ikuspegi estandarrera</string>
-    <string name="gamespace_exit_app">Irten AZenith-etik</string>
+    <string name="gamespace_exit_app">Irten Spacewar-etik</string>
     <string name="gamespace_exit_app_subtitle">Itxi Spacewar Tuner guztiz</string>
     <string name="gamespace_info_module">Moduluaren egoera</string>
     <string name="gamespace_info_pid">Zerbitzuaren PID</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Blokeatu daemona modu aktiboan pantaila itzalita dagoenean pausatu beharrean</string>
     <string name="gamespace_settings_haptic_desc">Erantzun haptikoa ukitze eta etengailu interaktiboetan</string>
     <string name="gamespace_settings_toast_desc">Bistaratu toast jakinarazpen laburrak profil- eta egoera-aldaketetan</string>
-    <string name="gamespace_settings_verbose_log_desc">Idatzi arazketa-diagnostiko hedatuak /data/adb/.config/AZenith karpetan</string>
+    <string name="gamespace_settings_verbose_log_desc">Idatzi arazketa-diagnostiko hedatuak /data/adb/.config/Spacewar karpetan</string>
     <string name="gamespace_settings_show_icon_desc">Erakutsi Spacewar Tuner abiarazlearen ikonoa hasierako pantailan</string>
     <string name="gamespace_restart_failed">Berrabiarazteak huts egin du</string>
     <string name="gamespace_saving">Gordetzen…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Aplikazioaren konfigurazioa</string>
     <string name="gamespace_app_configuration_desc">Aplikazio bakoitzeko errendimendu, pantaila eta errenderizazio gainidazketak</string>
     <string name="gamespace_reset_overrides">Berrezarri gainidazketak</string>
-    <string name="gamespace_azenith_service">Spacewar Tuner zerbitzua</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner zerbitzua</string>
     <string name="gamespace_active_profile_hooks">Profil aktiboko kakoak</string>
     <string name="cd_crosshair_dot">Erdiko puntuaren geruza</string>
     <string name="cd_crosshair_cross">Gurutze-lerroen geruza</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Pantaila-grabazioa</string>
     <string name="screenrec_recording_timer">Grabatzen • %1$s</string>
     <string name="screenrec_recording_in_progress">Grabazioa abian da</string>
-    <string name="screenrec_saved_location">Movies/AZenith karpetan gordeta</string>
+    <string name="screenrec_saved_location">Movies/Spacewar karpetan gordeta</string>
     <string name="screenrec_audio_internal">Barnekoa</string>
     <string name="screenrec_audio_mic">Mikrofonoa</string>
     <string name="screenrec_audio_both">Barnekoa + Mikrofonoa</string>

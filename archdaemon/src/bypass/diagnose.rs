@@ -362,7 +362,7 @@ pub(super) fn test_single_node(node: &BypassNode) -> i32 {
 // print_bypass_path_list
 // ---------------------------------------------------------------------------
 pub fn print_bypass_path_list() {
-    println!("\n\u{1b}[36m[AZenith Available Standby Charge Path List]\u{1b}[0m");
+    println!("\n\u{1b}[36m[Spacewar Available Standby Charge Path List]\u{1b}[0m");
     println!("---------------------------------------------------------------------------------------");
     println!(" {:<30} | {:<10} | {}", "NODE NAME", "STATUS", "SYSFS/PROC PATH");
     println!("---------------------------------------------------------------------------------------");

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Относно Spacewar Tuner</string>
+    <string name="about_spacewar">Относно Spacewar Tuner</string>
     <string name="about_source_code">Вижте изходния код на %1$s&lt;br/&gt;Присъединете се към нашия %2$s канал</string>
     <string name="accent_color">Акцентен цвят</string>
     <string name="all_checks_finished">Всички проверки завършени</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Настройки на приложението</string>
     <string name="appearance">Външен вид</string>
     <string name="applist_title">Списък с приложения</string>
-    <string name="azenith_version">Версия на Spacewar Tuner</string>
+    <string name="spacewar_version">Версия на Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Балансиран I/O планировчик</string>
     <string name="balanced_io_scheduler_desc">Планировчик, използван от балансирания профил</string>
     <string name="balanced_mali_gov">Балансиран Mali GPU губернатор</string>
@@ -167,7 +167,7 @@
     <string name="label_recommended">Препоръчително</string>
     <string name="label_system">Система</string>
     <string name="learn_more">Научете повече</string>
-    <string name="learn_more_desc">Документация, изходен код, списък с промени и обяснения на основните принципи на AZenith. Научете как се реализират функциите и методите за безопасно персонализиране.</string>
+    <string name="learn_more_desc">Документация, изходен код, списък с промени и обяснения на основните принципи на Spacewar. Научете как се реализират функциите и методите за безопасно персонализиране.</string>
     <string name="lets_go">Да започнем</string>
     <string name="master_switch">Главен превключвател</string>
     <string name="master_switch_desc">Разрешаване на Spacewar Tuner да конфигурира това приложение</string>
@@ -302,7 +302,7 @@
     <string name="str_author">Автор</string>
     <string name="str_auto_mode">Автоматичен режим</string>
     <string name="str_available_nodes">Налични целеви възли (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner вече е готов!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner вече е готов!</string>
     <string name="str_backup_configuration">Резервно копие на конфигурация</string>
     <string name="str_backup_content_detected_select">Открито е резервно съдържание. Моля, изберете елементите за възстановяване:</string>
     <string name="str_backup_restore">Резервно копие и възстановяване</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Стартиране на приложението</string>
     <string name="str_launch_compatibility_check">Стартиране на проверка на съвместимостта</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Нека коригираме няколко основни настройки</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Моля, предоставете Root достъп на Spacewar Tuner</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Моля, предоставете Root достъп на Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Зареждане на предварително запазено резервно копие</string>
     <string name="str_logs_diagnostics">Логове и диагностика</string>
@@ -405,20 +405,20 @@
     <string name="toast_log_gather_fail">Неуспешно събиране на логове</string>
     <string name="toast_log_save_fail">Неуспешно запазване на лог</string>
     <string name="toast_log_save_success">Логът е запазен успешно!</string>
-    <string name="toast_log_saved">Логът е запазен в /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Логът е запазен в /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Рестартиране на услугата</string>
     <string name="toast_settings_reset">Настройките са нулирани</string>
     <string name="toast_update_success">Актуализацията е инсталирана успешно!</string>
     <string name="trim_filesystem">Trim оптимизация на файловата система</string>
     <string name="trim_filesystem_desc">Рециклиране на неизползвани флаш блокове в системния дял за подобряване на I/O производителността при четене и запис</string>
     <string name="uninstall">Деинсталиране</string>
-    <string name="uninstall_confirm_content">Деинсталирането на модула ще изтрие всички файлове, свързани с AZenith. Трябва да рестартирате устройството, за да влезе в сила. Желаете ли да продължите?</string>
+    <string name="uninstall_confirm_content">Деинсталирането на модула ще изтрие всички файлове, свързани с Spacewar. Трябва да рестартирате устройството, за да влезе в сила. Желаете ли да продължите?</string>
     <string name="unknown_app">Неизвестно приложение</string>
     <string name="unknown_package">Неизвестен пакет</string>
     <string name="version_format">Версия %1$s</string>
     <string name="walt_tunes">WALT губернатор настройка</string>
     <string name="walt_tunes_desc">Оптимизиране на параметрите на WALT губернатора за подобряване на отзивчивостта на CPU планиране</string>
-    <string name="welcome_azenith">Добре дошли в Spacewar Tuner</string>
+    <string name="welcome_spacewar">Добре дошли в Spacewar Tuner</string>
     <string name="yes">Да</string>
     <string name="str_use_scroll_animation">Използване на анимация за превъртане</string>
     <string name="str_use_scroll_animation_summary">Активиране на анимация за плъзгане между страниците</string>
@@ -426,7 +426,7 @@
     <string name="disable_tweak_desc">Спиране на настройките на профилите, CPU регулатора и I/O планировчиците</string>
     <string name="gov_settings">Настройки на гуверньора</string>
     <string name="gov_settingsdesc">Конфигуриране на гуверньор и диспечери</string>
-    <string name="gov_settingsdesc2">Конфигуриране на CPU и GPU регулатори и I/O планировчици за всеки профил на AZenith.</string>
+    <string name="gov_settingsdesc2">Конфигуриране на CPU и GPU регулатори и I/O планировчици за всеки профил на Spacewar.</string>
     <string name="presets">Предварителни настройки</string>
     <string name="str_bypass_need_setup">Пътят за байпас зареждане все още не е конфигуриран. Моля, първо завършете настройката чрез Проверка за съвместимост.</string>
     <string name="reboot_required_content">Тази опция изисква рестартиране, за да бъде приложена. Продължаване?</string>
@@ -615,8 +615,8 @@
     <string name="gamespace_boost_desc">Стартиране директно с регулатора на Spacewar Tuner, ThermalCore и FPSGO планиране</string>
     <string name="gamespace_boost_title">Spacewar Tuner ускоряване на игри</string>
     <string name="gamespace_engine_store">Spacewar Tuner двигател</string>
-    <string name="launch_azenith_space">Стартиране на Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Стартирайте Spacewar Tuner Space за конзолен гейминг хъб, бързи профили и управление с геймпад.</string>
+    <string name="launch_spacewar_space">Стартиране на Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Стартирайте Spacewar Tuner Space за конзолен гейминг хъб, бързи профили и управление с геймпад.</string>
     <string name="gamespace_hint_select">Избор</string>
     <string name="gamespace_hint_play">Играй</string>
     <string name="gamespace_hint_open">Отвори</string>
@@ -636,7 +636,7 @@
     <string name="gamespace_tuned">Включено</string>
     <string name="gamespace_untuned">Изключено</string>
     <string name="gamespace_exit_title">Напускане на Game Space?</string>
-    <string name="gamespace_exit_desc">Затворете обвивката на Game Space и се върнете в Spacewar Tuner или затворете и AZenith.</string>
+    <string name="gamespace_exit_desc">Затворете обвивката на Game Space и се върнете в Spacewar Tuner или затворете и Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Изход от Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Връщане към стандартния изглед</string>
@@ -902,7 +902,7 @@
     <string name="gamespace_settings_auto_mode_desc">Задържане на демона в активен режим вместо пауза при изключен екран</string>
     <string name="gamespace_settings_haptic_desc">Тактилна обратна връзка при докосване и превключване</string>
     <string name="gamespace_settings_toast_desc">Показване на кратки известия на екрана при смяна на профил и състояние</string>
-    <string name="gamespace_settings_verbose_log_desc">Записване на разширена диагностика в /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Записване на разширена диагностика в /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Показване на иконата на Spacewar Tuner на началния екран</string>
     <string name="gamespace_restart_failed">Неуспешно рестартиране</string>
     <string name="gamespace_saving">Запазване…</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Настройка на приложението</string>
     <string name="gamespace_app_configuration_desc">Индивидуални настройки за производителност, екран и рендиране</string>
     <string name="gamespace_reset_overrides">Нулиране на заместванията</string>
-    <string name="gamespace_azenith_service">Услуга Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">Услуга Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Активни куки на профила</string>
     <string name="cd_crosshair_dot">Слой с централна точка</string>
     <string name="cd_crosshair_cross">Слой с кръстосани линии</string>
@@ -1273,7 +1273,7 @@
     <string name="screenrec_widget_title">Запис на екран</string>
     <string name="screenrec_recording_timer">Запис • %1$s</string>
     <string name="screenrec_recording_in_progress">Записът е в ход</string>
-    <string name="screenrec_saved_location">Запазено в Movies/AZenith</string>
+    <string name="screenrec_saved_location">Запазено в Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Вътрешно аудио</string>
     <string name="screenrec_audio_mic">Микрофон</string>
     <string name="screenrec_audio_both">Вътрешно + микрофон</string>

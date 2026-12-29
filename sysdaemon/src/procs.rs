@@ -89,7 +89,7 @@ pub(crate) fn scan_apps() -> Vec<AppProc> {
     out
 }
 
-/// Kill any lingering libsu RootService process for the manager (`zx.azenith:root:*`,
+/// Kill any lingering libsu RootService process for the manager (`zx.spacewar:root:*`,
 /// running as uid 0). Called when a game session ends and `gameinfo` clears to NULL.
 pub(crate) fn kill_sidepanel_root_procs() {
     let Ok(rd) = fs::read_dir("/proc") else { return; };
@@ -99,7 +99,7 @@ pub(crate) fn kill_sidepanel_root_procs() {
         if md.uid() != 0 { continue; }
         let Some(name) = process_name(pid) else { continue };
         let trimmed = name.trim();
-        if trimmed.starts_with("zx.azenith:root:") {
+        if trimmed.starts_with("zx.spacewar:root:") {
             let rc = unsafe { libc::kill(pid, libc::SIGKILL) };
             if rc == 0 {
                 info!("killed lingering sidepanel root process: {trimmed} pid={pid}");

@@ -13,7 +13,7 @@
 // limitations under the License.
 
 // Hardcoded thermalcore configuration (no runtime system properties).
-pub const DEFAULT_DATA_PATH: &str = "/data/adb/.config/AZenith/debug";
+pub const DEFAULT_DATA_PATH: &str = "/data/adb/.config/Spacewar/debug";
 pub const THERMAL_DEBUG: bool = false;
 /// Previous-brand data dirs. On first run with an empty new dir, a readable
 /// `learning.dat` found here is copied over (one-time migration).
@@ -35,7 +35,7 @@ pub const TARGET_TEMP_BOOST: i32 = 440;
 pub const TARGET_TEMP_SOFT_MAX: i32 = 465; // 46.5C ceiling keeping >= 1.5C margin below Critical
 pub const TARGET_TEMP_CRITICAL: i32 = 480;
 
-// AZenith profile-aware thermal envelope (applied outside Idle/Critical).
+// Spacewar profile-aware thermal envelope (applied outside Idle/Critical).
 pub const PROFILE_PERF_TARGET_OFFSET_DEG10: i32 = 15; // +1.5C gaming headroom
 pub const PROFILE_ECO_TARGET_OFFSET_DEG10: i32 = -20; // -2.0C cooler/eco
 pub const PROFILE_PERF_GAIN_MULTIPLIER: f32 = 0.90;

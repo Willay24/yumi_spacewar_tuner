@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Oor Spacewar Tuner</string>
+    <string name="about_spacewar">Oor Spacewar Tuner</string>
     <string name="about_source_code">Bekyk die bronkode op %1$s&lt;br/&gt;Sluit aan by ons %2$s kanaal</string>
     <string name="accent_color">Aksentkleur</string>
     <string name="all_checks_finished">Alle kontroles voltooi</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Program instellings</string>
     <string name="appearance">Voorkoms</string>
     <string name="applist_title">Program lys</string>
-    <string name="azenith_version">Spacewar Tuner weergawe</string>
+    <string name="spacewar_version">Spacewar Tuner weergawe</string>
     <string name="balanced_io_scheduler">Gebalanseerde I/O skeduleerder</string>
     <string name="balanced_io_scheduler_desc">Skeduleerder wat deur die gebalanseerde profiel gebruik word</string>
     <string name="balanced_mali_gov">Gebalanseerde Mali GPU reguleerder</string>
@@ -128,7 +128,7 @@
 
     <string name="game_preload">Speletjie vooraf laai</string>
     <string name="game_preload_desc">Laai looptyd biblioteke vooraf wanneer speletjie begin</string>
-    <string name="gamespace_boot_link">Koppel aan die AZenith-agtergronddiens</string>
+    <string name="gamespace_boot_link">Koppel aan die Spacewar-agtergronddiens</string>
     <string name="gamespace_boot_ready">Gereed</string>
     <string name="gamespace_boot_scan">Skandeer die speletjiebiblioteek</string>
     <string name="gamespace_boot_tune">Pas die werkverrigtingsprofiel toe</string>
@@ -302,7 +302,7 @@
     <string name="str_author">Skrywer</string>
     <string name="str_auto_mode">Outomatiese modus</string>
     <string name="str_available_nodes">Beskikbare teiken nodusse (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner is gereed!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner is gereed!</string>
     <string name="str_backup_configuration">Rugsteun konfigurasie</string>
     <string name="str_backup_content_detected_select">Rugsteun inhoud bespeur, kies items om te herstel:</string>
     <string name="str_backup_restore">Rugsteun en herstel</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Begin program</string>
     <string name="str_launch_compatibility_check">Begin verenigbaarheids kontrole</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Ons pas \'n paar basiese instellings aan</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Verleen asseblief root toegang aan Spacewar Tuner</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Verleen asseblief root toegang aan Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Laai \'n voorheen gestoorde rugsteun lêer</string>
     <string name="str_logs_diagnostics">Logboeke en diagnostiek</string>
@@ -405,7 +405,7 @@
     <string name="toast_log_gather_fail">Kon nie logboeke versamel nie</string>
     <string name="toast_log_save_fail">Kon nie logboek stoor nie</string>
     <string name="toast_log_save_success">Logboek suksesvol gestoor!</string>
-    <string name="toast_log_saved">Logboek gestoor na /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Logboek gestoor na /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Besig om diens te herbegin</string>
     <string name="toast_settings_reset">Instellings herstel</string>
     <string name="toast_update_success">Opdatering suksesvol geïnstalleer!</string>
@@ -418,7 +418,7 @@
     <string name="version_format">Weergawe %1$s</string>
     <string name="walt_tunes">WALT reguleerder verstelling</string>
     <string name="walt_tunes_desc">Optimaliseer WALT reguleerder parameters om CPU skedulering reaksiespoed te verbeter</string>
-    <string name="welcome_azenith">Welkom by Spacewar Tuner</string>
+    <string name="welcome_spacewar">Welkom by Spacewar Tuner</string>
     <string name="yes">Ja</string>
     <string name="str_use_scroll_animation">Gebruik blaai-animasie</string>
     <string name="str_use_scroll_animation_summary">Aktiveer vee-animasie tussen bladsye</string>
@@ -426,7 +426,7 @@
     <string name="disable_tweak_desc">Onderbreek profielaanpassings, CPU-beheerder en I/O-skeduleerder-oorheersings</string>
     <string name="gov_settings">Reguleerderinstellings</string>
     <string name="gov_settingsdesc">Stel reguleerder en skeduleerders op</string>
-    <string name="gov_settingsdesc2">Stel CPU- en GPU-beheerders en I/O-skeduleerders op wat op elke AZenith-profiel toegepas word.</string>
+    <string name="gov_settingsdesc2">Stel CPU- en GPU-beheerders en I/O-skeduleerders op wat op elke Spacewar-profiel toegepas word.</string>
     <string name="presets">Voorafinstellings</string>
     <string name="str_bypass_need_setup">Omleiding kragtoevoerroete is nog nie opgestel nie. Voltooi asseblief eers die opstelling via Verenigbaarheidskontrole.</string>
     <string name="reboot_required_content">Hierdie opsie vereis \'n herbegin om toegepas te word. Gaan voort?</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Onvolledig (herstel)</string>
     <string name="gamespace_active_profiles">Aktiewe profiele</string>
     <string name="gamespace_all_apps">Alle toeps</string>
-    <string name="gamespace_boost_desc">Begin direk met AZenith-beheerder, thermalcore en FPSGO-skedulering</string>
-    <string name="gamespace_boost_title">AZenith-speletjiehupstoot</string>
-    <string name="gamespace_engine_store">AZenith-enjin</string>
-    <string name="launch_azenith_space">Open Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Open Spacewar Tuner Space vir \'n konsole-styl speletjiesentrum, vinnige profiele en speletjiebeheerder-gerigte kontroles.</string>
+    <string name="gamespace_boost_desc">Begin direk met Spacewar-beheerder, thermalcore en FPSGO-skedulering</string>
+    <string name="gamespace_boost_title">Spacewar-speletjiehupstoot</string>
+    <string name="gamespace_engine_store">Spacewar-enjin</string>
+    <string name="launch_spacewar_space">Open Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Open Spacewar Tuner Space vir \'n konsole-styl speletjiesentrum, vinnige profiele en speletjiebeheerder-gerigte kontroles.</string>
     <string name="gamespace_hint_select">Kies</string>
     <string name="gamespace_hint_play">Speel</string>
     <string name="gamespace_hint_open">Open</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">Sluit biblioteek</string>
     <string name="gamespace_library_loading">Laai toeps…</string>
     <string name="gamespace_library_no_enabled">Nog geen geaktiveerde toeps nie</string>
-    <string name="gamespace_library_no_enabled_desc">Aktiveer AZenith-prestasieinstelling vir enige toep om dit hier te sien.</string>
+    <string name="gamespace_library_no_enabled_desc">Aktiveer Spacewar-prestasieinstelling vir enige toep om dit hier te sien.</string>
     <string name="gamespace_library_clear_filter">Wys alle toeps</string>
     <string name="gamespace_library_browse_all">Blaai deur alle toeps</string>
     <string name="gamespace_search_hint">Tik om toeps in Game Space te soek</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">Bestuur snitte, voeg klanklêers by (OGG, MP3, FLAC), of wissel die aktiewe musiek</string>
     <string name="bgm_add_track">Voeg musiek by</string>
     <string name="bgm_reset_playlist">Herstel na verstek</string>
-    <string name="bgm_default_track_name">AZenith-tema</string>
+    <string name="bgm_default_track_name">Spacewar-tema</string>
     <string name="bgm_delete_track">Verwyder snit</string>
     <string name="bgm_playing">Speel</string>
     <string name="bgm_stopped">Onderbreek</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">Kom meer te wete</string>
     <string name="thermalcore_vendor_handoff_title">Termiese beheer-oordrag</string>
     <string name="thermalcore_vendor_handoff_info">Aktivering van ThermalCore stop botsende OEM-termiese demone veilig en skakel termiese sonebeleid oor na user_space terwyl thermal_zone-sensors leesbaar bly. Deaktivering herstel kernbeleide en herbegin vervaardiger se termiese dienste; \'n herlaai word aanbeveel as OEM-termiese eienskappe opgeskort was.</string>
-    <string name="uninstall_desc">Verwyder AZenith-module en sy lêers van hierdie toestel</string>
+    <string name="uninstall_desc">Verwyder Spacewar-module en sy lêers van hierdie toestel</string>
     <string name="pers_corner_rounded">Gerond</string>
     <string name="pers_corner_smooth">Glad</string>
     <string name="pers_corner_soft">Sag</string>
@@ -902,8 +902,8 @@
     <string name="gamespace_settings_auto_mode_desc">Sluit demoon in aktiewe modus in plaas daarvan om te onderbreek wanneer skerm af is</string>
     <string name="gamespace_settings_haptic_desc">Tasbare impuls-terugvoer op interaktiewe tikke en skakelaars</string>
     <string name="gamespace_settings_toast_desc">Wys kort opspringkennisgewings by profiel- en statuswisseling</string>
-    <string name="gamespace_settings_verbose_log_desc">Skryf uitgebreide ontfoutingsdiagnostiek na /data/adb/.config/AZenith</string>
-    <string name="gamespace_settings_show_icon_desc">Wys die AZenith-lanseerderikoon op die tuisskerm</string>
+    <string name="gamespace_settings_verbose_log_desc">Skryf uitgebreide ontfoutingsdiagnostiek na /data/adb/.config/Spacewar</string>
+    <string name="gamespace_settings_show_icon_desc">Wys die Spacewar-lanseerderikoon op die tuisskerm</string>
     <string name="gamespace_restart_failed">Herbegin het misluk</string>
     <string name="gamespace_saving">Stoor tans…</string>
     <string name="gamespace_saved">Gestoor</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Toep-opstelling</string>
     <string name="gamespace_app_configuration_desc">Per-toep prestasie-, skerm- en weergawe-oorheersings</string>
     <string name="gamespace_reset_overrides">Herstel oorheersings</string>
-    <string name="gamespace_azenith_service">AZenith-diens</string>
+    <string name="gamespace_spacewar_service">Spacewar-diens</string>
     <string name="gamespace_active_profile_hooks">Aktiewe profielhakies</string>
     <string name="cd_crosshair_dot">Middelpunt-laag</string>
     <string name="cd_crosshair_cross">Kruislyne-laag</string>
@@ -1273,7 +1273,7 @@
     <string name="screenrec_widget_title">Skermopname</string>
     <string name="screenrec_recording_timer">Neem op • %1$s</string>
     <string name="screenrec_recording_in_progress">Opname aan die gang</string>
-    <string name="screenrec_saved_location">Gestoor in Movies/AZenith</string>
+    <string name="screenrec_saved_location">Gestoor in Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Intern</string>
     <string name="screenrec_audio_mic">Mikrofoon</string>
     <string name="screenrec_audio_both">Intern + Mikrofoon</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">Geen aktiewe speletjie</string>
     <string name="sidepanel_toast_cannot_float_current_game">Kan nie huidige speletjie in swewende venster oopmaak nie</string>
     <string name="sidepanel_toast_recording_saved">Opname gestoor</string>
-    <string name="sidepanel_toast_daemon_not_running">AZenith-demoon loop nie</string>
+    <string name="sidepanel_toast_daemon_not_running">Spacewar-demoon loop nie</string>
     <string name="sidepanel_toast_screenrec_requires_root">Skermopname vereis root</string>
     <string name="sidepanel_toast_recording_started">Opname begin</string>
     <string name="sidepanel_toast_touchrec_requires_root">Root-toegang vereis vir Raakopname</string>

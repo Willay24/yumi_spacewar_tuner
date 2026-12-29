@@ -81,7 +81,7 @@ pub fn handle_config_set(argc: i32, argv: &[&str]) -> c_int {
 }
 
 // ---------------------------------------------------------------------------
-// handle_utility_call — former sys.azenith-profilesettings commands, now
+// handle_utility_call — former sys.spacewar-profilesettings commands, now
 // flags on this CLI (zx --set-governor <gov>, zx --set-render <type>, ...).
 // `arg` is "" for the no-argument commands.
 // ---------------------------------------------------------------------------
@@ -108,7 +108,7 @@ pub fn handle_utility_call(cmd: &str, arg: &str) -> c_int {
 }
 
 /// Per-package fps rules file read by sysdaemon's fps supervisor.
-pub const FPS_RULES_PATH: &str = "/data/adb/.config/AZenith/debug/fps_rules";
+pub const FPS_RULES_PATH: &str = "/data/adb/.config/Spacewar/debug/fps_rules";
 
 // ---------------------------------------------------------------------------
 // handle_add_rules
@@ -249,9 +249,9 @@ pub fn handle_profile(argc: i32, argv: &[&str]) -> c_int {
         "1" => {
             log_info!("cli", "profile apply requested profile=performance source=cli");
             if cfg.cpu_limit {
-                set("sys.azenith.litemode", "1");
+                set("sys.spacewar.litemode", "1");
             } else {
-                set("sys.azenith.litemode", "0");
+                set("sys.spacewar.litemode", "0");
             }
             // Need DaemonContext for run_profiler - but this is CLI-only
             // For CLI, we call run_profiler with a temporary context
@@ -358,27 +358,27 @@ pub fn printversion() {
 // ---------------------------------------------------------------------------
 pub fn print_help() {
     let ver = crate::module::full_version();
-    println!("AZenith Daemon CLI (by @Zexshia)");
+    println!("Spacewar Daemon CLI (by @Zexshia)");
     println!("Version: {}", ver);
     println!();
-    println!("Usage: sys.azenith-service [options]");
+    println!("Usage: sys.spacewar-service [options]");
     println!();
     println!("Options:");
-    println!("     -r,    --run              Start AZenith daemon service");
+    println!("     -r,    --run              Start Spacewar daemon service");
     println!();
-    println!("     -p,    --profile <1|2|3>  Apply AZenith profiles via CLI");
+    println!("     -p,    --profile <1|2|3>  Apply Spacewar profiles via CLI");
     println!("                               1 : Performance");
     println!("                               2 : Balanced");
     println!("                               3 : Eco Mode");
     println!();
     println!("     -l,    --log <TAG> <LVL> <MSG>");
-    println!("                               Write a log message via AZenith logging service");
+    println!("                               Write a log message via Spacewar logging service");
     println!("                               LEVELs: 0=DEBUG, 1=INFO, 2=WARN, 3=ERROR, 4=FATAL");
     println!();
     println!("     -vl,   --verboselog <TAG> <LVL> <MSG>");
-    println!("                               Write a verbose log message via AZenith logging service");
+    println!("                               Write a verbose log message via Spacewar logging service");
     println!();
-    println!("     -actv, --appactivity      Open AZenith App Main Activity");
+    println!("     -actv, --appactivity      Open Spacewar App Main Activity");
     println!();
     println!("     -cbc,  --checkbypasschg   Check standby charge compatibility");
     println!("     -tb,   --testbypass <NODE> Test specific standby charge node for 10 seconds");
@@ -419,17 +419,17 @@ pub fn print_help() {
     println!("                               Generate applist from installed game apps (first install only)");
     println!();
     println!("     preload [OPTIONS] <PATHS> Run vmtouch-compatible page-cache preloader");
-    println!("                               Use 'sys.azenith-service preload --help' for options");
+    println!("                               Use 'sys.spacewar-service preload --help' for options");
     println!();
-    println!("     -V,    --version          Show AZenith current version");
+    println!("     -V,    --version          Show Spacewar current version");
     println!();
     println!("     -h,    --help             Display this help message and exit");
     println!();
     println!("Examples:");
-    println!("     sys.azenith-service --run");
-    println!("     sys.azenith-service --profile 2");
-    println!("     sys.azenith-service --bypasspathlist");
-    println!("     sys.azenith-service --help");
+    println!("     sys.spacewar-service --run");
+    println!("     sys.spacewar-service --profile 2");
+    println!("     sys.spacewar-service --bypasspathlist");
+    println!("     sys.spacewar-service --help");
 }
 
 // ---------------------------------------------------------------------------
@@ -440,7 +440,7 @@ pub fn require_daemon_running() -> bool {
     // i.e. when no daemon holds it (daemon not running). It returns false
     // when the daemon holds the lock (daemon running).
     if check_running_state() {
-        eprintln!("\u{1b}[31mERROR:\u{1b}[0m AZenith daemon is not running.\nRun: sys.azenith-service --run");
+        eprintln!("\u{1b}[31mERROR:\u{1b}[0m Spacewar daemon is not running.\nRun: sys.spacewar-service --run");
         return false;
     }
     true
@@ -450,19 +450,19 @@ pub fn require_daemon_running() -> bool {
 // clearlogs
 // ---------------------------------------------------------------------------
 pub fn clearlogs() {
-    // Remove debug log files matching AZenith*.*
-    if let Ok(entries) = std::fs::read_dir("/data/adb/.config/AZenith/debug") {
+    // Remove debug log files matching Spacewar*.*
+    if let Ok(entries) = std::fs::read_dir("/data/adb/.config/Spacewar/debug") {
         for entry in entries.flatten() {
             let path = entry.path();
             if let Some(name) = path.file_name().and_then(|n| n.to_str()) {
-                if name.starts_with("AZenith") && name.contains('.') {
+                if name.starts_with("Spacewar") && name.contains('.') {
                     let _ = std::fs::remove_file(&path);
                 }
             }
         }
     }
     // Remove sysmon files
-    if let Ok(entries) = std::fs::read_dir("/data/adb/.config/AZenith") {
+    if let Ok(entries) = std::fs::read_dir("/data/adb/.config/Spacewar") {
         for entry in entries.flatten() {
             let path = entry.path();
             if let Some(name) = path.file_name().and_then(|n| n.to_str()) {
@@ -474,8 +474,8 @@ pub fn clearlogs() {
     }
     log_info!("cli", "cleared all log files and rotated generations");
     crate::shell::am_broadcast(
-        "zx.azenith.ACTION_MANAGE",
-        "zx.azenith/.receiver.ZenithReceiver",
+        "zx.spacewar.ACTION_MANAGE",
+        "zx.spacewar/.receiver.ZenithReceiver",
         &["--ez", "clearall", "true"],
     );
 }
@@ -519,8 +519,8 @@ pub fn shownotifications() {
 // ---------------------------------------------------------------------------
 pub fn hidenotifications() {
     crate::shell::am_broadcast(
-        "zx.azenith.ACTION_MANAGE",
-        "zx.azenith/.receiver.ZenithReceiver",
+        "zx.spacewar.ACTION_MANAGE",
+        "zx.spacewar/.receiver.ZenithReceiver",
         &["--ez", "clearall", "true"],
     );
 }
@@ -556,45 +556,45 @@ pub fn expose_telemetry_access() {
     ];
 
     // Never create the app data dir as root: if the manager APK is not
-    // installed yet, a root-owned /data/data/zx.azenith survives install
+    // installed yet, a root-owned /data/data/zx.spacewar survives install
     // on some ROMs and the app can no longer write its own data dir.
-    if std::path::Path::new("/data/data/zx.azenith").exists() {
-        fileops::create_dir_all_best_effort("/data/data/zx.azenith/API");
+    if std::path::Path::new("/data/data/zx.spacewar").exists() {
+        fileops::create_dir_all_best_effort("/data/data/zx.spacewar/API");
     }
-    fileops::create_dir_all_best_effort("/data/adb/.config/AZenith/API");
+    fileops::create_dir_all_best_effort("/data/adb/.config/Spacewar/API");
     archconfig::sync_mirror();
     if let Ok(content) = std::fs::read_to_string(crate::core::GAMELIST) {
         let _ = crate::io::write2file(crate::core::GAMELIST_APP, false, false, &content);
     }
     // Remove legacy transient IPC mirrors superseded by rsbinder services.
     for obsolete in [
-        "/data/data/zx.azenith/API/current_profile",
-        "/data/data/zx.azenith/API/gameinfo",
-        "/data/data/zx.azenith/API/current_modes",
-        "/data/data/zx.azenith/API/record_state",
-        "/data/data/zx.azenith/API/screenrec_state",
-        "/data/data/zx.azenith/API/current_fps",
-        "/data/data/zx.azenith/API/system_status",
-        "/data/data/zx.azenith/API/rr_modes.json",
+        "/data/data/zx.spacewar/API/current_profile",
+        "/data/data/zx.spacewar/API/gameinfo",
+        "/data/data/zx.spacewar/API/current_modes",
+        "/data/data/zx.spacewar/API/record_state",
+        "/data/data/zx.spacewar/API/screenrec_state",
+        "/data/data/zx.spacewar/API/current_fps",
+        "/data/data/zx.spacewar/API/system_status",
+        "/data/data/zx.spacewar/API/rr_modes.json",
     ] {
         let _ = std::fs::remove_file(obsolete);
     }
-    chmod("/data/data/zx.azenith/API", 0o777);
-    chmodg("/data/data/zx.azenith/API/*", 0o644);
-    chmodg("/data/adb/.config/AZenith/API/*", 0o644);
+    chmod("/data/data/zx.spacewar/API", 0o777);
+    chmodg("/data/data/zx.spacewar/API/*", 0o644);
+    chmodg("/data/adb/.config/Spacewar/API/*", 0o644);
 
     // Repair root-owned shared_prefs left behind by older sysdaemon builds so
     // SharedPreferences (e.g. app_prefs.xml / settings.xml) remain writable.
     if let (Ok(app_meta), Ok(sp_meta)) = (
-        std::fs::metadata("/data/data/zx.azenith"),
-        std::fs::metadata("/data/data/zx.azenith/shared_prefs"),
+        std::fs::metadata("/data/data/zx.spacewar"),
+        std::fs::metadata("/data/data/zx.spacewar/shared_prefs"),
     ) {
         use std::os::unix::fs::MetadataExt;
         if app_meta.uid() != 0 && sp_meta.uid() == 0 {
             let owner = format!("{}:{}", app_meta.uid(), app_meta.gid());
-            crate::shell::run_tool("chown", &["-R", &owner, "/data/data/zx.azenith/shared_prefs"]);
-            chmod("/data/data/zx.azenith/shared_prefs", 0o771);
-            crate::shell::run_tool("restorecon", &["-R", "/data/data/zx.azenith/shared_prefs"]);
+            crate::shell::run_tool("chown", &["-R", &owner, "/data/data/zx.spacewar/shared_prefs"]);
+            chmod("/data/data/zx.spacewar/shared_prefs", 0o771);
+            crate::shell::run_tool("restorecon", &["-R", "/data/data/zx.spacewar/shared_prefs"]);
             log_info!("cli", "repaired root-owned shared_prefs owner={owner}");
         }
     }
@@ -711,9 +711,9 @@ fn binder_add_whitelist(pkg: &str, user_id: i32) -> bool {
 }
 
 pub fn grant_app_permissions() {
-    let pkg = "zx.azenith";
+    let pkg = "zx.spacewar";
     let user_id = crate::util::current_user_id();
-    let uid = std::fs::metadata("/data/data/zx.azenith").ok().map(|m| {
+    let uid = std::fs::metadata("/data/data/zx.spacewar").ok().map(|m| {
         use std::os::unix::fs::MetadataExt;
         m.uid() as i32
     });
@@ -755,7 +755,7 @@ pub fn grant_app_permissions() {
         &[
             "notification",
             "allow_listener",
-            "zx.azenith/zx.azenith.ui.sidepanel.ZXSidePanelMediaListenerService",
+            "zx.spacewar/zx.spacewar.ui.sidepanel.ZXSidePanelMediaListenerService",
         ],
     );
 

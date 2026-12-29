@@ -117,8 +117,8 @@ pub fn is_manual_mode(ctx: &DaemonContext) -> bool {
 /// notification.
 pub fn show_sidepanel(app_label: &str) {
     let _ = crate::shell::am_broadcast(
-        "zx.azenith.ACTION_SHOW_SIDEPANEL",
-        "zx.azenith/.receiver.ZenithReceiver",
+        "zx.spacewar.ACTION_SHOW_SIDEPANEL",
+        "zx.spacewar/.receiver.ZenithReceiver",
         &["--es", "sidepanel_pkg", app_label],
     );
     log_info!("sidepanel", "broadcast action=show app={}", app_label);
@@ -188,7 +188,7 @@ pub fn restore_saved_renderer(ctx: &mut DaemonContext) {
 pub fn apply_per_app_overrides(ctx: &mut DaemonContext) {
     // lite mode - must be set before run_profiler() because the profile
     // settings binary reads this prop while applying a profile.
-    let prev_lite = crate::sysprop::get_or_default("sys.azenith.litemode", "0") == "1";
+    let prev_lite = crate::sysprop::get_or_default("sys.spacewar.litemode", "0") == "1";
     let new_lite = if IS_TRUE!(ctx.opts_perf_lite_mode()) {
         true
     } else if IS_FALSE!(ctx.opts_perf_lite_mode()) {
@@ -196,7 +196,7 @@ pub fn apply_per_app_overrides(ctx: &mut DaemonContext) {
     } else {
         ctx.config.cpu_limit
     };
-    set("sys.azenith.litemode", if new_lite { "1" } else { "0" });
+    set("sys.spacewar.litemode", if new_lite { "1" } else { "0" });
 
     // In Manual Mode while already on PerformanceProfile, re-apply so a
     // per-app lite-mode override takes effect immediately. Going Full -> Lite
@@ -249,7 +249,7 @@ pub fn apply_per_app_overrides(ctx: &mut DaemonContext) {
 
     if IS_TRUE!(ctx.opts_game_preload()) || is_preload_active {
         let app_name = ctx.game.active_app_name.as_deref().unwrap_or(ctx.game.gamestart.as_deref().unwrap_or("unknown"));
-        notify("AZenith Preload", &format!("Preloading initiated for: {app_name}"), true, 10000, None);
+        notify("Spacewar Preload", &format!("Preloading initiated for: {app_name}"), true, 10000, None);
 
         let package = ctx.game.gamestart.as_deref().unwrap_or("");
         let mut p_args = PreloadArgs::default();
@@ -404,7 +404,7 @@ pub fn apply_balanced_profile(ctx: &mut DaemonContext) {
     log_info!("profile", "profile applied name=balanced elapsed={:.4}s", elapsed);
 
     if !ctx.is_initialize_complete {
-        notify("Daemon Info", "AZenith is running successfully", false, 60000, None);
+        notify("Daemon Info", "Spacewar is running successfully", false, 60000, None);
         ctx.is_initialize_complete = true;
     }
 

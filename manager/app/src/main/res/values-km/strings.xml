@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">អំពី Spacewar Tuner</string>
+    <string name="about_spacewar">អំពី Spacewar Tuner</string>
     <string name="about_source_code">មើលកូដប្រភពនៅ %1$s&lt;br/&gt;ចូលរួមប៉ុស្តិ៍ %2$s របស់យើង</string>
     <string name="accent_color">ពណ៌សង្កត់</string>
     <string name="all_checks_finished">ការត្រួតពិនិត្យទាំងអស់បានបញ្ចប់</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">ការកំណត់កម្មវិធី</string>
     <string name="appearance">រូបរាង</string>
     <string name="applist_title">បញ្ជីកម្មវិធី</string>
-    <string name="azenith_version">កំណែ Spacewar Tuner</string>
+    <string name="spacewar_version">កំណែ Spacewar Tuner</string>
     <string name="balanced_io_scheduler">កម្មវិធីកំណត់ពេល I/O សមតុល្យ</string>
     <string name="balanced_io_scheduler_desc">កម្មវិធីកំណត់ពេលដែលប្រើក្នុងគម្រោងសមតុល្យ</string>
     <string name="balanced_mali_gov">អ្នកត្រួតពិនិត្យ Mali GPU សមតុល្យ</string>
@@ -301,7 +301,7 @@
     <string name="str_author">អ្នកនិពន្ធ</string>
     <string name="str_auto_mode">របៀបស្វ័យប្រវត្តិ</string>
     <string name="str_available_nodes">ថ្នាំងគោលដៅដែលអាចប្រើបាន (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner បានត្រៀមរួចរាល់ហើយ!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner បានត្រៀមរួចរាល់ហើយ!</string>
     <string name="str_backup_configuration">បម្រុងទុកការកំណត់</string>
     <string name="str_backup_content_detected_select">បានរកឃើញមាតិកាបម្រុងទុក សូមជ្រើសរើសធាតុដែលត្រូវស្តារ៖</string>
     <string name="str_backup_restore">បម្រុងទុក និងស្តារ</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">ចាប់ផ្តើមកម្មវិធី</string>
     <string name="str_launch_compatibility_check">ចាប់ផ្តើមពិនិត្យភាពឆបគ្នា</string>
     <string name="str_let_s_adjust_a_few_basic_setti">តោះកែសម្រួលការកំណត់មូលដ្ឋានមួយចំនួន</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">សូមផ្តល់សិទ្ធិ Root ដល់ Spacewar Tuner</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">សូមផ្តល់សិទ្ធិ Root ដល់ Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">ផ្ទុកឯកសារបម្រុងទុកដែលបានរក្សាទុកពីមុន</string>
     <string name="str_logs_diagnostics">កំណត់ហេតុ និងការធ្វើរោគវិនិច្ឆ័យ</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">ការប្រមូលកំណត់ហេតុបរាជ័យ</string>
     <string name="toast_log_save_fail">ការរក្សាទុកកំណត់ហេតុបរាជ័យ</string>
     <string name="toast_log_save_success">រក្សាទុកកំណត់ហេតុដោយជោគជ័យ!</string>
-    <string name="toast_log_saved">កំណត់ហេតុត្រូវបានរក្សាទុកទៅ /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">កំណត់ហេតុត្រូវបានរក្សាទុកទៅ /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">កំពុងចាប់ផ្តើមសេវាកម្មឡើងវិញ</string>
     <string name="toast_settings_reset">ការកំណត់ត្រូវបានកំណត់ឡើងវិញ</string>
     <string name="toast_update_success">ដំឡើងបច្ចុប្បន្នភាពដោយជោគជ័យ!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">កំណែ %1$s</string>
     <string name="walt_tunes">ការកែសម្រួលអ្នកត្រួតពិនិត្យ WALT</string>
     <string name="walt_tunes_desc">បង្កើនប្រសិទ្ធិភាពប៉ារ៉ាម៉ែត្រអ្នកត្រួតពិនិត្យ WALT បង្កើនល្បឿនឆ្លើយតប CPU Scheduling</string>
-    <string name="welcome_azenith">សូមស្វាគមន៍មកកាន់ Spacewar Tuner</string>
+    <string name="welcome_spacewar">សូមស្វាគមន៍មកកាន់ Spacewar Tuner</string>
     <string name="yes">បាទ</string>
     <string name="str_use_scroll_animation">ប្រើចលនារំកិល</string>
     <string name="str_use_scroll_animation_summary">បើកដំណើរការចលនាអូសរវាងទំព័រ</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">បើកដំណើរការផ្ទាល់ជាមួយ governor, thermalcore និងកាលវិភាគ FPSGO របស់ Spacewar Tuner</string>
     <string name="gamespace_boost_title">បង្កើនល្បឿនហ្គេម Spacewar Tuner</string>
     <string name="gamespace_engine_store">ម៉ាស៊ីន Spacewar Tuner</string>
-    <string name="launch_azenith_space">បើក Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">បើក Spacewar Tuner Space ដើម្បីទទួលបានមជ្ឈមណ្ឌលហ្គេមបែបកុងសូល ទម្រង់រហ័ស និងការបញ្ជាដោយដៃហ្គេម។</string>
+    <string name="launch_spacewar_space">បើក Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">បើក Spacewar Tuner Space ដើម្បីទទួលបានមជ្ឈមណ្ឌលហ្គេមបែបកុងសូល ទម្រង់រហ័ស និងការបញ្ជាដោយដៃហ្គេម។</string>
     <string name="gamespace_hint_select">ជ្រើស</string>
     <string name="gamespace_hint_play">លេង</string>
     <string name="gamespace_hint_open">បើក</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">ចាក់សោ daemon ក្នុងរបៀបសកម្មជំនួសឱ្យការផ្អាកពេលបិទអេក្រង់</string>
     <string name="gamespace_settings_haptic_desc">រំញ័រឆ្លើយតបពេលប៉ះ និងបិទបើកប៊ូតុង</string>
     <string name="gamespace_settings_toast_desc">បង្ហាញសារ Toast ខ្លីៗពេលប្តូរទម្រង់ និងស្ថានភាព</string>
-    <string name="gamespace_settings_verbose_log_desc">សរសេរកំណត់ហេតុបំបាត់កំហុសបន្ថែមទៅ /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">សរសេរកំណត់ហេតុបំបាត់កំហុសបន្ថែមទៅ /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">បង្ហាញរូបតំណាង Spacewar Tuner លើអេក្រង់ដើម</string>
     <string name="gamespace_restart_failed">ការចាប់ផ្តើមឡើងវិញបរាជ័យ</string>
     <string name="gamespace_saving">កំពុងរក្សាទុក…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">ការកំណត់រចនាសម្ព័ន្ធកម្មវិធី</string>
     <string name="gamespace_app_configuration_desc">ការកំណត់ជំនួសដំណើរការ ការបង្ហាញ និងការបង្ហាញរូបភាពតាមកម្មវិធី</string>
     <string name="gamespace_reset_overrides">កំណត់ការជំនួសឡើងវិញ</string>
-    <string name="gamespace_azenith_service">សេវា Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">សេវា Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">ទំពក់ទម្រង់សកម្ម</string>
     <string name="cd_crosshair_dot">ស្រទាប់ចំណុចកណ្តាល</string>
     <string name="cd_crosshair_cross">ស្រទាប់បន្ទាត់ខ្វែង</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">ថតអេក្រង់</string>
     <string name="screenrec_recording_timer">កំពុងថត • %1$s</string>
     <string name="screenrec_recording_in_progress">កំពុងដំណើរការថត</string>
-    <string name="screenrec_saved_location">បានរក្សាទុកក្នុង Movies/AZenith</string>
+    <string name="screenrec_saved_location">បានរក្សាទុកក្នុង Movies/Spacewar</string>
     <string name="screenrec_audio_internal">ខាងក្នុង</string>
     <string name="screenrec_audio_mic">មីក្រូហ្វូន</string>
     <string name="screenrec_audio_both">ខាងក្នុង + មីក្រូហ្វូន</string>

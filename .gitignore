@@ -10,7 +10,7 @@ logcollections
 *.vscode
 libs/
 target/
-sys.azenith-service
+sys.spacewar-service
 
 # Gradle build cache
 .gradle/

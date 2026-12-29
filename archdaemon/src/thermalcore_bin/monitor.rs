@@ -37,7 +37,7 @@ use crate::thermalcore_bin::utils::{
     get_wall_time,
 };
 use crate::thermalcore_bin::cpu::CpuMonitor;
-use crate::thermalcore_bin::context::{ AZenithProfile, ExternalContext, ScreenState };
+use crate::thermalcore_bin::context::{ SpacewarProfile, ExternalContext, ScreenState };
 use crate::thermalcore_bin::effectiveness::EffectivenessTracker;
 use crate::thermalcore_bin::constants::*;
 
@@ -428,11 +428,11 @@ impl ThermalMonitor {
                 is_screen_on,
                 &self.logger
             );
-            let azenith_profile = self.external_context.azenith_profile;
+            let spacewar_profile = self.external_context.spacewar_profile;
             let (base_target_temp, profile_gain_mult) = apply_profile_envelope(
                 self.learning_data.current_mode,
                 mode_base_target,
-                azenith_profile
+                spacewar_profile
             );
 
             // Bounded adaptive layer: nudge target/gain/bias weight based on
@@ -576,7 +576,7 @@ impl ThermalMonitor {
                         ActuatorMode::Dvfsrc => "dvfsrc".to_string(),
                         ActuatorMode::Soft => "soft".to_string(),
                     },
-                    azenith_profile: azenith_profile.as_str().to_string(),
+                    spacewar_profile: spacewar_profile.as_str().to_string(),
                 };
                 decision_logger.log(&record);
             }
@@ -713,12 +713,12 @@ fn compute_control_temp(batt_temp_deg10: i32, soc_temp_deg10: i32) -> i32 {
     batt_temp_deg10.max(soc_equiv)
 }
 
-/// Apply AZenith profile thermal envelope (target offset + PID gain scale).
+/// Apply Spacewar profile thermal envelope (target offset + PID gain scale).
 /// Idle and Critical modes bypass profile shifts so safety ceilings stay fixed.
 fn apply_profile_envelope(
     mode: OperationalMode,
     mode_base_target: i32,
-    profile: AZenithProfile,
+    profile: SpacewarProfile,
 ) -> (i32, f32) {
     match mode {
         OperationalMode::Idle | OperationalMode::Critical => (mode_base_target, 1.0),
@@ -776,11 +776,11 @@ mod tests {
     #[test]
     fn profile_envelope_shifts_sustained_and_boost_but_keeps_safety_modes_fixed() {
         assert_eq!(
-            apply_profile_envelope(OperationalMode::Sustained, TARGET_TEMP_SUSTAINED, AZenithProfile::Performance),
+            apply_profile_envelope(OperationalMode::Sustained, TARGET_TEMP_SUSTAINED, SpacewarProfile::Performance),
             (415, PROFILE_PERF_GAIN_MULTIPLIER)
         );
         assert_eq!(
-            apply_profile_envelope(OperationalMode::Boost, TARGET_TEMP_BOOST, AZenithProfile::Performance),
+            apply_profile_envelope(OperationalMode::Boost, TARGET_TEMP_BOOST, SpacewarProfile::Performance),
             (455, PROFILE_PERF_GAIN_MULTIPLIER)
         );
         // Combined Performance + adaptive (+10) + bandit (+5) clamps at TARGET_TEMP_SOFT_MAX (465),
@@ -788,26 +788,26 @@ mod tests {
         let (boost_base, _) = apply_profile_envelope(
             OperationalMode::Boost,
             TARGET_TEMP_BOOST,
-            AZenithProfile::Performance
+            SpacewarProfile::Performance
         );
         let max_combined = (boost_base + 10 + 5).clamp(TARGET_TEMP_IDLE, TARGET_TEMP_SOFT_MAX);
         assert_eq!(max_combined, TARGET_TEMP_SOFT_MAX);
         assert!(TARGET_TEMP_CRITICAL - max_combined >= 15);
         assert_eq!(
-            apply_profile_envelope(OperationalMode::Sustained, TARGET_TEMP_SUSTAINED, AZenithProfile::Eco),
+            apply_profile_envelope(OperationalMode::Sustained, TARGET_TEMP_SUSTAINED, SpacewarProfile::Eco),
             (380, PROFILE_ECO_GAIN_MULTIPLIER)
         );
         assert_eq!(
-            apply_profile_envelope(OperationalMode::Sustained, TARGET_TEMP_SUSTAINED, AZenithProfile::Balanced),
+            apply_profile_envelope(OperationalMode::Sustained, TARGET_TEMP_SUSTAINED, SpacewarProfile::Balanced),
             (TARGET_TEMP_SUSTAINED, 1.0)
         );
         // Idle and Critical never shift regardless of profile.
         assert_eq!(
-            apply_profile_envelope(OperationalMode::Critical, TARGET_TEMP_IDLE, AZenithProfile::Performance),
+            apply_profile_envelope(OperationalMode::Critical, TARGET_TEMP_IDLE, SpacewarProfile::Performance),
             (TARGET_TEMP_IDLE, 1.0)
         );
         assert_eq!(
-            apply_profile_envelope(OperationalMode::Idle, TARGET_TEMP_IDLE, AZenithProfile::Performance),
+            apply_profile_envelope(OperationalMode::Idle, TARGET_TEMP_IDLE, SpacewarProfile::Performance),
             (TARGET_TEMP_IDLE, 1.0)
         );
     }

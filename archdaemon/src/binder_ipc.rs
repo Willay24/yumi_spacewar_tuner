@@ -12,24 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! `archdaemon` Binder service (`azenith.daemon` / `zx.azenith.ipc.IAZenithDaemon`)
-//! plus one-way inter-daemon subscription to `sysdaemon` (`azenith.sysdaemon`).
+//! `archdaemon` Binder service (`spacewar.daemon` / `zx.spacewar.ipc.ISpacewarDaemon`)
+//! plus one-way inter-daemon subscription to `sysdaemon` (`spacewar.sysdaemon`).
 //!
-//! Single-owner state published by `azenith.daemon`:
+//! Single-owner state published by `spacewar.daemon`:
 //!   - `profileMode`
 //!   - `autoMode`
 //!   - `recordState`
 //!   - `screenRecState`
 //!
-//! Control RPCs handled by `azenith.daemon`:
+//! Control RPCs handled by `spacewar.daemon`:
 //!   - `setProfile`, `setAutoMode`, `sendRecordCmd`, `sendScreenRecCmd`,
 //!     `reloadConfig`, `reloadApplist`
 //!
 //! Security & lifecycle:
 //!   - `rsbinder::get_calling_uid()` checked on EVERY method before dispatch.
-//!   - `oneway` `IAZenithCallback` pushed via dedicated non-blocking dispatcher.
+//!   - `oneway` `ISpacewarCallback` pushed via dedicated non-blocking dispatcher.
 //!   - `DeathRecipient` on every registered client callback.
-//!   - One-way subscription to `azenith.sysdaemon` (no synchronous reverse calls,
+//!   - One-way subscription to `spacewar.sysdaemon` (no synchronous reverse calls,
 //!     eliminating cross-daemon deadlock risk) with `DeathRecipient` reconnect.
 
 use std::fs;
@@ -51,15 +51,15 @@ use crate::screenrec::{SCREENREC_CMD_PATH, SCREENREC_STATE_PATH};
 use crate::util::notify;
 use crate::{log_debug, log_info, log_warn};
 
-pub const SERVICE_NAME: &str = "azenith.daemon";
-pub const SYS_SERVICE_NAME: &str = "azenith.sysdaemon";
+pub const SERVICE_NAME: &str = "spacewar.daemon";
+pub const SYS_SERVICE_NAME: &str = "spacewar.sysdaemon";
 pub const PROTOCOL_VERSION: i32 = 1;
-const APP_DATA_DIR: &str = "/data/data/zx.azenith";
+const APP_DATA_DIR: &str = "/data/data/zx.spacewar";
 
-const DAEMON_DESCRIPTOR: &str = "zx.azenith.ipc.IAZenithDaemon";
-const SYS_CALLBACK_DESCRIPTOR: &str = "zx.azenith.ipc.IAZenithSysCallback";
+const DAEMON_DESCRIPTOR: &str = "zx.spacewar.ipc.ISpacewarDaemon";
+const SYS_CALLBACK_DESCRIPTOR: &str = "zx.spacewar.ipc.ISpacewarSysCallback";
 
-// IAZenithDaemon transaction codes (must match AZenithIpcClient.kt).
+// ISpacewarDaemon transaction codes (must match SpacewarIpcClient.kt).
 const TX_GET_PROTOCOL_VERSION: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const TX_REGISTER_CALLBACK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 const TX_UNREGISTER_CALLBACK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 2;
@@ -71,7 +71,7 @@ const TX_RELOAD_CONFIG: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 7;
 const TX_RELOAD_APPLIST: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 8;
 const TX_SET_SESSION_BYPASS: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 9;
 
-// IAZenithCallback oneway transaction codes (must match AZenithIpcClient.kt).
+// ISpacewarCallback oneway transaction codes (must match SpacewarIpcClient.kt).
 const CB_ON_SNAPSHOT: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const CB_ON_PROFILE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 const CB_ON_AUTO_MODE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 2;
@@ -79,10 +79,10 @@ const CB_ON_RECORD_STATE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSAC
 const CB_ON_SCREENREC_STATE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 4;
 const CB_ON_BYPASS_STATE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 5;
 
-// IAZenithSysDaemon client transaction codes (for archdaemon -> sysdaemon subscribe).
+// ISpacewarSysDaemon client transaction codes (for archdaemon -> sysdaemon subscribe).
 const SYS_TX_REGISTER_CALLBACK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 
-// IAZenithSysCallback oneway transaction codes (received from sysdaemon).
+// ISpacewarSysCallback oneway transaction codes (received from sysdaemon).
 const SYS_CB_ON_SNAPSHOT: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const SYS_CB_ON_GAME_INFO_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 const SYS_CB_ON_FPS_UPDATED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 2;
@@ -317,7 +317,7 @@ impl Remotable for DaemonStub {
     }
 }
 
-/// One-way callback stub registered by `archdaemon` with `azenith.sysdaemon`.
+/// One-way callback stub registered by `archdaemon` with `spacewar.sysdaemon`.
 struct SysSubscriberCallbackStub;
 
 impl Remotable for SysSubscriberCallbackStub {
@@ -505,7 +505,7 @@ fn handle_rpc_set_profile(mode: i32) -> bool {
             }
         }
         let lite = lite_override.unwrap_or_else(|| archconfig::load().cpu_limit);
-        crate::sysprop::set("sys.azenith.litemode", if lite { "1" } else { "0" });
+        crate::sysprop::set("sys.spacewar.litemode", if lite { "1" } else { "0" });
     }
     let line = format!("{mode}\n");
     let _ = crate::io::write2file(PROFILE_MODE, false, false, &line);
@@ -640,8 +640,8 @@ fn run_dispatcher(rx: mpsc::Receiver<DispatchEvent>) {
     }
 }
 
-/// Start the `azenith.daemon` Binder service, `oneway` dispatcher thread, and
-/// one-way subscriber to `azenith.sysdaemon`.
+/// Start the `spacewar.daemon` Binder service, `oneway` dispatcher thread, and
+/// one-way subscriber to `spacewar.sysdaemon`.
 pub fn start() {
     if STARTED.swap(true, Ordering::SeqCst) {
         return;

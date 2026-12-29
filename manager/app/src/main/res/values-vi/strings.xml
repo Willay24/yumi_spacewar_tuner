@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Về Spacewar Tuner</string>
+    <string name="about_spacewar">Về Spacewar Tuner</string>
     <string name="about_source_code">Xem mã nguồn tại %1$s&lt;br/&gt;Tham gia kênh %2$s của chúng tôi</string>
     <string name="accent_color">Màu chủ đạo</string>
     <string name="all_checks_finished">Đã kiểm tra xong tất cả</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Cài đặt ứng dụng</string>
     <string name="appearance">Giao diện</string>
     <string name="applist_title">Danh sách ứng dụng</string>
-    <string name="azenith_version">Phiên bản Spacewar Tuner</string>
+    <string name="spacewar_version">Phiên bản Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Trình lập lịch I/O cân bằng</string>
     <string name="balanced_io_scheduler_desc">Trình lập lịch được sử dụng trong cấu hình cân bằng</string>
     <string name="balanced_mali_gov">Bộ điều tốc Mali GPU cân bằng</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Tác giả</string>
     <string name="str_auto_mode">Chế độ tự động</string>
     <string name="str_available_nodes">Nút mục tiêu khả dụng (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner đã sẵn sàng!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner đã sẵn sàng!</string>
     <string name="str_backup_configuration">Sao lưu cấu hình</string>
     <string name="str_backup_content_detected_select">Đã phát hiện nội dung sao lưu, vui lòng chọn mục cần khôi phục:</string>
     <string name="str_backup_restore">Sao lưu và khôi phục</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Khởi động ứng dụng</string>
     <string name="str_launch_compatibility_check">Bắt đầu kiểm tra tương thích</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Chúng tôi điều chỉnh một vài cài đặt cơ bản</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Vui lòng cấp quyền Root cho Spacewar Tuner</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Vui lòng cấp quyền Root cho Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Tải tệp sao lưu đã lưu</string>
     <string name="str_logs_diagnostics">Nhật ký và chẩn đoán</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">Thu thập log thất bại</string>
     <string name="toast_log_save_fail">Lưu log thất bại</string>
     <string name="toast_log_save_success">Lưu log thành công!</string>
-    <string name="toast_log_saved">Log đã được lưu vào /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Log đã được lưu vào /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Đang khởi động lại dịch vụ</string>
     <string name="toast_settings_reset">Cài đặt đã được đặt lại</string>
     <string name="toast_update_success">Cài đặt bản cập nhật thành công!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Phiên bản %1$s</string>
     <string name="walt_tunes">Tối ưu bộ điều tốc WALT</string>
     <string name="walt_tunes_desc">Tối ưu tham số bộ điều tốc WALT, cải thiện tốc độ phản hồi lập lịch CPU</string>
-    <string name="welcome_azenith">Chào mừng đến với Spacewar Tuner</string>
+    <string name="welcome_spacewar">Chào mừng đến với Spacewar Tuner</string>
     <string name="yes">Có</string>
     <string name="str_use_scroll_animation">Sử dụng hiệu ứng cuộn</string>
     <string name="str_use_scroll_animation_summary">Bật hiệu ứng vuốt chuyển giữa các Trang</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">Tạm dừng tinh chỉnh hồ sơ, bộ điều phối CPU và bộ lập lịch I/O</string>
     <string name="gov_settings">Cài đặt bộ điều chỉnh</string>
     <string name="gov_settingsdesc">Cấu hình bộ điều chỉnh và bộ lập lịch</string>
-    <string name="gov_settingsdesc2">Cấu hình bộ điều phối CPU, GPU và bộ lập lịch I/O áp dụng cho từng hồ sơ AZenith.</string>
+    <string name="gov_settingsdesc2">Cấu hình bộ điều phối CPU, GPU và bộ lập lịch I/O áp dụng cho từng hồ sơ Spacewar.</string>
     <string name="presets">Cài đặt sẵn</string>
     <string name="str_bypass_need_setup">Đường dẫn sạc nhánh chưa được thiết lập. Vui lòng hoàn tất thiết lập qua Kiểm tra tính tương thích trước.</string>
     <string name="reboot_required_content">Tùy chọn này yêu cầu khởi động lại để áp dụng. Tiếp tục?</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Khởi chạy trực tiếp với bộ điều phối Spacewar Tuner, thermalcore và lập lịch FPSGO</string>
     <string name="gamespace_boost_title">Tăng tốc game Spacewar Tuner</string>
     <string name="gamespace_engine_store">Công cụ Spacewar Tuner</string>
-    <string name="launch_azenith_space">Mở Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Mở Spacewar Tuner Space để trải nghiệm giao diện game kiểu console, hồ sơ nhanh và điều khiển ưu tiên tay cầm.</string>
+    <string name="launch_spacewar_space">Mở Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Mở Spacewar Tuner Space để trải nghiệm giao diện game kiểu console, hồ sơ nhanh và điều khiển ưu tiên tay cầm.</string>
     <string name="gamespace_hint_select">Chọn</string>
     <string name="gamespace_hint_play">Chơi</string>
     <string name="gamespace_hint_open">Mở</string>
@@ -635,7 +635,7 @@
     <string name="gamespace_tuned">Đã bật</string>
     <string name="gamespace_untuned">Đã tắt</string>
     <string name="gamespace_exit_title">Rời Game Space?</string>
-    <string name="gamespace_exit_desc">Đóng giao diện Game Space để quay lại Spacewar Tuner, hoặc đóng hoàn toàn AZenith.</string>
+    <string name="gamespace_exit_desc">Đóng giao diện Game Space để quay lại Spacewar Tuner, hoặc đóng hoàn toàn Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Thoát Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Quay lại giao diện ứng dụng chuẩn</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Giữ tiến trình ở chế độ hoạt động thay vì tạm dừng khi tắt màn hình</string>
     <string name="gamespace_settings_haptic_desc">Phản hồi rung khi chạm và bật/tắt tùy chọn</string>
     <string name="gamespace_settings_toast_desc">Hiện thông báo ngắn khi chuyển hồ sơ và trạng thái</string>
-    <string name="gamespace_settings_verbose_log_desc">Ghi nhật ký chẩn đoán mở rộng vào /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Ghi nhật ký chẩn đoán mở rộng vào /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Hiện biểu tượng Spacewar Tuner trên màn hình chính</string>
     <string name="gamespace_restart_failed">Khởi động lại thất bại</string>
     <string name="gamespace_saving">Đang lưu…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Cấu hình ứng dụng</string>
     <string name="gamespace_app_configuration_desc">Ghi đè hiệu năng, hiển thị và kết xuất theo từng ứng dụng</string>
     <string name="gamespace_reset_overrides">Đặt lại ghi đè</string>
-    <string name="gamespace_azenith_service">Dịch vụ Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">Dịch vụ Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Hook hồ sơ đang hoạt động</string>
     <string name="cd_crosshair_dot">Lớp chấm giữa</string>
     <string name="cd_crosshair_cross">Lớp đường chữ thập</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Quay màn hình</string>
     <string name="screenrec_recording_timer">Đang quay • %1$s</string>
     <string name="screenrec_recording_in_progress">Đang quay màn hình</string>
-    <string name="screenrec_saved_location">Đã lưu vào Movies/AZenith</string>
+    <string name="screenrec_saved_location">Đã lưu vào Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Âm thanh hệ thống</string>
     <string name="screenrec_audio_mic">Micrô</string>
     <string name="screenrec_audio_both">Hệ thống + Micrô</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Kuhusu Spacewar Tuner</string>
+    <string name="about_spacewar">Kuhusu Spacewar Tuner</string>
     <string name="about_source_code">Tazama msimbo wa chanzo kwenye %1$s&lt;br/&gt;Jiunge na kituo chetu cha %2$s</string>
     <string name="accent_color">Rangi ya accent</string>
     <string name="all_checks_finished">Ukaguzi wote umekamilika</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Mipangilio ya Programu</string>
     <string name="appearance">Muonekano</string>
     <string name="applist_title">Orodha ya Programu</string>
-    <string name="azenith_version">Toleo la Spacewar Tuner</string>
+    <string name="spacewar_version">Toleo la Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Ratiba ya I/O ya usawa</string>
     <string name="balanced_io_scheduler_desc">Ratiba inayotumiwa na mpango wa usawa</string>
     <string name="balanced_mali_gov">Kidhibiti cha Mali GPU cha usawa</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Mwandishi</string>
     <string name="str_auto_mode">Hali otomatiki</string>
     <string name="str_available_nodes">Nodi zinazowezekana (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner iko tayari kutumika!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner iko tayari kutumika!</string>
     <string name="str_backup_configuration">Hifadhi nakala rudufu ya usanidi</string>
     <string name="str_backup_content_detected_select">Nakala rudufu imegunduliwa, tafadhali chagua vipengee vya kurejesha:</string>
     <string name="str_backup_restore">Nakala rudufu na urejeshaji</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Zindua programu</string>
     <string name="str_launch_compatibility_check">Zindua ukaguzi wa utangamano</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Hebu turekebishe mipangilio michache ya msingi</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Tafadhali pa Spacewar Tuner ruhusa ya Root</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Tafadhali pa Spacewar Tuner ruhusa ya Root</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Pakia faili ya nakala rudufu iliyohifadhiwa hapo awali</string>
     <string name="str_logs_diagnostics">Logi na uchunguzi</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">Imeshindwa kukusanya logi</string>
     <string name="toast_log_save_fail">Imeshindwa kuhifadhi logi</string>
     <string name="toast_log_save_success">Logi imehifadhiwa kwa mafanikio!</string>
-    <string name="toast_log_saved">Logi imehifadhiwa kwenye /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Logi imehifadhiwa kwenye /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Inaanzisha upya huduma</string>
     <string name="toast_settings_reset">Mipangilio imewekwa upya</string>
     <string name="toast_update_success">Sasisho limesakinishwa kwa mafanikio!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Toleo %1$s</string>
     <string name="walt_tunes">Marekebisho ya kidhibiti cha WALT</string>
     <string name="walt_tunes_desc">Boresha vigezo vya kidhibiti cha WALT, kuongeza kasi ya majibu ya ratiba ya CPU</string>
-    <string name="welcome_azenith">Karibu kwenye Spacewar Tuner</string>
+    <string name="welcome_spacewar">Karibu kwenye Spacewar Tuner</string>
     <string name="yes">Ndiyo</string>
     <string name="str_use_scroll_animation">Tumia Uhuishaji wa Kusogeza</string>
     <string name="str_use_scroll_animation_summary">Washa uhuishaji wa kutelezesha kati ya kurasa</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">Sitisha marekebisho ya wasifu, kidhibiti cha CPU, na ratiba ya I/O</string>
     <string name="gov_settings">Mipangilio ya Gavana</string>
     <string name="gov_settingsdesc">Sanidi Gavana na Viriba</string>
-    <string name="gov_settingsdesc2">Sanidi vidhibiti vya CPU na GPU na ratiba za I/O zinazotumika kwa kila wasifu wa AZenith.</string>
+    <string name="gov_settingsdesc2">Sanidi vidhibiti vya CPU na GPU na ratiba za I/O zinazotumika kwa kila wasifu wa Spacewar.</string>
     <string name="presets">Mipangilio Awali</string>
     <string name="str_bypass_need_setup">Njia ya kuchaji moja kwa moja haijawekwa bado. Tafadhali kamilisha usanidi kupitia Ukaguzi wa Utangamano kwanza.</string>
     <string name="reboot_required_content">Chaguo hili linahitaji kuwasha upya kifaa ili kutumika. Endelea?</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Zindua moja kwa moja kwa kidhibiti cha Spacewar Tuner, ThermalCore, na ratiba ya FPSGO</string>
     <string name="gamespace_boost_title">Kiongeza Mchezo cha Spacewar Tuner</string>
     <string name="gamespace_engine_store">Injini ya Spacewar Tuner</string>
-    <string name="launch_azenith_space">Zindua Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Zindua Spacewar Tuner Space kwa kituo cha michezo cha mtindo wa konsoli, wasifu wa haraka, na vidhibiti vya gamepad.</string>
+    <string name="launch_spacewar_space">Zindua Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Zindua Spacewar Tuner Space kwa kituo cha michezo cha mtindo wa konsoli, wasifu wa haraka, na vidhibiti vya gamepad.</string>
     <string name="gamespace_hint_select">Chagua</string>
     <string name="gamespace_hint_play">Cheza</string>
     <string name="gamespace_hint_open">Fungua</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Funga huduma katika hali amilifu badala ya kusitisha skrini ikizimwa</string>
     <string name="gamespace_settings_haptic_desc">Mtetemo hafifu unapogusa vitufe na swichi</string>
     <string name="gamespace_settings_toast_desc">Onyesha arifa fupi wasifu na hali zinapobadilika</string>
-    <string name="gamespace_settings_verbose_log_desc">Andika uchunguzi wa kina katika /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Andika uchunguzi wa kina katika /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Onyesha ikoni ya Spacewar Tuner kwenye skrini ya nyumbani</string>
     <string name="gamespace_restart_failed">Kuanzisha upya kumeshindwa</string>
     <string name="gamespace_saving">Inahifadhi…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Usanidi wa Programu</string>
     <string name="gamespace_app_configuration_desc">Mibadala ya utendaji, skrini, na uchoraji kwa kila programu</string>
     <string name="gamespace_reset_overrides">Weka upya mibadala</string>
-    <string name="gamespace_azenith_service">Huduma ya Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">Huduma ya Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Viunganishi vya wasifu amilifu</string>
     <string name="cd_crosshair_dot">Tabaka la nukta ya kati</string>
     <string name="cd_crosshair_cross">Tabaka la mistari ya msalaba</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Rekodi Skrini</string>
     <string name="screenrec_recording_timer">Inarekodi • %1$s</string>
     <string name="screenrec_recording_in_progress">Kurekodi kunaendelea</string>
-    <string name="screenrec_saved_location">Imehifadhiwa kwenye Movies/AZenith</string>
+    <string name="screenrec_saved_location">Imehifadhiwa kwenye Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Ya ndani</string>
     <string name="screenrec_audio_mic">Maikrofoni</string>
     <string name="screenrec_audio_both">Ya ndani + Maikrofoni</string>

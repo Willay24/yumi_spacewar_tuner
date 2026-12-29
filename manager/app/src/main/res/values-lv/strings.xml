@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Par Spacewar Tuner</string>
+    <string name="about_spacewar">Par Spacewar Tuner</string>
     <string name="about_source_code">Skatīt kodu %1$s&lt;br/&gt;Pievienojieties mūsu %2$s kanālam</string>
     <string name="accent_color">Akcenta krāsa</string>
     <string name="all_checks_finished">Visas pārbaudes pabeigtas</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Lietotnes iestatījumi</string>
     <string name="appearance">Izskats</string>
     <string name="applist_title">Lietotņu saraksts</string>
-    <string name="azenith_version">Spacewar Tuner versija</string>
+    <string name="spacewar_version">Spacewar Tuner versija</string>
     <string name="balanced_io_scheduler">Līdzsvarots I/O plānotājs</string>
     <string name="balanced_io_scheduler_desc">Līdzsvarotajā profilā izmantotais plānotājs</string>
     <string name="balanced_mali_gov">Līdzsvarots Mali GPU pārvaldnieks</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Autors</string>
     <string name="str_auto_mode">Automātiskais režīms</string>
     <string name="str_available_nodes">Pieejamie mērķa mezgli (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner ir gatavs darbam!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner ir gatavs darbam!</string>
     <string name="str_backup_configuration">Dublēt konfigurāciju</string>
     <string name="str_backup_content_detected_select">Tika atklāts dublējuma saturs. Lūdzu, izvēlieties atjaunojamos vienumus:</string>
     <string name="str_backup_restore">Dublēšana un atjaunošana</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Palaist lietotni</string>
     <string name="str_launch_compatibility_check">Palaist saderības pārbaudi</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Pielāgosim dažus pamata iestatījumus</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Lūdzu, piešķiriet Spacewar Tuner Root tiesības</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Lūdzu, piešķiriet Spacewar Tuner Root tiesības</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Ielādēt iepriekš saglabātu dublējuma failu</string>
     <string name="str_logs_diagnostics">Žurnāli un diagnostika</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">Neizdevās savākt žurnālus</string>
     <string name="toast_log_save_fail">Neizdevās saglabāt žurnālu</string>
     <string name="toast_log_save_success">Žurnāls saglabāts veiksmīgi!</string>
-    <string name="toast_log_saved">Žurnāls saglabāts /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Žurnāls saglabāts /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Tiek restartēts pakalpojums</string>
     <string name="toast_settings_reset">Iestatījumi atiestatīti</string>
     <string name="toast_update_success">Atjauninājums instalēts veiksmīgi!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Versija %1$s</string>
     <string name="walt_tunes">WALT pārvaldnieka iestatījumi</string>
     <string name="walt_tunes_desc">Optimizēt WALT pārvaldnieka parametrus, lai uzlabotu CPU plānošanas atsaucību</string>
-    <string name="welcome_azenith">Laipni lūdzam Spacewar Tuner</string>
+    <string name="welcome_spacewar">Laipni lūdzam Spacewar Tuner</string>
     <string name="yes">Jā</string>
     <string name="str_use_scroll_animation">Izmantot ritināšanas animāciju</string>
     <string name="str_use_scroll_animation_summary">Iespējot pārvilkšanas animāciju starp lapām</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Palaist tieši ar Spacewar Tuner regulatoru, thermalcore un FPSGO plānošanu</string>
     <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
     <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
-    <string name="launch_azenith_space">Palaist Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Palaidiet Spacewar Tuner Space konsoles stila spēļu centram, ātrajiem profiliem un vadībai ar pulti.</string>
+    <string name="launch_spacewar_space">Palaist Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Palaidiet Spacewar Tuner Space konsoles stila spēļu centram, ātrajiem profiliem un vadībai ar pulti.</string>
     <string name="gamespace_hint_select">Atlasīt</string>
     <string name="gamespace_hint_play">Spēlēt</string>
     <string name="gamespace_hint_open">Atvērt</string>
@@ -635,7 +635,7 @@
     <string name="gamespace_tuned">Iespējots</string>
     <string name="gamespace_untuned">Atspējots</string>
     <string name="gamespace_exit_title">Iziet no Game Space?</string>
-    <string name="gamespace_exit_desc">Aizvērt Game Space apvalku un atgriezties uz Spacewar Tuner vai aizvērt arī AZenith.</string>
+    <string name="gamespace_exit_desc">Aizvērt Game Space apvalku un atgriezties uz Spacewar Tuner vai aizvērt arī Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Iziet no Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Atgriezties standarta lietotnes skatā</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Fiksēt dēmonu aktīvajā režīmā, nevis pauzēt izslēgta ekrāna laikā</string>
     <string name="gamespace_settings_haptic_desc">Taustes impulsa atgriezeniskā saite pieskārieniem un slēdžiem</string>
     <string name="gamespace_settings_toast_desc">Rādīt īsus uznirstošos paziņojumus, mainot profilu un stāvokli</string>
-    <string name="gamespace_settings_verbose_log_desc">Rakstīt paplašinātu atkļūdošanas diagnostiku uz /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Rakstīt paplašinātu atkļūdošanas diagnostiku uz /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Rādīt Spacewar Tuner palaidēja ikonu sākuma ekrānā</string>
     <string name="gamespace_restart_failed">Restartēšana neizdevās</string>
     <string name="gamespace_saving">Saglabā…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Lietotnes konfigurācija</string>
     <string name="gamespace_app_configuration_desc">Lietotnes veiktspējas, displeja un renderēšanas pārrakstījumi</string>
     <string name="gamespace_reset_overrides">Atiestatīt pārrakstījumus</string>
-    <string name="gamespace_azenith_service">Spacewar Tuner serviss</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner serviss</string>
     <string name="gamespace_active_profile_hooks">Aktīvie profila āķi</string>
     <string name="cd_crosshair_dot">Centra punkta slānis</string>
     <string name="cd_crosshair_cross">Krusta līniju slānis</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Ekrāna ieraksts</string>
     <string name="screenrec_recording_timer">Ieraksta • %1$s</string>
     <string name="screenrec_recording_in_progress">Notiek ierakstīšana</string>
-    <string name="screenrec_saved_location">Saglabāts mapē Movies/AZenith</string>
+    <string name="screenrec_saved_location">Saglabāts mapē Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Iekšējais</string>
     <string name="screenrec_audio_mic">Mikrofons</string>
     <string name="screenrec_audio_both">Iekšējais + mikrofons</string>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">AZenithist</string>
+    <string name="about_spacewar">Spacewarist</string>
     <string name="about_source_code">Vaata lähtekoodi %1$s&lt;br/&gt;Liitu meie %2$s kanaliga</string>
     <string name="accent_color">Aktsentvärv</string>
     <string name="all_checks_finished">Kõik kontrollid lõpetatud</string>
-    <string name="all_set">Kõik on valmis, saate nüüd kasutada AZenithi</string>
+    <string name="all_set">Kõik on valmis, saate nüüd kasutada Spacewari</string>
     <string name="allow_verbose_log">Taustprotsessi üksikasjalik logi</string>
     <string name="android_version">Androidi versioon</string>
     <string name="app_name">Spacewar Tuner</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Rakenduse seaded</string>
     <string name="appearance">Välimus</string>
     <string name="applist_title">Rakenduste loend</string>
-    <string name="azenith_version">AZenithi versioon</string>
+    <string name="spacewar_version">Spacewari versioon</string>
     <string name="balanced_io_scheduler">Tasakaalustatud I/O planeerija</string>
     <string name="balanced_io_scheduler_desc">Tasakaalustatud profiili planeerija</string>
     <string name="balanced_mali_gov">Tasakaalustatud Mali GPU juht</string>
     <string name="balanced_mali_gov_desc">Tasakaalustatud profiili GPU juht</string>
     <string name="banner">Bänner</string>
     <string name="bcharging">Möödaviiklaadimine</string>
-    <string name="bcharging_desc">Seadista AZenithi möödaviiklaadimise funktsiooni</string>
+    <string name="bcharging_desc">Seadista Spacewari möödaviiklaadimise funktsiooni</string>
     <string name="bypass_not_supported">Seade ei toeta seda funktsiooni</string>
     <string name="cd_app_icon">Rakenduse ikoon</string>
     <string name="cd_back">Tagasi</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Rakenduste loendi kitsendamiseks kombineerige filtreid</string>
     <string name="filter_sheet_count">Näidatud on %1$d rakendust</string>
     <string name="filter_group_type">Rakenduse tüüp</string>
-    <string name="filter_group_service">AZenithi teenus</string>
+    <string name="filter_group_service">Spacewari teenus</string>
     <string name="filter_group_system">Süsteemirakendused</string>
     <string name="filter_system_show">Kõik</string>
     <string name="filter_system_only">Ainult</string>
@@ -166,10 +166,10 @@
     <string name="label_recommended">Soovitatud</string>
     <string name="label_system">Süsteem</string>
     <string name="learn_more">Lisateave</string>
-    <string name="learn_more_desc">Dokumentatsioon, lähtekood, muudatuste logi ja AZenithi põhimõtete selgitus, et mõista funktsioonide tööd ja ohutut kohandamist</string>
+    <string name="learn_more_desc">Dokumentatsioon, lähtekood, muudatuste logi ja Spacewari põhimõtete selgitus, et mõista funktsioonide tööd ja ohutut kohandamist</string>
     <string name="lets_go">Alustame</string>
     <string name="master_switch">Pealüliti</string>
-    <string name="master_switch_desc">Luba AZenithil seda rakendust seadistada</string>
+    <string name="master_switch_desc">Luba Spacewaril seda rakendust seadistada</string>
     <string name="max_val">Maksimaalne (%1$d)</string>
     <string name="memory_killer">Mälu puhastamine</string>
     <string name="memory_killer_desc">Mängu käivitamisel vabasta RAM-mälu</string>
@@ -183,8 +183,8 @@
     <string name="nav_tweaks">Seadistused</string>
     <string name="next">Järgmine</string>
     <string name="no">Ei</string>
-    <string name="notif_ch_profiles">AZenithi profiilid</string>
-    <string name="notif_ch_system">AZenithi süsteem</string>
+    <string name="notif_ch_profiles">Spacewari profiilid</string>
+    <string name="notif_ch_system">Spacewari süsteem</string>
     <string name="off_label">Väljas</string>
     <string name="on_label">Sees</string>
     <string name="perf_lite_mode">Jõudluse kerge režiim</string>
@@ -275,7 +275,7 @@
     <string name="selinux_enforcing">Sunnitud režiim</string>
     <string name="selinux_permissive">Lubav režiim</string>
     <string name="selinux_status">SELinuxi olek</string>
-    <string name="setting_up">Seadistame AZenithi…</string>
+    <string name="setting_up">Seadistame Spacewari…</string>
     <string name="settings">Seaded</string>
     <string name="sfl_latency">SurfaceFlinger viivitus</string>
     <string name="sfl_latency_desc">Optimeeri SurfaceFlingeri parameetreid kuvaviivituse ja puute reageerimisaja parandamiseks</string>
@@ -301,14 +301,14 @@
     <string name="str_author">Autor</string>
     <string name="str_auto_mode">Automaatrežiim</string>
     <string name="str_available_nodes">Saadaval olevad sihtsõlmed (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner on nüüd valmis!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner on nüüd valmis!</string>
     <string name="str_backup_configuration">Varunda konfiguratsioon</string>
     <string name="str_backup_content_detected_select">Tuvastati varukoopia sisu. Palun vali, mida taastada:</string>
     <string name="str_backup_restore">Varundamine ja taastamine</string>
     <string name="str_banner_updated">Pilt on uuendatud</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Koostamise kuupäev</string>
-    <string name="str_by_using_per_app_refresh_rate">Selle rakenduse värskendussageduse lubamine annab ekraani värskendamise täielikult AZenithi hallata</string>
+    <string name="str_by_using_per_app_refresh_rate">Selle rakenduse värskendussageduse lubamine annab ekraani värskendamise täielikult Spacewari hallata</string>
     <string name="str_changelog">Muudatuste logi</string>
     <string name="str_channel">Kanal</string>
     <string name="str_check_environment">Kontrolli töökeskkonda</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Käivita rakendus</string>
     <string name="str_launch_compatibility_check">Käivita ühilduvuse kontroll</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Kohandame mõned põhiseaded</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Palun anna AZenithile Root õigused</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Palun anna Spacewarile Root õigused</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Laadi eelnevalt salvestatud varukoopiafail</string>
     <string name="str_logs_diagnostics">Logid ja diagnostika</string>
@@ -404,20 +404,20 @@
     <string name="toast_log_gather_fail">Logi kogumine ebaõnnestus</string>
     <string name="toast_log_save_fail">Logi salvestamine ebaõnnestus</string>
     <string name="toast_log_save_success">Logi salvestatud!</string>
-    <string name="toast_log_saved">Logi on salvestatud kausta /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Logi on salvestatud kausta /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Teenus taaskäivitatakse</string>
     <string name="toast_settings_reset">Seaded on lähtestatud</string>
     <string name="toast_update_success">Uuenduse installimine õnnestus!</string>
     <string name="trim_filesystem">Failisüsteemi trimmi optimeerimine</string>
     <string name="trim_filesystem_desc">Kogu süsteemisektsiooni vabad välkmälupesad, parandades I/O jõudlust</string>
     <string name="uninstall">Desinstalli</string>
-    <string name="uninstall_confirm_content">Mooduli desinstallimine kustutab kõik AZenithi failid; jõustumiseks on vajalik seadme taaskäivitus. Kas jätkata?</string>
+    <string name="uninstall_confirm_content">Mooduli desinstallimine kustutab kõik Spacewari failid; jõustumiseks on vajalik seadme taaskäivitus. Kas jätkata?</string>
     <string name="unknown_app">Tundmatu rakendus</string>
     <string name="unknown_package">Tundmatu pakett</string>
     <string name="version_format">Versioon %1$s</string>
     <string name="walt_tunes">WALT juhtimise häälestamine</string>
     <string name="walt_tunes_desc">Optimeeri WALT-juhtimise parameetreid CPU ajastuse reageerimisaja parandamiseks</string>
-    <string name="welcome_azenith">Tere tulemast AZenithi</string>
+    <string name="welcome_spacewar">Tere tulemast Spacewari</string>
     <string name="yes">Jah</string>
     <string name="str_use_scroll_animation">Kasuta kerimisanimatsiooni</string>
     <string name="str_use_scroll_animation_summary">Luba lehtede vahel libistamise animatsioon</string>
@@ -520,7 +520,7 @@
     <string name="cd_selected">Valitud</string>
     <string name="str_unavailable_snapdragon">See valik on saadaval ainult Snapdragoni seadmete jaoks.</string>
     <string name="str_unavailable_mediatek">See valik on saadaval ainult MediaTeki seadmete jaoks.</string>
-    <string name="send_logs_title">Saada AZenithi logid</string>
+    <string name="send_logs_title">Saada Spacewari logid</string>
     <string name="str_unknown_soc">Tundmatu (%1$s)</string>
     <string name="color_preset_vivid">Elav</string>
     <string name="color_preset_warm">Soe</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Käivita otse Spacewar Tuner regulaatori, thermalcore ja FPSGO ajastusega</string>
     <string name="gamespace_boost_title">Spacewar Tuner mänguvõimendus</string>
     <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
-    <string name="launch_azenith_space">Käivita Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Käivita Spacewar Tuner Space, et kasutada konsoolilaadset mängukeskust, kiirprofiile ja puldikeskset juhtimist.</string>
+    <string name="launch_spacewar_space">Käivita Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Käivita Spacewar Tuner Space, et kasutada konsoolilaadset mängukeskust, kiirprofiile ja puldikeskset juhtimist.</string>
     <string name="gamespace_hint_select">Vali</string>
     <string name="gamespace_hint_play">Mängi</string>
     <string name="gamespace_hint_open">Ava</string>
@@ -625,7 +625,7 @@
     <string name="gamespace_hint_tuning">Seaded</string>
     <string name="gamespace_hint_wallpaper">Taustapilt</string>
     <string name="gamespace_perf_thermal">Jõudlus ja temperatuur</string>
-    <string name="gamespace_perf_thermal_desc">Lase AZenithil sinu eest FPSGO-d, GPU-d ja temperatuuripiiranguid häälestada.</string>
+    <string name="gamespace_perf_thermal_desc">Lase Spacewaril sinu eest FPSGO-d, GPU-d ja temperatuuripiiranguid häälestada.</string>
     <string name="gamespace_play_game">Mängi</string>
     <string name="gamespace_spotlight">Esiletõstetud</string>
     <string name="gamespace_tab_games">Mängud</string>
@@ -635,7 +635,7 @@
     <string name="gamespace_tuned">Lubatud</string>
     <string name="gamespace_untuned">Keelatud</string>
     <string name="gamespace_exit_title">Kas lahkuda Game Space\'ist?</string>
-    <string name="gamespace_exit_desc">Sulge Game Space ja naase AZenithi või sulge ka AZenith.</string>
+    <string name="gamespace_exit_desc">Sulge Game Space ja naase Spacewari või sulge ka Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Välju Game Space\'ist</string>
     <string name="gamespace_exit_shell_subtitle">Naase tavalisse rakendusevaatesse</string>
@@ -655,7 +655,7 @@
     <string name="gamespace_library_close">Sulge teek</string>
     <string name="gamespace_library_loading">Rakenduste laadimine…</string>
     <string name="gamespace_library_no_enabled">Lubatud rakendusi veel pole</string>
-    <string name="gamespace_library_no_enabled_desc">Luba mis tahes rakenduse jaoks AZenithi jõudluse häälestus, et seda siin näha.</string>
+    <string name="gamespace_library_no_enabled_desc">Luba mis tahes rakenduse jaoks Spacewari jõudluse häälestus, et seda siin näha.</string>
     <string name="gamespace_library_clear_filter">Kuva kõik rakendused</string>
     <string name="gamespace_library_browse_all">Sirvi kõiki rakendusi</string>
     <string name="gamespace_search_hint">Sisesta tekst rakenduste otsimiseks Game Space\'is</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Lukusta teenus aktiivsesse režiimi, selle asemel et see väljalülitatud ekraani ajal peatada</string>
     <string name="gamespace_settings_haptic_desc">Haptiline tagasiside puudutustel ja lülititel</string>
     <string name="gamespace_settings_toast_desc">Kuva profiili ja oleku vahetamisel lühikesi hüpikteateid</string>
-    <string name="gamespace_settings_verbose_log_desc">Kirjuta laiendatud silumisdiagnostika asukohta /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Kirjuta laiendatud silumisdiagnostika asukohta /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Kuva avaekraanil Spacewar Tuner käivitaja ikooni</string>
     <string name="gamespace_restart_failed">Taaskäivitamine ebaõnnestus</string>
     <string name="gamespace_saving">Salvestamine…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Rakenduse seadistus</string>
     <string name="gamespace_app_configuration_desc">Rakendusepõhised jõudluse, kuva ja renderdamise eriseaded</string>
     <string name="gamespace_reset_overrides">Lähtesta eriseaded</string>
-    <string name="gamespace_azenith_service">Spacewar Tuner teenus</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner teenus</string>
     <string name="gamespace_active_profile_hooks">Aktiivsed profiilihaagid</string>
     <string name="cd_crosshair_dot">Keskpunkti kiht</string>
     <string name="cd_crosshair_cross">Ristjoonte kiht</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Ekraanisalvestus</string>
     <string name="screenrec_recording_timer">Salvestab • %1$s</string>
     <string name="screenrec_recording_in_progress">Salvestamine käib</string>
-    <string name="screenrec_saved_location">Salvestatud kausta Movies/AZenith</string>
+    <string name="screenrec_saved_location">Salvestatud kausta Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Sisemine</string>
     <string name="screenrec_audio_mic">Mikrofon</string>
     <string name="screenrec_audio_both">Sisemine + mikrofon</string>

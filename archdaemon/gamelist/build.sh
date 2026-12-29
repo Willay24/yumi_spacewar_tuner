@@ -10,11 +10,11 @@ BUILD_TMP="$SCRIPT_DIR/target/dex-build"
 
 mkdir -p "$ASSETS_DIR" "$BUILD_TMP"
 
-echo "Building azenith_gamelist.dex..."
+echo "Building spacewar_gamelist.dex..."
 javac --release 11 -cp "$ANDROID_JAR" -d "$BUILD_TMP" \
-    "$SCRIPT_DIR/java/zx/azenith/gamelist/GameListMain.java"
+    "$SCRIPT_DIR/java/zx/spacewar/gamelist/GameListMain.java"
 java -cp "$D8_JAR" com.android.tools.r8.D8 --min-api 26 --output "$BUILD_TMP" \
-    "$BUILD_TMP/zx/azenith/gamelist/"*.class
-cp "$BUILD_TMP/classes.dex" "$ASSETS_DIR/azenith_gamelist.dex"
+    "$BUILD_TMP/zx/spacewar/gamelist/"*.class
+cp "$BUILD_TMP/classes.dex" "$ASSETS_DIR/spacewar_gamelist.dex"
 
-ls -lh "$ASSETS_DIR/azenith_gamelist.dex"
+ls -lh "$ASSETS_DIR/spacewar_gamelist.dex"

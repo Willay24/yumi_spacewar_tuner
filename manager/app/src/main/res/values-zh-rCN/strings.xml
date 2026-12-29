@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">关于 Spacewar Tuner</string>
+    <string name="about_spacewar">关于 Spacewar Tuner</string>
     <string name="about_source_code">在 %1$s 查看源代码&lt;br/&gt;加入我们的 %2$s 频道</string>
     <string name="accent_color">强调色</string>
     <string name="all_checks_finished">所有检查均已完成</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">应用设置</string>
     <string name="appearance">外观</string>
     <string name="applist_title">应用列表</string>
-    <string name="azenith_version">Spacewar Tuner 版本</string>
+    <string name="spacewar_version">Spacewar Tuner 版本</string>
     <string name="balanced_io_scheduler">均衡 I/O 调度器</string>
     <string name="balanced_io_scheduler_desc">均衡配置方案使用的调度器</string>
     <string name="balanced_mali_gov">均衡 Mali GPU 调速器</string>
@@ -275,7 +275,7 @@
     <string name="selinux_enforcing">强制模式</string>
     <string name="selinux_permissive">宽容模式</string>
     <string name="selinux_status">SELinux 状态</string>
-    <string name="setting_up">正在配置 AZenith...</string>
+    <string name="setting_up">正在配置 Spacewar...</string>
     <string name="settings">设置</string>
     <string name="sfl_latency">SurfaceFlinger 延迟</string>
     <string name="sfl_latency_desc">优化 SurfaceFlinger 参数，以降低显示延迟并提高触控响应速度</string>
@@ -301,7 +301,7 @@
     <string name="str_author">作者</string>
     <string name="str_auto_mode">自动模式</string>
     <string name="str_available_nodes">可用目标节点（%1$d）</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner 已准备就绪！</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner 已准备就绪！</string>
     <string name="str_backup_configuration">备份配置</string>
     <string name="str_backup_content_detected_select">检测到备份内容，请选择要恢复的项目：</string>
     <string name="str_backup_restore">备份与恢复</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">启动应用</string>
     <string name="str_launch_compatibility_check">开始兼容性检查</string>
     <string name="str_let_s_adjust_a_few_basic_setti">让我们来调整一些基本设置</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">为 Spacewar Tuner 授予 Root 权限</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">为 Spacewar Tuner 授予 Root 权限</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">加载之前保存的备份文件</string>
     <string name="str_logs_diagnostics">日志与诊断</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">收集日志失败</string>
     <string name="toast_log_save_fail">保存日志失败</string>
     <string name="toast_log_save_success">日志已成功保存！</string>
-    <string name="toast_log_saved">日志已保存至 /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">日志已保存至 /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">正在重启服务</string>
     <string name="toast_settings_reset">设置已重置</string>
     <string name="toast_update_success">更新已成功安装！</string>
@@ -417,7 +417,7 @@
     <string name="version_format">版本 %1$s</string>
     <string name="walt_tunes">WALT 调速器调校</string>
     <string name="walt_tunes_desc">优化 WALT 调速器参数，提高 CPU 调度的响应速度</string>
-    <string name="welcome_azenith">欢迎使用 Spacewar Tuner</string>
+    <string name="welcome_spacewar">欢迎使用 Spacewar Tuner</string>
     <string name="yes">是</string>
     <string name="str_use_scroll_animation">启用滚动动画</string>
     <string name="str_use_scroll_animation_summary">启用页面切换时的滑动动画</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">直接使用 Spacewar Tuner 调速器、ThermalCore 和 FPSGO 调度启动</string>
     <string name="gamespace_boost_title">Spacewar Tuner 游戏加速</string>
     <string name="gamespace_engine_store">Spacewar Tuner 引擎</string>
-    <string name="launch_azenith_space">打开 Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">打开 Spacewar Tuner Space，体验主机风格的游戏中心、快速切换配置方案及手柄控制。</string>
+    <string name="launch_spacewar_space">打开 Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">打开 Spacewar Tuner Space，体验主机风格的游戏中心、快速切换配置方案及手柄控制。</string>
     <string name="gamespace_hint_select">选择</string>
     <string name="gamespace_hint_play">开始游戏</string>
     <string name="gamespace_hint_open">打开</string>
@@ -902,7 +902,7 @@
     <string name="gamespace_settings_auto_mode_desc">关闭屏幕时让守护进程保持运行，而不是将其暂停</string>
     <string name="gamespace_settings_haptic_desc">点按控件和开关时提供触觉反馈</string>
     <string name="gamespace_settings_toast_desc">切换配置方案或状态时显示简短提示</string>
-    <string name="gamespace_settings_verbose_log_desc">将详细诊断信息保存到 /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">将详细诊断信息保存到 /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">在主屏幕上显示 Spacewar Tuner 图标</string>
     <string name="gamespace_restart_failed">重启失败</string>
     <string name="gamespace_saving">正在保存…</string>
@@ -1065,7 +1065,7 @@
     <string name="gamespace_app_configuration">应用配置</string>
     <string name="gamespace_app_configuration_desc">按应用覆盖性能、显示与渲染设置</string>
     <string name="gamespace_reset_overrides">重置覆盖设置</string>
-    <string name="gamespace_azenith_service">Spacewar Tuner 服务</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner 服务</string>
     <string name="gamespace_active_profile_hooks">当前配置方案钩子</string>
     <string name="cd_crosshair_dot">中心点图层</string>
     <string name="cd_crosshair_cross">十字线图层</string>
@@ -1275,7 +1275,7 @@
     <string name="screenrec_widget_title">录制屏幕</string>
     <string name="screenrec_recording_timer">录制中 • %1$s</string>
     <string name="screenrec_recording_in_progress">正在录制</string>
-    <string name="screenrec_saved_location">保存在 Movies/AZenith</string>
+    <string name="screenrec_saved_location">保存在 Movies/Spacewar</string>
     <string name="screenrec_audio_internal">内部音频</string>
     <string name="screenrec_audio_mic">麦克风</string>
     <string name="screenrec_audio_both">内部音频 + 麦克风</string>

@@ -144,7 +144,7 @@ pub(crate) fn dump_service(name: &str, args: &[&str]) -> Option<String> {
     let binder = service(name)?;
     let proxy = binder.as_proxy()?;
 
-    let tmp_path = format!("/data/local/tmp/.azenith_dump_{}.txt", std::process::id());
+    let tmp_path = format!("/data/local/tmp/.spacewar_dump_{}.txt", std::process::id());
     let file = match std::fs::File::create(&tmp_path) {
         Ok(f) => f,
         Err(e) => {
@@ -216,7 +216,7 @@ pub(crate) fn shell_command_capture(name: &str, args: &[&str]) -> Option<crate::
         .open("/dev/null")
         .ok()?;
     let tmp_path = format!(
-        "/data/local/tmp/.azenith_cmd_{}_{}.txt",
+        "/data/local/tmp/.spacewar_cmd_{}_{}.txt",
         std::process::id(),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

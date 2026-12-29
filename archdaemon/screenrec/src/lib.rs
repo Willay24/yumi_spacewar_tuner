@@ -167,7 +167,7 @@ unsafe fn sym<T>(handle: *mut c_void, name: &[u8]) -> Option<T> {
     let p = dlsym(handle, name.as_ptr() as *const c_char);
     if p.is_null() {
         eprintln!(
-            "azenith_screenrec: missing symbol {}",
+            "spacewar_screenrec: missing symbol {}",
             String::from_utf8_lossy(name)
         );
         return None;
@@ -188,12 +188,12 @@ fn get_ndk() -> Option<&'static NdkFns> {
         .get_or_init(|| unsafe {
             let libmedia = dlopen(b"libmediandk.so\0".as_ptr() as *const c_char, RTLD_NOW);
             if libmedia.is_null() {
-                eprintln!("azenith_screenrec: failed to dlopen libmediandk.so");
+                eprintln!("spacewar_screenrec: failed to dlopen libmediandk.so");
                 return None;
             }
             let libandroid = dlopen(b"libandroid.so\0".as_ptr() as *const c_char, RTLD_NOW);
             if libandroid.is_null() {
-                eprintln!("azenith_screenrec: failed to dlopen libandroid.so");
+                eprintln!("spacewar_screenrec: failed to dlopen libandroid.so");
                 return None;
             }
 
@@ -276,13 +276,13 @@ impl MuxerState {
             || self.open_at.elapsed() >= Duration::from_millis(1500);
         if audio_ready {
             if self.expect_audio && self.audio_track < 0 {
-                eprintln!("azenith_screenrec: audio track format timed out, starting video-only muxer");
+                eprintln!("spacewar_screenrec: audio track format timed out, starting video-only muxer");
                 self.expect_audio = false;
             }
             if unsafe { (ndk.muxer_start)(self.muxer) } == 0 {
                 self.started = true;
             } else {
-                eprintln!("azenith_screenrec: AMediaMuxer_start failed");
+                eprintln!("spacewar_screenrec: AMediaMuxer_start failed");
             }
         }
     }
@@ -336,7 +336,7 @@ extern "C" fn handle_stop_signal(_sig: c_int) {
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCreateSurface(
+pub unsafe extern "C" fn Java_zx_spacewar_screenrec_ScreenRecMain_nativeCreateSurface(
     env: JniEnvPtr,
     _cls: JClass,
     width: JInt,
@@ -355,7 +355,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCreateSur
     let mime = b"video/avc\0".as_ptr() as *const c_char;
     let codec = (ndk.codec_create_encoder)(mime);
     if codec.is_null() {
-        eprintln!("azenith_screenrec: AMediaCodec_createEncoderByType(video/avc) failed");
+        eprintln!("spacewar_screenrec: AMediaCodec_createEncoderByType(video/avc) failed");
         return ptr::null_mut();
     }
 
@@ -377,9 +377,9 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCreateSur
                 || name.starts_with("OMX.google.")
                 || name.to_ascii_lowercase().contains(".sw.");
             if is_sw {
-                eprintln!("azenith_screenrec: WARNING software video encoder selected: {name}");
+                eprintln!("spacewar_screenrec: WARNING software video encoder selected: {name}");
             } else {
-                eprintln!("azenith_screenrec: video encoder: {name}");
+                eprintln!("spacewar_screenrec: video encoder: {name}");
             }
             if let Some(release_name) = ndk.codec_release_name {
                 release_name(codec, name_ptr);
@@ -430,7 +430,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCreateSur
     );
     (ndk.format_delete)(fmt);
     if cfg_rc != 0 {
-        eprintln!("azenith_screenrec: AMediaCodec_configure(video) failed: {cfg_rc}");
+        eprintln!("spacewar_screenrec: AMediaCodec_configure(video) failed: {cfg_rc}");
         (ndk.codec_delete)(codec);
         return ptr::null_mut();
     }
@@ -438,14 +438,14 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCreateSur
     let mut window: *mut ANativeWindow = ptr::null_mut();
     let surf_rc = (ndk.codec_create_input_surface)(codec, &mut window);
     if surf_rc != 0 || window.is_null() {
-        eprintln!("azenith_screenrec: AMediaCodec_createInputSurface failed: {surf_rc}");
+        eprintln!("spacewar_screenrec: AMediaCodec_createInputSurface failed: {surf_rc}");
         (ndk.codec_delete)(codec);
         return ptr::null_mut();
     }
 
     let start_rc = (ndk.codec_start)(codec);
     if start_rc != 0 {
-        eprintln!("azenith_screenrec: AMediaCodec_start(video) failed: {start_rc}");
+        eprintln!("spacewar_screenrec: AMediaCodec_start(video) failed: {start_rc}");
         (ndk.window_release)(window);
         (ndk.codec_delete)(codec);
         return ptr::null_mut();
@@ -453,7 +453,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCreateSur
 
     let surface_obj = (ndk.window_to_surface)(env, window);
     if surface_obj.is_null() {
-        eprintln!("azenith_screenrec: ANativeWindow_toSurface failed");
+        eprintln!("spacewar_screenrec: ANativeWindow_toSurface failed");
         (ndk.codec_stop)(codec);
         (ndk.window_release)(window);
         (ndk.codec_delete)(codec);
@@ -466,7 +466,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCreateSur
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeInitAudio(
+pub unsafe extern "C" fn Java_zx_spacewar_screenrec_ScreenRecMain_nativeInitAudio(
     _env: JniEnvPtr,
     _cls: JClass,
     sample_rate: JInt,
@@ -480,7 +480,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeInitAudio
     let mime = b"audio/mp4a-latm\0".as_ptr() as *const c_char;
     let codec = (ndk.codec_create_encoder)(mime);
     if codec.is_null() {
-        eprintln!("azenith_screenrec: AMediaCodec_createEncoderByType(audio/mp4a-latm) failed");
+        eprintln!("spacewar_screenrec: AMediaCodec_createEncoderByType(audio/mp4a-latm) failed");
         return -2;
     }
 
@@ -506,14 +506,14 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeInitAudio
     );
     (ndk.format_delete)(fmt);
     if cfg_rc != 0 {
-        eprintln!("azenith_screenrec: AMediaCodec_configure(audio) failed: {cfg_rc}");
+        eprintln!("spacewar_screenrec: AMediaCodec_configure(audio) failed: {cfg_rc}");
         (ndk.codec_delete)(codec);
         return -4;
     }
 
     let start_rc = (ndk.codec_start)(codec);
     if start_rc != 0 {
-        eprintln!("azenith_screenrec: AMediaCodec_start(audio) failed: {start_rc}");
+        eprintln!("spacewar_screenrec: AMediaCodec_start(audio) failed: {start_rc}");
         (ndk.codec_delete)(codec);
         return -5;
     }
@@ -566,7 +566,7 @@ unsafe fn queue_pcm_bytes(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativePushAudioPcm(
+pub unsafe extern "C" fn Java_zx_spacewar_screenrec_ScreenRecMain_nativePushAudioPcm(
     env: JniEnvPtr,
     _cls: JClass,
     pcm_buf: JObject,
@@ -718,7 +718,7 @@ unsafe fn drain_audio_output_nonblocking(ndk: &NdkFns, codec: *mut AMediaCodec) 
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeRequestStop(
+pub unsafe extern "C" fn Java_zx_spacewar_screenrec_ScreenRecMain_nativeRequestStop(
     _env: JniEnvPtr,
     _cls: JClass,
 ) {
@@ -726,7 +726,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeRequestSt
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeIsStopRequested(
+pub unsafe extern "C" fn Java_zx_spacewar_screenrec_ScreenRecMain_nativeIsStopRequested(
     _env: JniEnvPtr,
     _cls: JClass,
 ) -> JBoolean {
@@ -734,7 +734,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeIsStopReq
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCleanup(
+pub unsafe extern "C" fn Java_zx_spacewar_screenrec_ScreenRecMain_nativeCleanup(
     _env: JniEnvPtr,
     _cls: JClass,
 ) {
@@ -749,7 +749,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeCleanup(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeDrainLoop(
+pub unsafe extern "C" fn Java_zx_spacewar_screenrec_ScreenRecMain_nativeDrainLoop(
     env: JniEnvPtr,
     _cls: JClass,
     out_path: JString,
@@ -767,13 +767,13 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeDrainLoop
 
     let fd = open(path_c.as_ptr(), O_RDWR | O_CREAT | O_TRUNC, 0o644);
     if fd < 0 {
-        eprintln!("azenith_screenrec: open({:?}) failed", path_c);
+        eprintln!("spacewar_screenrec: open({:?}) failed", path_c);
         return -4;
     }
 
     let muxer = (ndk.muxer_new)(fd, AMEDIAMUXER_OUTPUT_FORMAT_MPEG_4);
     if muxer.is_null() {
-        eprintln!("azenith_screenrec: AMediaMuxer_new failed");
+        eprintln!("spacewar_screenrec: AMediaMuxer_new failed");
         close(fd);
         return -5;
     }
@@ -877,7 +877,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeDrainLoop
                                 &info,
                             );
                             if rc != 0 && !MUX_WRITE_ERROR.swap(true, Ordering::AcqRel) {
-                                eprintln!("azenith_screenrec: AMediaMuxer_writeSampleData(video) failed: {rc}");
+                                eprintln!("spacewar_screenrec: AMediaMuxer_writeSampleData(video) failed: {rc}");
                                 STOP_REQUESTED.store(true, Ordering::SeqCst);
                             }
                         }
@@ -897,7 +897,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeDrainLoop
                                 &info,
                             );
                             if rc != 0 && !MUX_WRITE_ERROR.swap(true, Ordering::AcqRel) {
-                                eprintln!("azenith_screenrec: AMediaMuxer_writeSampleData(audio) failed: {rc}");
+                                eprintln!("spacewar_screenrec: AMediaMuxer_writeSampleData(audio) failed: {rc}");
                                 STOP_REQUESTED.store(true, Ordering::SeqCst);
                             }
                         }
@@ -971,7 +971,7 @@ pub unsafe extern "C" fn Java_zx_azenith_screenrec_ScreenRecMain_nativeDrainLoop
                 break;
             }
         } else {
-            eprintln!("azenith_screenrec: dequeueOutputBuffer error {idx}");
+            eprintln!("spacewar_screenrec: dequeueOutputBuffer error {idx}");
             break;
         }
     }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Despre Spacewar Tuner</string>
+    <string name="about_spacewar">Despre Spacewar Tuner</string>
     <string name="about_source_code">Vezi codul sursă pe %1$s&lt;br/&gt;Alătură-te canalului nostru %2$s</string>
     <string name="accent_color">Culoare accent</string>
     <string name="all_checks_finished">Toate verificările s-au încheiat</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Setări aplicație</string>
     <string name="appearance">Aspect</string>
     <string name="applist_title">Listă aplicații</string>
-    <string name="azenith_version">Versiune Spacewar Tuner</string>
+    <string name="spacewar_version">Versiune Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Planificator I/O echilibrat</string>
     <string name="balanced_io_scheduler_desc">Planificatorul utilizat în configurația echilibrată</string>
     <string name="balanced_mali_gov">Governor GPU Mali echilibrat</string>
@@ -166,7 +166,7 @@
     <string name="label_recommended">Recomandat</string>
     <string name="label_system">Sistem</string>
     <string name="learn_more">Află mai multe</string>
-    <string name="learn_more_desc">Documentație, cod sursă, jurnal modificări și explicații ale mecanismelor AZenith. Înțelege modul de implementare a funcțiilor și metodele sigure de personalizare.</string>
+    <string name="learn_more_desc">Documentație, cod sursă, jurnal modificări și explicații ale mecanismelor Spacewar. Înțelege modul de implementare a funcțiilor și metodele sigure de personalizare.</string>
     <string name="lets_go">Începe utilizarea</string>
     <string name="master_switch">Comutator principal</string>
     <string name="master_switch_desc">Permite Spacewar Tuner să configureze această aplicație</string>
@@ -301,14 +301,14 @@
     <string name="str_author">Autor</string>
     <string name="str_auto_mode">Mod automat</string>
     <string name="str_available_nodes">Noduri țintă disponibile (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner este gata de utilizare!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner este gata de utilizare!</string>
     <string name="str_backup_configuration">Copie de rezervă configurație</string>
     <string name="str_backup_content_detected_select">S-a detectat conținut de rezervă. Selectați elementele de restaurat:</string>
     <string name="str_backup_restore">Copie de rezervă și restaurare</string>
     <string name="str_banner_updated">Imaginea a fost actualizată</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Data compilării</string>
-    <string name="str_by_using_per_app_refresh_rate">Prin activarea ratei de reîmprospătare per aplicație, aceasta va fi gestionată complet de AZenith.</string>
+    <string name="str_by_using_per_app_refresh_rate">Prin activarea ratei de reîmprospătare per aplicație, aceasta va fi gestionată complet de Spacewar.</string>
     <string name="str_changelog">Jurnal modificări</string>
     <string name="str_channel">Canal</string>
     <string name="str_check_environment">Verificare mediu de funcționare</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Lansare aplicație</string>
     <string name="str_launch_compatibility_check">Lansare verificare compatibilitate</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Să ajustăm câteva setări de bază</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Acordați acces Root pentru Spacewar Tuner</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Acordați acces Root pentru Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Încărcați un fișier de rezervă salvat anterior</string>
     <string name="str_logs_diagnostics">Jurnale și diagnosticare</string>
@@ -404,7 +404,7 @@
     <string name="toast_log_gather_fail">Colectarea jurnalelor a eșuat</string>
     <string name="toast_log_save_fail">Salvarea jurnalelor a eșuat</string>
     <string name="toast_log_save_success">Jurnale salvate cu succes!</string>
-    <string name="toast_log_saved">Jurnalul a fost salvat în /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Jurnalul a fost salvat în /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Se repornește serviciul</string>
     <string name="toast_settings_reset">Setările au fost resetate</string>
     <string name="toast_update_success">Actualizarea a fost instalată cu succes!</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Versiune %1$s</string>
     <string name="walt_tunes">Optimizare governor WALT</string>
     <string name="walt_tunes_desc">Optimizează parametrii governorului WALT pentru a îmbunătăți viteza de răspuns a programării CPU</string>
-    <string name="welcome_azenith">Bun venit la Spacewar Tuner</string>
+    <string name="welcome_spacewar">Bun venit la Spacewar Tuner</string>
     <string name="yes">Da</string>
     <string name="str_use_scroll_animation">Utilizează animația de derulare</string>
     <string name="str_use_scroll_animation_summary">Activează animația de glisare între pagini</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">Pune în pauză ajustările de profil, guvernatorul CPU și planificatorul I/O</string>
     <string name="gov_settings">Setări regulator</string>
     <string name="gov_settingsdesc">Configurează regulatorul și planificatoarele</string>
-    <string name="gov_settingsdesc2">Configurează guvernatorii CPU și GPU și planificatoarele I/O aplicate fiecărui profil AZenith.</string>
+    <string name="gov_settingsdesc2">Configurează guvernatorii CPU și GPU și planificatoarele I/O aplicate fiecărui profil Spacewar.</string>
     <string name="presets">Presetări</string>
     <string name="str_bypass_need_setup">Calea de încărcare standby nu a fost încă configurată. Vă rugăm să finalizați mai întâi configurarea prin Verificarea compatibilității.</string>
     <string name="reboot_required_content">Această opțiune necesită o repornire pentru a fi aplicată. Continuați?</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Lansează direct cu guvernatorul Spacewar Tuner, thermalcore și planificarea FPSGO</string>
     <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
     <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
-    <string name="launch_azenith_space">Lansează Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Lansează Spacewar Tuner Space pentru un hub de jocuri tip consolă, profiluri rapide și control optimizat pentru gamepad.</string>
+    <string name="launch_spacewar_space">Lansează Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Lansează Spacewar Tuner Space pentru un hub de jocuri tip consolă, profiluri rapide și control optimizat pentru gamepad.</string>
     <string name="gamespace_hint_select">Selectează</string>
     <string name="gamespace_hint_play">Joacă</string>
     <string name="gamespace_hint_open">Deschide</string>
@@ -635,7 +635,7 @@
     <string name="gamespace_tuned">Activat</string>
     <string name="gamespace_untuned">Dezactivat</string>
     <string name="gamespace_exit_title">Părăsești Game Space?</string>
-    <string name="gamespace_exit_desc">Închide interfața Game Space și revino la Spacewar Tuner, sau închide complet și AZenith.</string>
+    <string name="gamespace_exit_desc">Închide interfața Game Space și revino la Spacewar Tuner, sau închide complet și Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Ieși din Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Revino la vizualizarea standard</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">Menține serviciul în mod activ în loc să intre în pauză la oprirea ecranului</string>
     <string name="gamespace_settings_haptic_desc">Feedback tactil la atingeri și comutări interactive</string>
     <string name="gamespace_settings_toast_desc">Afișează mesaje toast scurte la schimbarea profilului și stării</string>
-    <string name="gamespace_settings_verbose_log_desc">Scrie diagnostice extinse de depanare în /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Scrie diagnostice extinse de depanare în /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Afișează pictograma Spacewar Tuner pe ecranul principal</string>
     <string name="gamespace_restart_failed">Repornirea a eșuat</string>
     <string name="gamespace_saving">Se salvează…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Configurare aplicație</string>
     <string name="gamespace_app_configuration_desc">Suprascrieri per aplicație pentru performanță, ecran și randare</string>
     <string name="gamespace_reset_overrides">Resetează suprascrierile</string>
-    <string name="gamespace_azenith_service">Serviciu Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">Serviciu Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Cârlige profil activ</string>
     <string name="cd_crosshair_dot">Strat punct central</string>
     <string name="cd_crosshair_cross">Strat linii în cruce</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Înregistrare ecran</string>
     <string name="screenrec_recording_timer">Înregistrare • %1$s</string>
     <string name="screenrec_recording_in_progress">Înregistrare în curs</string>
-    <string name="screenrec_saved_location">Salvat în Movies/AZenith</string>
+    <string name="screenrec_saved_location">Salvat în Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Intern</string>
     <string name="screenrec_audio_mic">Microfon</string>
     <string name="screenrec_audio_both">Intern + Microfon</string>

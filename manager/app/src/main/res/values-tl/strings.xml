@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Tungkol sa Spacewar Tuner</string>
+    <string name="about_spacewar">Tungkol sa Spacewar Tuner</string>
     <string name="about_source_code">Tingnan ang source code sa %1$s&lt;br/&gt;Sumali sa aming %2$s channel</string>
     <string name="accent_color">Kulay ng accent</string>
     <string name="all_checks_finished">Tapos na lahat ng pagsusuri</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">Mga setting ng app</string>
     <string name="appearance">Hitsura</string>
     <string name="applist_title">Listahan ng app</string>
-    <string name="azenith_version">Bersyon ng Spacewar Tuner</string>
+    <string name="spacewar_version">Bersyon ng Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Balanseng I/O scheduler</string>
     <string name="balanced_io_scheduler_desc">Scheduler na ginagamit ng balanced profile</string>
     <string name="balanced_mali_gov">Balanseng Mali GPU governor</string>
@@ -301,7 +301,7 @@
     <string name="str_author">May-akda</string>
     <string name="str_auto_mode">Auto mode</string>
     <string name="str_available_nodes">Mga available na target node (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Handa na ang Spacewar Tuner!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Handa na ang Spacewar Tuner!</string>
     <string name="str_backup_configuration">I-backup ang configuration</string>
     <string name="str_backup_content_detected_select">Natukoy ang backup content, pumili ng item na gusto mong i-restore:</string>
     <string name="str_backup_restore">Backup at restore</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Ilunsad ang app</string>
     <string name="str_launch_compatibility_check">Ilunsad ang compatibility check</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Ayusin natin ang ilang pangunahing setting</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Mangyaring bigyan ang Spacewar Tuner ng Root permission</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Mangyaring bigyan ang Spacewar Tuner ng Root permission</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">I-load ang na-save na backup file</string>
     <string name="str_logs_diagnostics">Log at diagnosis</string>
@@ -404,20 +404,20 @@
     <string name="toast_log_gather_fail">Nabigo ang pagkokolekta ng log</string>
     <string name="toast_log_save_fail">Nabigo ang pag-save ng log</string>
     <string name="toast_log_save_success">Matagumpay na na-save ang log!</string>
-    <string name="toast_log_saved">Nai-save ang log sa /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Nai-save ang log sa /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Ni-restart ang service</string>
     <string name="toast_settings_reset">Na-reset na ang settings</string>
     <string name="toast_update_success">Matagumpay na na-install ang update!</string>
     <string name="trim_filesystem">Filesystem Trim optimization</string>
     <string name="trim_filesystem_desc">I-reclaim ang hindi nagamit na flash block ng system partition, pataasin ang I/O read/write performance</string>
     <string name="uninstall">I-uninstall</string>
-    <string name="uninstall_confirm_content">Ang pag-uninstall ng module ay magtatanggal ng lahat ng AZenith-related file, kailangan ng restart ng device para magkabisa. Magpatuloy?</string>
+    <string name="uninstall_confirm_content">Ang pag-uninstall ng module ay magtatanggal ng lahat ng Spacewar-related file, kailangan ng restart ng device para magkabisa. Magpatuloy?</string>
     <string name="unknown_app">Hindi kilalang app</string>
     <string name="unknown_package">Hindi kilalang package</string>
     <string name="version_format">Bersyon %1$s</string>
     <string name="walt_tunes">WALT governor tuning</string>
     <string name="walt_tunes_desc">I-optimize ang WALT governor parameter, pataasin ang CPU scheduling response speed</string>
-    <string name="welcome_azenith">Maligayang pagdating sa Spacewar Tuner</string>
+    <string name="welcome_spacewar">Maligayang pagdating sa Spacewar Tuner</string>
     <string name="yes">Oo</string>
     <string name="str_use_scroll_animation">Gamitin ang Scroll Animation</string>
     <string name="str_use_scroll_animation_summary">Paganahin ang swipe animation sa pagitan ng mga Pahina</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">I-pause ang mga profile tweak, CPU governor, at override ng I/O scheduler</string>
     <string name="gov_settings">Mga Setting ng Governor</string>
     <string name="gov_settingsdesc">I-configure ang Governor at mga Scheduler</string>
-    <string name="gov_settingsdesc2">I-configure ang mga CPU at GPU governor at mga I/O scheduler na inilalapat sa bawat profile ng AZenith.</string>
+    <string name="gov_settingsdesc2">I-configure ang mga CPU at GPU governor at mga I/O scheduler na inilalapat sa bawat profile ng Spacewar.</string>
     <string name="presets">Mga Preset</string>
     <string name="str_bypass_need_setup">Hindi pa nai-set up ang standby charge path. Mangyaring kumpletuhin muna ang setup sa pamamagitan ng Compatibility Check.</string>
     <string name="reboot_required_content">Ang opsyong ito ay nangangailangan ng pag-reboot upang mailapat. Magpatuloy?</string>
@@ -614,8 +614,8 @@
     <string name="gamespace_boost_desc">Direktang ilunsad gamit ang Spacewar Tuner governor, thermalcore, at FPSGO scheduling</string>
     <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
     <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
-    <string name="launch_azenith_space">Buksan ang Spacewar Tuner Space</string>
-    <string name="launch_azenith_space_desc">Buksan ang Spacewar Tuner Space para sa console-style na game hub, mabilisang profile, at mga kontrol na una ang gamepad.</string>
+    <string name="launch_spacewar_space">Buksan ang Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Buksan ang Spacewar Tuner Space para sa console-style na game hub, mabilisang profile, at mga kontrol na una ang gamepad.</string>
     <string name="gamespace_hint_select">Piliin</string>
     <string name="gamespace_hint_play">Laruin</string>
     <string name="gamespace_hint_open">Buksan</string>
@@ -635,7 +635,7 @@
     <string name="gamespace_tuned">Naka-enable</string>
     <string name="gamespace_untuned">Naka-disable</string>
     <string name="gamespace_exit_title">Lumabas sa Game Space?</string>
-    <string name="gamespace_exit_desc">Isara ang Game Space shell at bumalik sa Spacewar Tuner, o isara na rin ang AZenith.</string>
+    <string name="gamespace_exit_desc">Isara ang Game Space shell at bumalik sa Spacewar Tuner, o isara na rin ang Spacewar.</string>
     <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Lumabas sa Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Bumalik sa karaniwang view ng app</string>
@@ -901,7 +901,7 @@
     <string name="gamespace_settings_auto_mode_desc">I-lock ang daemon sa active mode sa halip na i-pause kapag naka-off ang screen</string>
     <string name="gamespace_settings_haptic_desc">Haptic feedback sa pag-tap at pag-toggle</string>
     <string name="gamespace_settings_toast_desc">Magpakita ng maikling toast notification kapag nagpapalit ng profile at estado</string>
-    <string name="gamespace_settings_verbose_log_desc">Isulat ang detalyadong debug diagnostics sa /data/adb/.config/AZenith</string>
+    <string name="gamespace_settings_verbose_log_desc">Isulat ang detalyadong debug diagnostics sa /data/adb/.config/Spacewar</string>
     <string name="gamespace_settings_show_icon_desc">Ipakita ang launcher icon ng Spacewar Tuner sa home screen</string>
     <string name="gamespace_restart_failed">Nabigo ang pag-restart</string>
     <string name="gamespace_saving">Sine-save…</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Configuration ng App</string>
     <string name="gamespace_app_configuration_desc">Mga override sa pagganap, display, at rendering para sa bawat app</string>
     <string name="gamespace_reset_overrides">I-reset ang mga override</string>
-    <string name="gamespace_azenith_service">Serbisyo ng Spacewar Tuner</string>
+    <string name="gamespace_spacewar_service">Serbisyo ng Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Mga aktibong profile hook</string>
     <string name="cd_crosshair_dot">Layer ng gitnang tuldok</string>
     <string name="cd_crosshair_cross">Layer ng mga linyang krus</string>
@@ -1272,7 +1272,7 @@
     <string name="screenrec_widget_title">Screen Record</string>
     <string name="screenrec_recording_timer">Nagre-record • %1$s</string>
     <string name="screenrec_recording_in_progress">Kasalukuyang nagre-record</string>
-    <string name="screenrec_saved_location">Na-save sa Movies/AZenith</string>
+    <string name="screenrec_saved_location">Na-save sa Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Internal</string>
     <string name="screenrec_audio_mic">Mikropono</string>
     <string name="screenrec_audio_both">Internal + Mikropono</string>
