@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">ስለ AZenith</string>
+    <string name="about_azenith">ስለ Spacewar Tuner</string>
     <string name="about_source_code">ምንጭ ኮድ በ %1$s ይመልከቱ&lt;br/&gt;በእኛ %2$s ቻናል ይቀላቀሉ</string>
     <string name="accent_color">ዋና ቀለም</string>
     <string name="all_checks_finished">ሁሉም ማረጋገጫዎች ተጠናቀዋል</string>
-    <string name="all_set">ሁሉም ዝግጁ ነው፣ አሁን AZenith መጠቀም ይችላሉ</string>
+    <string name="all_set">ሁሉም ዝግጁ ነው፣ አሁን Spacewar Tuner መጠቀም ይችላሉ</string>
     <string name="allow_verbose_log">ጠባቂ ሂደት ዝርዝር ሎግ ያሳይ</string>
     <string name="android_version">Android ስሪት</string>
-    <string name="app_name">AZenith</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">የመተግበሪያ ስም</string>
     <string name="app_priority">የመተግበሪያ ቅድሚያ</string>
     <string name="app_priority_control">የመተግበሪያ ቅድሚያ ቁጥጥር</string>
@@ -16,7 +16,7 @@
     <string name="app_settings_title">የመተግበሪያ ቅንብሮች</string>
     <string name="appearance">መልክ</string>
     <string name="applist_title">የመተግበሪያዎች ዝርዝር</string>
-    <string name="azenith_version">AZenith ስሪት</string>
+    <string name="azenith_version">Spacewar Tuner ስሪት</string>
     <string name="balanced_io_scheduler">ሚዛናዊ I/O መርሐግብር</string>
     <string name="balanced_io_scheduler_desc">በሚዛናዊ ውቅር ስር የሚጠቀመው መርሐግብር</string>
     <string name="balanced_mali_gov">ሚዛናዊ Mali GPU አስተዳዳሪ</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">ዳግም ማስነሳት ያስፈልጋል</string>
     <string name="dialog_restore_confirm">መልስ</string>
     <string name="dialog_restore_fail_title">መልሶ ማስገባት አልተሳካም</string>
-    <string name="dialog_start_hw_test_content">AZenith በባትሪ ኖድ ላይ የአሁን ጅምር ፈተና ያካሂዳል፣ ሂደቱ ደህንነቱ የተጠበቀ እና ጥቂት ሰከንዶች ይወስዳል</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner በባትሪ ኖድ ላይ የአሁን ጅምር ፈተና ያካሂዳል፣ ሂደቱ ደህንነቱ የተጠበቀ እና ጥቂት ሰከንዶች ይወስዳል</string>
     <string name="dialog_start_hw_test_title">የሃርድዌር ፈተና ይጀምር?</string>
     <string name="dialog_switch_node_content">በኃይል የተለየ ሃይል አቅርቦት ዒላማውን ወደ [%1$s] መቀየር ይፈልጋሉ?</string>
     <string name="dialog_switch_node_title">ተቆጣጣሪ ኖድ ቀይር?</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">የመተግበሪያውን ዝርዝር ለማጥበብ ማጣሪያዎችን ያጣምሩ</string>
     <string name="filter_sheet_count">%1$d መተግበሪያዎች ይታያሉ</string>
     <string name="filter_group_type">የመተግበሪያ ዓይነት</string>
-    <string name="filter_group_service">AZenith አገልግሎት</string>
+    <string name="filter_group_service">Spacewar Tuner አገልግሎት</string>
     <string name="filter_group_system">የስርዓት መተግበሪያዎች</string>
     <string name="filter_system_show">ሁሉም</string>
     <string name="filter_system_only">ብቻ</string>
@@ -132,8 +132,8 @@
     <string name="gamespace_boot_ready">ዝግጁ</string>
     <string name="gamespace_boot_scan">የጨዋታ ቤተ መጻሕፍትን በመቃኘት ላይ</string>
     <string name="gamespace_boot_tune">የአፈጻጸም መገለጫን በመተግበር ላይ</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for AZenith</string>
-    <string name="gamespace_enable">AZenith Spaceን በማስጀመሪያ ውስጥ አሳይ</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Spacewar Tuner Spaceን በማስጀመሪያ ውስጥ አሳይ</string>
     <string name="gamespace_enable_desc">የAZenith Space አቋራጭ ወደ ማስጀመሪያዎ ያክሉ</string>
     <string name="gamespace_enter">ወደ የጨዋታ ቦታ ግባ</string>
     <string name="gamespace_enter_desc">አሁን ወደ ሼሉ ቀይር</string>
@@ -170,7 +170,7 @@
     <string name="learn_more_desc">ሰነዶች፣ ምንጭ ኮድ፣ የለውጥ ሎግ እና የAZenith መሰረታዊ መርሆዎች ማብራሪያ፣ ተግባራት እንዴት እንደሚተገበሩ እና ደህንነቱ የተጠበቀ የራስ አበጋገጥ ዘዴዎች</string>
     <string name="lets_go">እንጀምር</string>
     <string name="master_switch">ዋና መቀየሪያ</string>
-    <string name="master_switch_desc">AZenith ይህን መተግበሪያ እንዲያዋቅር ፍቀድ</string>
+    <string name="master_switch_desc">Spacewar Tuner ይህን መተግበሪያ እንዲያዋቅር ፍቀድ</string>
     <string name="max_val">ከፍተኛ (%1$d)</string>
     <string name="memory_killer">ማህደረ ትውስታ ማጽዳት</string>
     <string name="memory_killer_desc">ጨዋታ ሲጀምር የራም ማህደረ ትውስታ ነፃ ያድርጉ</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">ውቅር</string>
     <string name="next">ቀጣይ</string>
     <string name="no">አይ</string>
-    <string name="notif_ch_profiles">AZenith ውቅሮች</string>
-    <string name="notif_ch_system">AZenith ስርዓት</string>
+    <string name="notif_ch_profiles">Spacewar Tuner ውቅሮች</string>
+    <string name="notif_ch_system">Spacewar Tuner ስርዓት</string>
     <string name="off_label">ጠፍቷል</string>
     <string name="on_label">በርቷል</string>
     <string name="perf_lite_mode">ቀላል አፈጻጸም ሁነታ</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">አስገዳጅ ሁነታ</string>
     <string name="selinux_permissive">ተስፋፊ ሁነታ</string>
     <string name="selinux_status">SELinux ሁኔታ</string>
-    <string name="setting_up">AZenith እያዘጋጀ ነው…</string>
+    <string name="setting_up">Spacewar Tuner እያዘጋጀ ነው…</string>
     <string name="settings">ቅንብሮች</string>
     <string name="sfl_latency">SurfaceFlinger መዘግየት</string>
     <string name="sfl_latency_desc">የSurfaceFlinger መመዘኛዎች ያሻሽሉ፣ የማሳያ መዘግየት ይቀንሱ፣ የንክኪ ምላሽ ፍጥነት ያሻሽሉ</string>
@@ -302,7 +302,7 @@
     <string name="str_author">ደራሲ</string>
     <string name="str_auto_mode">ራስ-ሰር ሁነታ</string>
     <string name="str_available_nodes">የሚገኙ ዒላማ ኖዶች (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">AZenith ለመጠቀም ዝግጁ ነው!</string>
+    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner ለመጠቀም ዝግጁ ነው!</string>
     <string name="str_backup_configuration">ውቅር ያስቀምጡ</string>
     <string name="str_backup_content_detected_select">የመጠባበቂያ ይዘት ተገኝቷል፣ እባክዎ ወደ መልሰው የሚፈልጉትን ይምረጡ፦</string>
     <string name="str_backup_restore">የመጠባበቂያ ቅጂ እና መልሶ ማስገባት</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">ቅድመ-እይታ</string>
     <string name="str_restore_configuration">ውቅር መልስ</string>
     <string name="str_rianixia">ሪያኒክስያ</string>
-    <string name="str_root_access_denied">የRoot ፈቃድ ተከልክሏል፣ AZenith ለመሥራት የRoot ፈቃድ ያስፈልገዋል</string>
+    <string name="str_root_access_denied">የRoot ፈቃድ ተከልክሏል፣ Spacewar Tuner ለመሥራት የRoot ፈቃድ ያስፈልገዋል</string>
     <string name="str_root_access_granted">የRoot ፈቃድ ተገኝቷል፣ ሁሉም ዝግጁ ነው!</string>
     <string name="str_run_diagnostics_above_or_check">ከላይ ያለውን ምርመራ ያከናውኑ፣ ወይም ከርነሉ የተለየ ሃይል አቅርቦት ኖዶች እንዳሉት ያረጋግጡ</string>
     <string name="str_safely_test">የመሣሪያ ተኳሃኝነት በአስተማማኝ ሁኔታ ይፈትሹ</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">እንኳን ደህና መጡ</string>
     <string name="str_you_re_all_set">ቅንብሮች ተጠናቀዋል</string>
     <string name="support_us">እኛን ይደግፉ</string>
-    <string name="support_us_desc">ልማቱን ያግዙ፣ AZenith ቀጣይ ማሻሻያ እንዲያገኝ ያድርጉ</string>
+    <string name="support_us_desc">ልማቱን ያግዙ፣ Spacewar Tuner ቀጣይ ማሻሻያ እንዲያገኝ ያድርጉ</string>
     <string name="tap_haptic_feedback">የዳሰሳ ምላሽ</string>
     <string name="theme">ጭብጥ</string>
     <string name="theme_desc">ጭብጥ እና ዋና ቀለም ያብጁ</string>
@@ -418,7 +418,7 @@
     <string name="version_format">ስሪት %1$s</string>
     <string name="walt_tunes">WALT አስተዳዳሪ ማስተካከል</string>
     <string name="walt_tunes_desc">የWALT አስተዳዳሪ መመዘኛዎች ያሻሽሉ፣ የሲፒዩ መርሐግብር ምላሽ ፍጥነት ያሻሽሉ</string>
-    <string name="welcome_azenith">እንኳን ወደ AZenith በደህና መጡ</string>
+    <string name="welcome_azenith">እንኳን ወደ Spacewar Tuner በደህና መጡ</string>
     <string name="yes">አዎ</string>
     <string name="str_use_scroll_animation">የማሸብለል አኒሜሽን ተጠቀም</string>
     <string name="str_use_scroll_animation_summary">በገጾች መካከል የማንሸራተት አኒሜሽን አንቃ</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">ግላዊነትን ማላበስ</string>
     <string name="personalization_desc">የአነጋገር ቀለም፣ የባነር ምስል እና የበይነገጽ ተጽዕኖዎች</string>
     <string name="show_notifications">የአሁን የመገለጫ ማሳወቂያዎችን አሳይ</string>
-    <string name="dialog_exit_confirm_title">AZenith ዝጋ?</string>
+    <string name="dialog_exit_confirm_title">Spacewar Tuner ዝጋ?</string>
     <string name="dialog_exit_confirm_content">እርግጠኛ ነህ ከመተግበሪያው መውጣት ትፈልጋለህ?</string>
     <string name="dialog_exit_confirm_button">ውጣ</string>
     <string name="spec_material_you">ቁሳቁስ እርስዎ</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">ተመርጧል</string>
     <string name="str_unavailable_snapdragon">ይህ አማራጭ ለ Snapdragon መሳሪያዎች ብቻ ነው የሚገኘው.</string>
     <string name="str_unavailable_mediatek">ይህ አማራጭ ለ MediaTek መሳሪያዎች ብቻ ነው የሚገኘው.</string>
-    <string name="send_logs_title">AZenith Logs ላክ</string>
+    <string name="send_logs_title">Spacewar Tuner Logs ላክ</string>
     <string name="str_unknown_soc">ያልታወቀ (%1$s)</string>
     <string name="color_preset_vivid">ግልጽ</string>
     <string name="color_preset_warm">ሞቅ ያለ</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">በዚህ መተግበሪያ የሚጠቀሙባቸው ሁሉም የሶስተኛ ወገን ቤተ-ፍርግሞች</string>
     <string name="str_libraries_used">ክፍት ምንጭ ቤተ-መጻሕፍት</string>
     <string name="str_licenses">ፍቃዶች</string>
-    <string name="str_project_license_desc">AZenith ነፃ እና ክፍት ምንጭ ሶፍትዌር ነው፣ በ Apache License 2.0 ስር የተለቀቀ።</string>
+    <string name="str_project_license_desc">Spacewar Tuner ነፃ እና ክፍት ምንጭ ሶፍትዌር ነው፣ በ Apache License 2.0 ስር የተለቀቀ።</string>
     <string name="str_update_channel">ቻናል አዘምን</string>
     <string name="str_view_full_license">ሙሉ ፍቃድ ይመልከቱ</string>
     <string name="str_view_on_github">በ GitHub ላይ ይመልከቱ</string>
@@ -613,10 +613,10 @@
     <string name="gamespace_active_profiles">ንቁ መገለጫዎች</string>
     <string name="gamespace_all_apps">ሁሉም መተግበሪያዎች</string>
     <string name="gamespace_boost_desc">በAZenith መቆጣጠሪያ፣ thermalcore እና FPSGO መርሐግብር በቀጥታ ያስጀምሩ</string>
-    <string name="gamespace_boost_title">AZenith የጨዋታ ማበልጸጊያ</string>
-    <string name="gamespace_engine_store">AZenith Engine</string>
-    <string name="launch_azenith_space">AZenith Spaceን አስጀምር</string>
-    <string name="launch_azenith_space_desc">ለኮንሶል-መሰል የጨዋታ ማዕከል፣ ፈጣን መገለጫዎች እና በጌምፓድ-ተኮር መቆጣጠሪያዎች AZenith Spaceን ያስጀምሩ።</string>
+    <string name="gamespace_boost_title">Spacewar Tuner የጨዋታ ማበልጸጊያ</string>
+    <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
+    <string name="launch_azenith_space">Spacewar Tuner Spaceን አስጀምር</string>
+    <string name="launch_azenith_space_desc">ለኮንሶል-መሰል የጨዋታ ማዕከል፣ ፈጣን መገለጫዎች እና በጌምፓድ-ተኮር መቆጣጠሪያዎች Spacewar Tuner Spaceን ያስጀምሩ።</string>
     <string name="gamespace_hint_select">ምረጥ</string>
     <string name="gamespace_hint_play">ተጫወት</string>
     <string name="gamespace_hint_open">ክፈት</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">ቅንብሮች</string>
     <string name="gamespace_hint_wallpaper">ልጣፍ</string>
     <string name="gamespace_perf_thermal">አፈጻጸም እና ሙቀት</string>
-    <string name="gamespace_perf_thermal_desc">AZenith FPSGO፣ GPU እና የሙቀት ገደቦችን እንዲያስተካክልልዎ ያድርጉ።</string>
+    <string name="gamespace_perf_thermal_desc">Spacewar Tuner FPSGO፣ GPU እና የሙቀት ገደቦችን እንዲያስተካክልልዎ ያድርጉ።</string>
     <string name="gamespace_play_game">ጨዋታ ተጫወት</string>
     <string name="gamespace_spotlight">ትኩረት</string>
     <string name="gamespace_tab_games">ጨዋታዎች</string>
@@ -636,8 +636,8 @@
     <string name="gamespace_tuned">ነቅቷል</string>
     <string name="gamespace_untuned">ቦዝኗል</string>
     <string name="gamespace_exit_title">ከGame Space መውጣት ይፈልጋሉ?</string>
-    <string name="gamespace_exit_desc">የGame Space በይነገጽን ዝጋና ወደ AZenith ተመለስ፣ ወይም AZenithንም ዝጋ።</string>
-    <string name="zx_gamespace_name">AZenith Space</string>
+    <string name="gamespace_exit_desc">የGame Space በይነገጽን ዝጋና ወደ Spacewar Tuner ተመለስ፣ ወይም AZenithንም ዝጋ።</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">ከGame Space ውጣ</string>
     <string name="gamespace_exit_shell_subtitle">ወደ መደበኛ የመተግበሪያ እይታ ተመለስ</string>
     <string name="gamespace_exit_app">ከAZenith ውጣ</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">ትራኮችን ያስተዳድሩ፣ የድምጽ ፋይሎችን (OGG፣ MP3፣ FLAC) ያክሉ ወይም ንቁ ሙዚቃውን ይቀይሩ</string>
     <string name="bgm_add_track">ሙዚቃ አክል</string>
     <string name="bgm_reset_playlist">ወደ ነባሪ ዳግም አስጀምር</string>
-    <string name="bgm_default_track_name">AZenith ጭብጥ</string>
+    <string name="bgm_default_track_name">Spacewar Tuner ጭብጥ</string>
     <string name="bgm_delete_track">ትራክ አስወግድ</string>
     <string name="bgm_playing">በመጫወት ላይ</string>
     <string name="bgm_stopped">ባለበት ቆሟል</string>

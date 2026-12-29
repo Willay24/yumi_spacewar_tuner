@@ -58,5 +58,9 @@ STATE=$(getprop sys.azenith.state)
 # Exec Binder Companion Daemon
 "$BIN_MON"
 
+# Spacewar Tuner: restore touch and OEM unlock settings
+sh /data/adb/modules/AZenith/scripts/touch.sh boot
+sh /data/adb/modules/AZenith/scripts/oem_fix.sh boot
+
 # Run AZenith service
 sleep 1 && exec "$BIN_SVC" --run

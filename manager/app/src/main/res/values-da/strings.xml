@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Om AZenith</string>
+    <string name="about_azenith">Om Spacewar Tuner</string>
     <string name="about_source_code">Se kildekoden på %1$s&lt;br/&gt;Tilmeld dig vores %2$s-kanal</string>
     <string name="accent_color">Fremhævningsfarve</string>
     <string name="all_checks_finished">Alle kontroller er færdige</string>
-    <string name="all_set">Alt er klar, du kan nu bruge AZenith</string>
+    <string name="all_set">Alt er klar, du kan nu bruge Spacewar Tuner</string>
     <string name="allow_verbose_log">Dæmon udskriver detaljerede logfiler</string>
     <string name="android_version">Android-version</string>
-    <string name="app_name">AZenith</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">App-navn</string>
     <string name="app_priority">App-prioritet</string>
     <string name="app_priority_control">Kontrol af app-prioritet</string>
@@ -23,7 +23,7 @@
     <string name="balanced_mali_gov_desc">GPU-regulator brugt i balanceret profil</string>
     <string name="banner">Banner</string>
     <string name="bcharging">Standby-strøm</string>
-    <string name="bcharging_desc">Konfigurer AZenith standby-strømfunktion</string>
+    <string name="bcharging_desc">Konfigurer Spacewar Tuner standby-strømfunktion</string>
     <string name="bypass_not_supported">Denne enhed understøtter ikke denne funktion</string>
     <string name="cd_app_icon">App-ikon</string>
     <string name="cd_back">Tilbage</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Genstart påkrævet</string>
     <string name="dialog_restore_confirm">Gendan</string>
     <string name="dialog_restore_fail_title">Gendannelse mislykkedes</string>
-    <string name="dialog_start_hw_test_content">AZenith vil udføre en strømspændingsfaldstest på den indbyggede batteriknude. Diagnostikken er sikker og varer et par sekunder</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner vil udføre en strømspændingsfaldstest på den indbyggede batteriknude. Diagnostikken er sikker og varer et par sekunder</string>
     <string name="dialog_start_hw_test_title">Start hardwaretest?</string>
     <string name="dialog_switch_node_content">Vil du tvinge skift af standby-konfigurationsmål til [%1$s]?</string>
     <string name="dialog_switch_node_title">Skift kontrolknude?</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Kombiner filtre for at indsnævre applisten</string>
     <string name="filter_sheet_count">%1$d apps vist</string>
     <string name="filter_group_type">App type</string>
-    <string name="filter_group_service">AZenith service</string>
+    <string name="filter_group_service">Spacewar Tuner service</string>
     <string name="filter_group_system">System apps</string>
     <string name="filter_system_show">Alle</string>
     <string name="filter_system_only">Kun</string>
@@ -132,9 +132,9 @@
     <string name="gamespace_boot_ready">Klar</string>
     <string name="gamespace_boot_scan">Scanner spilbiblioteket</string>
     <string name="gamespace_boot_tune">Anvender ydeevneprofil</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for AZenith</string>
-    <string name="gamespace_enable">Vis AZenith Space i launcher</string>
-    <string name="gamespace_enable_desc">Føj AZenith Space-genvej til din launcher</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Vis Spacewar Tuner Space i launcher</string>
+    <string name="gamespace_enable_desc">Føj Spacewar Tuner Space-genvej til din launcher</string>
     <string name="gamespace_enter">Åbn Spilrum</string>
     <string name="gamespace_enter_desc">Skift til grænsefladen nu</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -170,7 +170,7 @@
     <string name="learn_more_desc">Dokumentation, kildekode, ændringslog og forklaring af AZeniths underliggende principper. Lær hvordan funktionerne implementeres, og hvordan du sikkert tilpasser dem.</string>
     <string name="lets_go">Kom i gang</string>
     <string name="master_switch">Hovedkontakt</string>
-    <string name="master_switch_desc">Tillad AZenith at konfigurere denne app</string>
+    <string name="master_switch_desc">Tillad Spacewar Tuner at konfigurere denne app</string>
     <string name="max_val">Maksimal (%1$d)</string>
     <string name="memory_killer">Hukommelsesrydning</string>
     <string name="memory_killer_desc">Frigør RAM ved spilstart</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">Håndhævende tilstand</string>
     <string name="selinux_permissive">Tolerant tilstand</string>
     <string name="selinux_status">SELinux-status</string>
-    <string name="setting_up">Opsætning af AZenith…</string>
+    <string name="setting_up">Opsætning af Spacewar Tuner…</string>
     <string name="settings">Indstillinger</string>
     <string name="sfl_latency">SurfaceFlinger-forsinkelse</string>
     <string name="sfl_latency_desc">Optimer SurfaceFlinger-parametre for at reducere skærmforsinkelse og forbedre berøringsrespons</string>
@@ -302,14 +302,14 @@
     <string name="str_author">Forfatter</string>
     <string name="str_auto_mode">Automatisk tilstand</string>
     <string name="str_available_nodes">Tilgængelige målknudepunkter (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">AZenith er klar!</string>
+    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner er klar!</string>
     <string name="str_backup_configuration">Sikkerhedskopier konfiguration</string>
     <string name="str_backup_content_detected_select">Sikkerhedskopi indhold fundet. Vælg elementer til gendannelse:</string>
     <string name="str_backup_restore">Sikkerhedskopi og gendannelse</string>
     <string name="str_banner_updated">Billede opdateret</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Byggedato</string>
-    <string name="str_by_using_per_app_refresh_rate">Når denne app-opdateringshastighed aktiveres, styres skærmens opdateringshastighed udelukkende af AZenith</string>
+    <string name="str_by_using_per_app_refresh_rate">Når denne app-opdateringshastighed aktiveres, styres skærmens opdateringshastighed udelukkende af Spacewar Tuner</string>
     <string name="str_changelog">Ændringslog</string>
     <string name="str_channel">Kanal</string>
     <string name="str_check_environment">Tjek kørselsmiljø</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Start app</string>
     <string name="str_launch_compatibility_check">Start kompatibilitetstjek</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Lad os justere nogle grundlæggende indstillinger</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Giv AZenith root-adgang</string>
+    <string name="str_let_s_grant_azenith_a_root_acc">Giv Spacewar Tuner root-adgang</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Indlæs en tidligere gemt sikkerhedskopifil</string>
     <string name="str_logs_diagnostics">Logfiler og diagnostik</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">Forhåndsvisning</string>
     <string name="str_restore_configuration">Gendan konfiguration</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Root-adgang nægtet. AZenith har brug for root-adgang for at køre</string>
+    <string name="str_root_access_denied">Root-adgang nægtet. Spacewar Tuner har brug for root-adgang for at køre</string>
     <string name="str_root_access_granted">Root-adgang opnået. Alt er klar!</string>
     <string name="str_run_diagnostics_above_or_check">Kør diagnostikken ovenfor, eller kontroller om kernen indeholder standby-strømknudepunkter</string>
     <string name="str_safely_test">Test enhedskompatibilitet sikkert</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">Velkommen til</string>
     <string name="str_you_re_all_set">Du er klar</string>
     <string name="support_us">Støt os</string>
-    <string name="support_us_desc">Støt udviklingen, lad AZenith fortsætte med at forbedres</string>
+    <string name="support_us_desc">Støt udviklingen, lad Spacewar Tuner fortsætte med at forbedres</string>
     <string name="tap_haptic_feedback">Haptisk feedback</string>
     <string name="theme">Tema</string>
     <string name="theme_desc">Tilpas tema og fremhævningsfarve</string>
@@ -418,7 +418,7 @@
     <string name="version_format">Version %1$s</string>
     <string name="walt_tunes">WALT-regulator justering</string>
     <string name="walt_tunes_desc">Optimer WALT-regulator parametre for at forbedre CPU-planlægningsrespons</string>
-    <string name="welcome_azenith">Velkommen til AZenith</string>
+    <string name="welcome_azenith">Velkommen til Spacewar Tuner</string>
     <string name="yes">Ja</string>
     <string name="str_use_scroll_animation">Brug rulleanimation</string>
     <string name="str_use_scroll_animation_summary">Aktivér strygeanimation mellem sider</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">Personalisering</string>
     <string name="personalization_desc">Accentfarve, bannerbillede og interfaceeffekter</string>
     <string name="show_notifications">Vis aktuelle profilmeddelelser</string>
-    <string name="dialog_exit_confirm_title">Luk AZenith?</string>
+    <string name="dialog_exit_confirm_title">Luk Spacewar Tuner?</string>
     <string name="dialog_exit_confirm_content">Er du sikker på, at du vil afslutte applikationen?</string>
     <string name="dialog_exit_confirm_button">Afslut</string>
     <string name="spec_material_you">Materiale dig</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">Alle tredjepartsbiblioteker, der bruges af denne app</string>
     <string name="str_libraries_used">Open Source biblioteker</string>
     <string name="str_licenses">Licenser</string>
-    <string name="str_project_license_desc">AZenith er gratis og open source software, udgivet under Apache License 2.0.</string>
+    <string name="str_project_license_desc">Spacewar Tuner er gratis og open source software, udgivet under Apache License 2.0.</string>
     <string name="str_update_channel">Opdater kanal</string>
     <string name="str_view_full_license">Se hele licensen</string>
     <string name="str_view_on_github">Se på GitHub</string>
@@ -613,10 +613,10 @@
     <string name="gamespace_active_profiles">Aktive profiler</string>
     <string name="gamespace_all_apps">Alle apps</string>
     <string name="gamespace_boost_desc">Start direkte med AZenith-governor, ThermalCore og FPSGO-planlægning</string>
-    <string name="gamespace_boost_title">AZenith Spilboost</string>
-    <string name="gamespace_engine_store">AZenith Engine</string>
-    <string name="launch_azenith_space">Start AZenith Space</string>
-    <string name="launch_azenith_space_desc">Start AZenith Space for en konsol-lignende spilhub, hurtige profiler og gamepad-styring.</string>
+    <string name="gamespace_boost_title">Spacewar Tuner Spilboost</string>
+    <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
+    <string name="launch_azenith_space">Start Spacewar Tuner Space</string>
+    <string name="launch_azenith_space_desc">Start Spacewar Tuner Space for en konsol-lignende spilhub, hurtige profiler og gamepad-styring.</string>
     <string name="gamespace_hint_select">Vælg</string>
     <string name="gamespace_hint_play">Spil</string>
     <string name="gamespace_hint_open">Åbn</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">Indstillinger</string>
     <string name="gamespace_hint_wallpaper">Baggrund</string>
     <string name="gamespace_perf_thermal">Ydeevne &amp; temperatur</string>
-    <string name="gamespace_perf_thermal_desc">Lad AZenith finjustere FPSGO, GPU og temperaturgrænser for dig.</string>
+    <string name="gamespace_perf_thermal_desc">Lad Spacewar Tuner finjustere FPSGO, GPU og temperaturgrænser for dig.</string>
     <string name="gamespace_play_game">Spil</string>
     <string name="gamespace_spotlight">Fremhævet</string>
     <string name="gamespace_tab_games">Spil</string>
@@ -636,12 +636,12 @@
     <string name="gamespace_tuned">Aktiveret</string>
     <string name="gamespace_untuned">Deaktiveret</string>
     <string name="gamespace_exit_title">Forlad Game Space?</string>
-    <string name="gamespace_exit_desc">Luk Game Space og vend tilbage til AZenith, eller luk også AZenith.</string>
-    <string name="zx_gamespace_name">AZenith Space</string>
+    <string name="gamespace_exit_desc">Luk Game Space og vend tilbage til Spacewar Tuner, eller luk også AZenith.</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Afslut Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Vend tilbage til standard appvisning</string>
-    <string name="gamespace_exit_app">Afslut AZenith</string>
-    <string name="gamespace_exit_app_subtitle">Luk AZenith helt</string>
+    <string name="gamespace_exit_app">Afslut Spacewar Tuner</string>
+    <string name="gamespace_exit_app_subtitle">Luk Spacewar Tuner helt</string>
     <string name="gamespace_info_module">Modulstatus</string>
     <string name="gamespace_info_pid">Tjeneste-PID</string>
     <string name="gamespace_info_battery">Batteri</string>

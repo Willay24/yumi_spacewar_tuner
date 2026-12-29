@@ -222,6 +222,7 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            item { zx.azenith.ui.component.SpacewarBanner() }
             item {
                 // The handshake gates the status text: the module cannot be judged until the
                 // shell is up, so anything earlier reports root progress rather than a verdict.
@@ -546,6 +547,7 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
 
             }
 
+            item { zx.azenith.ui.component.SpacewarSections() }
             item { DeviceInfoCard() }
             item { LinkCard(Icons.Rounded.Favorite, R.string.support_us, R.string.support_us_desc) { uriHandler.openUri("https://t.me/ZeshArch") } }
             item { LinkCard(Icons.Rounded.Info, R.string.learn_more, R.string.learn_more_desc) { uriHandler.openUri("https://github.com/Liliya2727/AZenith") } }

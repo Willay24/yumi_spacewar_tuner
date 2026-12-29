@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Пра AZenith</string>
+    <string name="about_azenith">Пра Spacewar Tuner</string>
     <string name="about_source_code">Праглядзець зыходны код на %1$s&lt;br/&gt;Далучыцца да нашага %2$s канала</string>
     <string name="accent_color">Акцэнтны колер</string>
     <string name="all_checks_finished">Усе праверкі завершаны</string>
-    <string name="all_set">Усё гатова, цяпер вы можаце выкарыстоўваць AZenith</string>
+    <string name="all_set">Усё гатова, цяпер вы можаце выкарыстоўваць Spacewar Tuner</string>
     <string name="allow_verbose_log">Дэман выводзіць падрабязны журнал</string>
     <string name="android_version">Версія Android</string>
-    <string name="app_name">AZenith</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">Назва прыкладання</string>
     <string name="app_priority">Прыярытэт прыкладання</string>
     <string name="app_priority_control">Кантроль прыярытэту прыкладання</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Настройкі прыкладання</string>
     <string name="appearance">Знешні выгляд</string>
     <string name="applist_title">Спіс прыкладанняў</string>
-    <string name="azenith_version">Версія AZenith</string>
+    <string name="azenith_version">Версія Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Збалансаваны планавальнік I/O</string>
     <string name="balanced_io_scheduler_desc">Планавальнік, які выкарыстоўваецца ў збалансаваным профілі</string>
     <string name="balanced_mali_gov">Збалансаваны рэгулятар Mali GPU</string>
     <string name="balanced_mali_gov_desc">Рэгулятар GPU, які выкарыстоўваецца ў збалансаваным профілі</string>
     <string name="banner">Банэр</string>
     <string name="bcharging">Абыходны зарад</string>
-    <string name="bcharging_desc">Наладзіць функцыю абыходнага зарада AZenith</string>
+    <string name="bcharging_desc">Наладзіць функцыю абыходнага зарада Spacewar Tuner</string>
     <string name="bypass_not_supported">Гэтая прылада не падтрымлівае гэтую функцыю</string>
     <string name="cd_app_icon">Значок прыкладання</string>
     <string name="cd_back">Назад</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Патрабуецца перазагрузка</string>
     <string name="dialog_restore_confirm">Аднавіць</string>
     <string name="dialog_restore_fail_title">Памылка аднаўлення</string>
-    <string name="dialog_start_hw_test_content">AZenith выканае тэст падзення напружання на ўнутраным вузле батарэі. Працэс бяспечны і доўжыцца некалькі секунд</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner выканае тэст падзення напружання на ўнутраным вузле батарэі. Працэс бяспечны і доўжыцца некалькі секунд</string>
     <string name="dialog_start_hw_test_title">Пачаць апаратны тэст?</string>
     <string name="dialog_switch_node_content">Прымусова пераключыць мэтавы вузел абыходнага зарада на [%1$s]?</string>
     <string name="dialog_switch_node_title">Пераключыць кантрольны вузел?</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Камбінуйце фільтры, каб звузіць спіс прыкладанняў</string>
     <string name="filter_sheet_count">Паказана праграм: %1$d</string>
     <string name="filter_group_type">Тып праграмы</string>
-    <string name="filter_group_service">Сэрвіс AZenith</string>
+    <string name="filter_group_service">Сэрвіс Spacewar Tuner</string>
     <string name="filter_group_system">Сістэмныя праграмы</string>
     <string name="filter_system_show">Усе</string>
     <string name="filter_system_only">Толькі</string>
@@ -128,13 +128,13 @@
 
     <string name="game_preload">Перадзагрузка гульні</string>
     <string name="game_preload_desc">Перадзагружаць бібліятэкі падчас запуску гульні</string>
-    <string name="gamespace_boot_link">Падключэнне да службы AZenith</string>
+    <string name="gamespace_boot_link">Падключэнне да службы Spacewar Tuner</string>
     <string name="gamespace_boot_ready">Гатова</string>
     <string name="gamespace_boot_scan">Сканаванне бібліятэкі гульняў</string>
     <string name="gamespace_boot_tune">Прымяненне профілю прадукцыйнасці</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for AZenith</string>
-    <string name="gamespace_enable">Паказваць AZenith Space у лаўнчары</string>
-    <string name="gamespace_enable_desc">Дадаць ярлык AZenith Space на галоўны экран</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Паказваць Spacewar Tuner Space у лаўнчары</string>
+    <string name="gamespace_enable_desc">Дадаць ярлык Spacewar Tuner Space на галоўны экран</string>
     <string name="gamespace_enter">Увайсці ў Гульнявую прастору</string>
     <string name="gamespace_enter_desc">Перайсці ў абалонку зараз</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -167,10 +167,10 @@
     <string name="label_recommended">Рэкамендуецца</string>
     <string name="label_system">Сістэма</string>
     <string name="learn_more">Даведацца больш</string>
-    <string name="learn_more_desc">Дакументацыя, зыходны код, чэйнджлаг і тлумачэнне прынцыпаў працы AZenith, спосабы рэалізацыі функцый і бяспечнай налады</string>
+    <string name="learn_more_desc">Дакументацыя, зыходны код, чэйнджлаг і тлумачэнне прынцыпаў працы Spacewar Tuner, спосабы рэалізацыі функцый і бяспечнай налады</string>
     <string name="lets_go">Пачаць выкарыстанне</string>
     <string name="master_switch">Галоўны выключальнік</string>
-    <string name="master_switch_desc">Дазволіць AZenith наладжваць гэту праграму</string>
+    <string name="master_switch_desc">Дазволіць Spacewar Tuner наладжваць гэту праграму</string>
     <string name="max_val">Максімум (%1$d)</string>
     <string name="memory_killer">Ачыстка памяці</string>
     <string name="memory_killer_desc">Вызваляць аператыўную памяць пры запуску гульні</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">Налады</string>
     <string name="next">Далей</string>
     <string name="no">Не</string>
-    <string name="notif_ch_profiles">Профілі AZenith</string>
-    <string name="notif_ch_system">Сістэма AZenith</string>
+    <string name="notif_ch_profiles">Профілі Spacewar Tuner</string>
+    <string name="notif_ch_system">Сістэма Spacewar Tuner</string>
     <string name="off_label">Выкл.</string>
     <string name="on_label">Укл.</string>
     <string name="perf_lite_mode">Лёгкі рэжым прадукцыйнасці</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">Прымусовы рэжым</string>
     <string name="selinux_permissive">Дазваляльны рэжым</string>
     <string name="selinux_status">Стан SELinux</string>
-    <string name="setting_up">Наладжванне AZenith…</string>
+    <string name="setting_up">Наладжванне Spacewar Tuner…</string>
     <string name="settings">Настройкі</string>
     <string name="sfl_latency">Затрымка SurfaceFlinger</string>
     <string name="sfl_latency_desc">Аптымізаваць параметры SurfaceFlinger для зніжэння затрымкі адлюстравання і павышэння хуткасці рэакцыі на дотык</string>
@@ -302,14 +302,14 @@
     <string name="str_author">Аўтар</string>
     <string name="str_auto_mode">Аўтаматычны рэжым</string>
     <string name="str_available_nodes">Даступныя мэтавыя вузлы (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">AZenith гатовы да працы!</string>
+    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner гатовы да працы!</string>
     <string name="str_backup_configuration">Рэзервовая копія канфігурацыі</string>
     <string name="str_backup_content_detected_select">Выяўлена змесціва рэзервовай копіі. Абярыце элементы для аднаўлення:</string>
     <string name="str_backup_restore">Рэзервовае капіяванне і аднаўленне</string>
     <string name="str_banner_updated">Выява абноўлена</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Дата зборкі</string>
-    <string name="str_by_using_per_app_refresh_rate">Пасля ўключэння частаты абнаўлення для гэтага прыкладання, частата экрана будзе кіравацца выключна AZenith</string>
+    <string name="str_by_using_per_app_refresh_rate">Пасля ўключэння частаты абнаўлення для гэтага прыкладання, частата экрана будзе кіравацца выключна Spacewar Tuner</string>
     <string name="str_changelog">Чэйнджлаг</string>
     <string name="str_channel">Канал</string>
     <string name="str_check_environment">Праверыць асяроддзе выканання</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Запусціць прыкладанне</string>
     <string name="str_launch_compatibility_check">Запусціць праверку сумяшчальнасці</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Давайце наладзім некалькі асноўных параметраў</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Калі ласка, дайце AZenith правы Root</string>
+    <string name="str_let_s_grant_azenith_a_root_acc">Калі ласка, дайце Spacewar Tuner правы Root</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Загрузіць раней захаваную рэзервовую копію</string>
     <string name="str_logs_diagnostics">Журналы і дыягностыка</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">Папярэдні прагляд</string>
     <string name="str_restore_configuration">Аднавіць канфігурацыю</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Доступ Root адхілены. AZenith патрабуе правы Root для працы</string>
+    <string name="str_root_access_denied">Доступ Root адхілены. Spacewar Tuner патрабуе правы Root для працы</string>
     <string name="str_root_access_granted">Правы Root атрыманы, усё гатова!</string>
     <string name="str_run_diagnostics_above_or_check">Запусціце дыягностыку вышэй або праверце, ці змяшчае ядро вузел абыходнага зарада</string>
     <string name="str_safely_test">Бяспечна праверыць сумяшчальнасць прылады</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">Сардэчна запрашаем у</string>
     <string name="str_you_re_all_set">Налады завершаны</string>
     <string name="support_us">Падтрымаць нас</string>
-    <string name="support_us_desc">Дапамажыце распрацоўцы, каб AZenith працягваў удасканальвацца</string>
+    <string name="support_us_desc">Дапамажыце распрацоўцы, каб Spacewar Tuner працягваў удасканальвацца</string>
     <string name="tap_haptic_feedback">Тактыльная аддача</string>
     <string name="theme">Тэма</string>
     <string name="theme_desc">Наладзіць тэму і акцэнтны колер</string>
@@ -418,7 +418,7 @@
     <string name="version_format">Версія %1$s</string>
     <string name="walt_tunes">Налады WALT</string>
     <string name="walt_tunes_desc">Аптымізаваць параметры рэгулятара WALT для павышэння хуткасці рэакцыі планавання CPU</string>
-    <string name="welcome_azenith">Сардэчна запрашаем у AZenith</string>
+    <string name="welcome_azenith">Сардэчна запрашаем у Spacewar Tuner</string>
     <string name="yes">Так</string>
     <string name="str_use_scroll_animation">Выкарыстоўваць анімацыю пракруткі</string>
     <string name="str_use_scroll_animation_summary">Уключыць анімацыю правядзення паміж старонкамі</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">Персаналізацыя</string>
     <string name="personalization_desc">Колер акцэнту, выява банэра і эфекты інтэрфейсу</string>
     <string name="show_notifications">Паказаць апавяшчэнні бягучага профілю</string>
-    <string name="dialog_exit_confirm_title">Зачыніць AZenith?</string>
+    <string name="dialog_exit_confirm_title">Зачыніць Spacewar Tuner?</string>
     <string name="dialog_exit_confirm_content">Вы ўпэўнены, што хочаце выйсці з праграмы?</string>
     <string name="dialog_exit_confirm_button">Выхад</string>
     <string name="spec_material_you">Матэрыял Вы</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">Выбранае</string>
     <string name="str_unavailable_snapdragon">Гэтая опцыя даступная толькі для прылад Snapdragon.</string>
     <string name="str_unavailable_mediatek">Гэтая опцыя даступная толькі для прылад MediaTek.</string>
-    <string name="send_logs_title">Адправіць журналы AZenith</string>
+    <string name="send_logs_title">Адправіць журналы Spacewar Tuner</string>
     <string name="str_unknown_soc">Невядома (%1$s)</string>
     <string name="color_preset_vivid">Яркі</string>
     <string name="color_preset_warm">Цёплы</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">Усе староннія бібліятэкі, якія выкарыстоўваюцца гэтай праграмай</string>
     <string name="str_libraries_used">Бібліятэкі з адкрытым зыходным кодам</string>
     <string name="str_licenses">Ліцэнзіі</string>
-    <string name="str_project_license_desc">AZenith - гэта бясплатнае праграмнае забеспячэнне з адкрытым зыходным кодам, выпушчанае пад ліцэнзіяй Apache 2.0.</string>
+    <string name="str_project_license_desc">Spacewar Tuner - гэта бясплатнае праграмнае забеспячэнне з адкрытым зыходным кодам, выпушчанае пад ліцэнзіяй Apache 2.0.</string>
     <string name="str_update_channel">Абнавіць канал</string>
     <string name="str_view_full_license">Паглядзець поўную ліцэнзію</string>
     <string name="str_view_on_github">Паглядзець на GitHub</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Няпоўны (адноўлена)</string>
     <string name="gamespace_active_profiles">Актыўныя профілі</string>
     <string name="gamespace_all_apps">Усе праграмы</string>
-    <string name="gamespace_boost_desc">Запускаць наўпрост з рэгулятарам AZenith, thermalcore і планаваннем FPSGO</string>
-    <string name="gamespace_boost_title">Паскарэнне гульняў AZenith</string>
-    <string name="gamespace_engine_store">Рухавік AZenith</string>
-    <string name="launch_azenith_space">Запусціць AZenith Space</string>
-    <string name="launch_azenith_space_desc">Запусціце AZenith Space для кансольнага гульнявога хаба, хуткіх профіляў і кіравання геймпадам.</string>
+    <string name="gamespace_boost_desc">Запускаць наўпрост з рэгулятарам Spacewar Tuner, thermalcore і планаваннем FPSGO</string>
+    <string name="gamespace_boost_title">Паскарэнне гульняў Spacewar Tuner</string>
+    <string name="gamespace_engine_store">Рухавік Spacewar Tuner</string>
+    <string name="launch_azenith_space">Запусціць Spacewar Tuner Space</string>
+    <string name="launch_azenith_space_desc">Запусціце Spacewar Tuner Space для кансольнага гульнявога хаба, хуткіх профіляў і кіравання геймпадам.</string>
     <string name="gamespace_hint_select">Выбраць</string>
     <string name="gamespace_hint_play">Гуляць</string>
     <string name="gamespace_hint_open">Адкрыць</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">Налады</string>
     <string name="gamespace_hint_wallpaper">Шпалеры</string>
     <string name="gamespace_perf_thermal">Прадукцыйнасць і нагрэў</string>
-    <string name="gamespace_perf_thermal_desc">Дазвольце AZenith наладжваць FPSGO, GPU і цеплавыя ліміты.</string>
+    <string name="gamespace_perf_thermal_desc">Дазвольце Spacewar Tuner наладжваць FPSGO, GPU і цеплавыя ліміты.</string>
     <string name="gamespace_play_game">Запусціць гульню</string>
     <string name="gamespace_spotlight">У цэнтры ўвагі</string>
     <string name="gamespace_tab_games">Гульні</string>
@@ -636,12 +636,12 @@
     <string name="gamespace_tuned">Уключана</string>
     <string name="gamespace_untuned">Выключана</string>
     <string name="gamespace_exit_title">Пакінуць Game Space?</string>
-    <string name="gamespace_exit_desc">Закрыць абалонку Game Space і вярнуцца ў AZenith, або закрыць і AZenith.</string>
-    <string name="zx_gamespace_name">AZenith Space</string>
+    <string name="gamespace_exit_desc">Закрыць абалонку Game Space і вярнуцца ў Spacewar Tuner, або закрыць і AZenith.</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Выйсці з Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Вярнуцца да звычайнага выгляду праграмы</string>
-    <string name="gamespace_exit_app">Выйсці з AZenith</string>
-    <string name="gamespace_exit_app_subtitle">Цалкам закрыць AZenith</string>
+    <string name="gamespace_exit_app">Выйсці з Spacewar Tuner</string>
+    <string name="gamespace_exit_app_subtitle">Цалкам закрыць Spacewar Tuner</string>
     <string name="gamespace_info_module">Статус модуля</string>
     <string name="gamespace_info_pid">PID службы</string>
     <string name="gamespace_info_battery">Батарэя</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">Закрыць бібліятэку</string>
     <string name="gamespace_library_loading">Загрузка праграм…</string>
     <string name="gamespace_library_no_enabled">Пакуль няма ўключаных праграм</string>
-    <string name="gamespace_library_no_enabled_desc">Уключыце наладу прадукцыйнасці AZenith для любой праграмы, каб яна з\'явілася тут.</string>
+    <string name="gamespace_library_no_enabled_desc">Уключыце наладу прадукцыйнасці Spacewar Tuner для любой праграмы, каб яна з\'явілася тут.</string>
     <string name="gamespace_library_clear_filter">Паказаць усе праграмы</string>
     <string name="gamespace_library_browse_all">Прагледзець усе праграмы</string>
     <string name="gamespace_search_hint">Пошук праграм у Game Space</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">Кіруйце трэкамі, дадавайце аўдыяфайлы (OGG, MP3, FLAC) або пераключайце музыку</string>
     <string name="bgm_add_track">Дадаць музыку</string>
     <string name="bgm_reset_playlist">Скінуць да стандартнага</string>
-    <string name="bgm_default_track_name">Тэма AZenith</string>
+    <string name="bgm_default_track_name">Тэма Spacewar Tuner</string>
     <string name="bgm_delete_track">Выдаліць трэк</string>
     <string name="bgm_playing">Прайграецца</string>
     <string name="bgm_stopped">На паўзе</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">Падрабязней</string>
     <string name="thermalcore_vendor_handoff_title">Перадача цеплавога кантролю</string>
     <string name="thermalcore_vendor_handoff_info">Уключэнне ThermalCore бяспечна спыняе канфліктныя сістэмныя службы і пераключае палітыку цеплавых зон на user_space, захоўваючы чытанне датчыкаў thermal_zone. Адключэнне аднаўляе палітыкі ядра і перазапускае службы вытворцы; рэкамендуецца перазагрузка.</string>
-    <string name="uninstall_desc">Выдаліць модуль AZenith і яго файлы з прылады</string>
+    <string name="uninstall_desc">Выдаліць модуль Spacewar Tuner і яго файлы з прылады</string>
     <string name="pers_corner_rounded">Закругленыя</string>
     <string name="pers_corner_smooth">Плыўныя</string>
     <string name="pers_corner_soft">Мяккія</string>
@@ -903,7 +903,7 @@
     <string name="gamespace_settings_haptic_desc">Тактыльны водгук пры націсках і пераключэннях</string>
     <string name="gamespace_settings_toast_desc">Паказваць кароткія ўсплывальныя паведамленні пры змене профілю</string>
     <string name="gamespace_settings_verbose_log_desc">Запісваць пашыраную адладку ў /data/adb/.config/AZenith</string>
-    <string name="gamespace_settings_show_icon_desc">Паказваць значок AZenith на галоўным экране</string>
+    <string name="gamespace_settings_show_icon_desc">Паказваць значок Spacewar Tuner на галоўным экране</string>
     <string name="gamespace_restart_failed">Памылка перазапуску</string>
     <string name="gamespace_saving">Захаванне…</string>
     <string name="gamespace_saved">Захавана</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Канфігурацыя праграмы</string>
     <string name="gamespace_app_configuration_desc">Індывідуальныя налады прадукцыйнасці, экрана і рэндэрынгу</string>
     <string name="gamespace_reset_overrides">Скінуць перавызначэнні</string>
-    <string name="gamespace_azenith_service">Служба AZenith</string>
+    <string name="gamespace_azenith_service">Служба Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Актыўныя хукі профілю</string>
     <string name="cd_crosshair_dot">Пласт цэнтральнай кропкі</string>
     <string name="cd_crosshair_cross">Пласт крыжавіны</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">Няма актыўнай гульні</string>
     <string name="sidepanel_toast_cannot_float_current_game">Немагчыма адкрыць бягучую гульню ў плывучым акне</string>
     <string name="sidepanel_toast_recording_saved">Запіс захаваны</string>
-    <string name="sidepanel_toast_daemon_not_running">Дэман AZenith не запушчаны</string>
+    <string name="sidepanel_toast_daemon_not_running">Дэман Spacewar Tuner не запушчаны</string>
     <string name="sidepanel_toast_screenrec_requires_root">Запіс экрана патрабуе root</string>
     <string name="sidepanel_toast_recording_started">Запіс пачаўся</string>
     <string name="sidepanel_toast_touchrec_requires_root">Для запісу дотыкаў патрэбен root-доступ</string>

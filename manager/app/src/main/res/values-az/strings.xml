@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">AZenith haqqında</string>
+    <string name="about_azenith">Spacewar Tuner haqqında</string>
     <string name="about_source_code">Mənbə koduna %1$s saytında baxın&lt;br/&gt;%2$s kanalımıza qoşulun</string>
     <string name="accent_color">Vurğu rəngi</string>
     <string name="all_checks_finished">Bütün yoxlamalar tamamlandı</string>
     <string name="all_set">Hər şey hazır, indi AZenith-i istifadə edə bilərsiniz</string>
     <string name="allow_verbose_log">Demon təfərrüatlı jurnal çıxarsın</string>
     <string name="android_version">Android versiyası</string>
-    <string name="app_name">AZenith</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">Tətbiq adı</string>
     <string name="app_priority">Tətbiq prioriteti</string>
     <string name="app_priority_control">Tətbiq prioriteti nəzarəti</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Tətbiq parametrləri</string>
     <string name="appearance">Görünüş</string>
     <string name="applist_title">Tətbiq siyahısı</string>
-    <string name="azenith_version">AZenith versiyası</string>
+    <string name="azenith_version">Spacewar Tuner versiyası</string>
     <string name="balanced_io_scheduler">Balanslı I/O planlayıcısı</string>
     <string name="balanced_io_scheduler_desc">Balanslı profil tərəfindən istifadə edilən planlayıcı</string>
     <string name="balanced_mali_gov">Balanslı Mali GPU tənzimləyicisi</string>
     <string name="balanced_mali_gov_desc">Balanslı profil tərəfindən istifadə edilən GPU tənzimləyicisi</string>
     <string name="banner">Banner</string>
     <string name="bcharging">Yan keçid enerji təchizatı</string>
-    <string name="bcharging_desc">AZenith yan keçid enerji təchizatı funksiyasını konfiqurasiya edin</string>
+    <string name="bcharging_desc">Spacewar Tuner yan keçid enerji təchizatı funksiyasını konfiqurasiya edin</string>
     <string name="bypass_not_supported">Mövcud cihaz bu funksiyanı dəstəkləmir</string>
     <string name="cd_app_icon">Tətbiq ikonu</string>
     <string name="cd_back">Geri</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Yenidən başlatma tələb olunur</string>
     <string name="dialog_restore_confirm">Bərpa et</string>
     <string name="dialog_restore_fail_title">Bərpa uğursuz oldu</string>
-    <string name="dialog_start_hw_test_content">AZenith daxili batareya qovşağında cərəyan düşmə testi aparacaq, diaqnostika prosesi təhlükəsizdir və bir neçə saniyə davam edir</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner daxili batareya qovşağında cərəyan düşmə testi aparacaq, diaqnostika prosesi təhlükəsizdir və bir neçə saniyə davam edir</string>
     <string name="dialog_start_hw_test_title">Aparat testinə başlansın?</string>
     <string name="dialog_switch_node_content">Yan keçid konfiqurasiya hədəfini məcburi olaraq [%1$s] dəyişmək istəyirsiniz?</string>
     <string name="dialog_switch_node_title">İdarəetmə qovşağını dəyiş?</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Tətbiq siyahısını daraltmaq üçün filtrləri birləşdirin</string>
     <string name="filter_sheet_count">%1$d tətbiq göstərilib</string>
     <string name="filter_group_type">Proqram növü</string>
-    <string name="filter_group_service">AZenith xidməti</string>
+    <string name="filter_group_service">Spacewar Tuner xidməti</string>
     <string name="filter_group_system">Sistem proqramları</string>
     <string name="filter_system_show">Hamısı</string>
     <string name="filter_system_only">Yalnız</string>
@@ -128,13 +128,13 @@
 
     <string name="game_preload">Oyun əvvəlcədən yüklənməsi</string>
     <string name="game_preload_desc">Oyun başladıqda işləmə kitabxanalarını əvvəlcədən yükləyin</string>
-    <string name="gamespace_boot_link">AZenith xidmətinə qoşulur</string>
+    <string name="gamespace_boot_link">Spacewar Tuner xidmətinə qoşulur</string>
     <string name="gamespace_boot_ready">Hazırdır</string>
     <string name="gamespace_boot_scan">Oyun kitabxanası skan edilir</string>
     <string name="gamespace_boot_tune">Performans profili tətbiq edilir</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for AZenith</string>
-    <string name="gamespace_enable">AZenith Space-i başlatıcıda göstər</string>
-    <string name="gamespace_enable_desc">AZenith Space qısayolunu başlatıcınıza əlavə edin</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Spacewar Tuner Space-i başlatıcıda göstər</string>
+    <string name="gamespace_enable_desc">Spacewar Tuner Space qısayolunu başlatıcınıza əlavə edin</string>
     <string name="gamespace_enter">Oyun Məkanına daxil ol</string>
     <string name="gamespace_enter_desc">İndi qabığa keçid et</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">Konfiqurasiya</string>
     <string name="next">Növbəti</string>
     <string name="no">Xeyr</string>
-    <string name="notif_ch_profiles">AZenith profilləri</string>
-    <string name="notif_ch_system">AZenith sistemi</string>
+    <string name="notif_ch_profiles">Spacewar Tuner profilləri</string>
+    <string name="notif_ch_system">Spacewar Tuner sistemi</string>
     <string name="off_label">Söndür</string>
     <string name="on_label">Aç</string>
     <string name="perf_lite_mode">Yüngül performans rejimi</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">Məcburi rejim</string>
     <string name="selinux_permissive">İcazəli rejim</string>
     <string name="selinux_status">SELinux statusu</string>
-    <string name="setting_up">AZenith qurulur…</string>
+    <string name="setting_up">Spacewar Tuner qurulur…</string>
     <string name="settings">Parametrlər</string>
     <string name="sfl_latency">SurfaceFlinger gecikməsi</string>
     <string name="sfl_latency_desc">SurfaceFlinger parametrlərini optimallaşdıraraq ekran gecikməsini azaldın, toxunma cavab sürətini artırın</string>
@@ -302,14 +302,14 @@
     <string name="str_author">Müəllif</string>
     <string name="str_auto_mode">Avtomatik rejim</string>
     <string name="str_available_nodes">Mövcud hədəf qovşaqları (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">AZenith hazırdır!</string>
+    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner hazırdır!</string>
     <string name="str_backup_configuration">Konfiqurasiyanı ehtiyatla</string>
     <string name="str_backup_content_detected_select">Ehtiyat nüsxə məzmunu aşkarlandı, bərpa ediləcək maddələri seçin:</string>
     <string name="str_backup_restore">Ehtiyat nüsxə və bərpa</string>
     <string name="str_banner_updated">Şəkil yeniləndi</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Qurulum tarixi</string>
-    <string name="str_by_using_per_app_refresh_rate">Bu tətbiq yeniləmə tezliyi aktiv edildikdə, ekran yeniləmə tezliyi tamamilə AZenith tərəfindən idarə ediləcək</string>
+    <string name="str_by_using_per_app_refresh_rate">Bu tətbiq yeniləmə tezliyi aktiv edildikdə, ekran yeniləmə tezliyi tamamilə Spacewar Tuner tərəfindən idarə ediləcək</string>
     <string name="str_changelog">Dəyişiklik jurnalı</string>
     <string name="str_channel">Kanal</string>
     <string name="str_check_environment">İş mühitini yoxlayın</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">Ön baxış</string>
     <string name="str_restore_configuration">Konfiqurasiyanı bərpa et</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Root icazəsi rədd edildi, AZenith işləmək üçün Root icazəsi tələb edir</string>
+    <string name="str_root_access_denied">Root icazəsi rədd edildi, Spacewar Tuner işləmək üçün Root icazəsi tələb edir</string>
     <string name="str_root_access_granted">Root icazəsi alındı, hər şey hazırdır!</string>
     <string name="str_run_diagnostics_above_or_check">Yuxarıdakı diaqnostikanı işə salın və ya kernelin yan keçid enerji təchizatı qovşaqlarını ehtiva edib-etmədiyini yoxlayın</string>
     <string name="str_safely_test">Cihaz uyğunluğunu təhlükəsiz yoxlayın</string>
@@ -412,7 +412,7 @@
     <string name="trim_filesystem">Fayl sistemi Trim optimallaşdırması</string>
     <string name="trim_filesystem_desc">Sistem bölməsindəki istifadə olunmayan fləş bloklarını geri qaytarmaqla I/O oxu-yazma performansını artırın</string>
     <string name="uninstall">Sil</string>
-    <string name="uninstall_confirm_content">Modulun silinməsi bütün AZenith fayllarını siləcək, tətbiq olunması üçün cihazı yenidən başlatmaq lazımdır, davam etmək istəyirsiniz?</string>
+    <string name="uninstall_confirm_content">Modulun silinməsi bütün Spacewar Tuner fayllarını siləcək, tətbiq olunması üçün cihazı yenidən başlatmaq lazımdır, davam etmək istəyirsiniz?</string>
     <string name="unknown_app">Naməlum tətbiq</string>
     <string name="unknown_package">Naməlum paket</string>
     <string name="version_format">Versiya %1$s</string>
@@ -426,7 +426,7 @@
     <string name="disable_tweak_desc">Profil tənzimləmələrini, CPU idarəedicisini və I/O planlayıcı dəyişikliklərini dayandırın</string>
     <string name="gov_settings">Tənzimləyici parametrləri</string>
     <string name="gov_settingsdesc">Tənzimləyici və planlayıcıları konfiqurasiya edin</string>
-    <string name="gov_settingsdesc2">Hər AZenith profilinə tətbiq olunan CPU və GPU idarəedicilərini və I/O planlayıcılarını konfiqurasiya edin.</string>
+    <string name="gov_settingsdesc2">Hər Spacewar Tuner profilinə tətbiq olunan CPU və GPU idarəedicilərini və I/O planlayıcılarını konfiqurasiya edin.</string>
     <string name="presets">Ön təyinatlar</string>
     <string name="str_bypass_need_setup">Yan keçid enerji təchizatı yolu hələ qurulmayıb. Zəhmət olmasa, əvvəlcə Uyğunluq yoxlaması vasitəsilə quraşdırmanı tamamlayın.</string>
     <string name="reboot_required_content">Bu seçimin tətbiq edilməsi üçün yenidən başlatma tələb olunur. Davam edilsin?</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">Fərdiləşdirmə</string>
     <string name="personalization_desc">Vurğu rəngi, banner şəkli və interfeys effektləri</string>
     <string name="show_notifications">Cari Profil Bildirişlərini göstərin</string>
-    <string name="dialog_exit_confirm_title">AZenith bağlansın?</string>
+    <string name="dialog_exit_confirm_title">Spacewar Tuner bağlansın?</string>
     <string name="dialog_exit_confirm_content">Tətbiqdən çıxmaq istədiyinizə əminsiniz?</string>
     <string name="dialog_exit_confirm_button">Çıx</string>
     <string name="spec_material_you">Material Siz</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">Seçildi</string>
     <string name="str_unavailable_snapdragon">Bu seçim yalnız Snapdragon cihazları üçün mövcuddur.</string>
     <string name="str_unavailable_mediatek">Bu seçim yalnız MediaTek cihazları üçün mövcuddur.</string>
-    <string name="send_logs_title">AZenith Logs göndərin</string>
+    <string name="send_logs_title">Spacewar Tuner Logs göndərin</string>
     <string name="str_unknown_soc">Naməlum (%1$s)</string>
     <string name="color_preset_vivid">Canlı</string>
     <string name="color_preset_warm">İsti</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">Bu proqram tərəfindən istifadə edilən bütün üçüncü tərəf kitabxanaları</string>
     <string name="str_libraries_used">Açıq Mənbəli Kitabxanalar</string>
     <string name="str_licenses">Lisenziyalar</string>
-    <string name="str_project_license_desc">AZenith Apache License 2.0 altında buraxılan pulsuz və açıq mənbəli proqram təminatıdır.</string>
+    <string name="str_project_license_desc">Spacewar Tuner Apache License 2.0 altında buraxılan pulsuz və açıq mənbəli proqram təminatıdır.</string>
     <string name="str_update_channel">Kanalı yeniləyin</string>
     <string name="str_view_full_license">Tam lisenziyaya baxın</string>
     <string name="str_view_on_github">GitHub-da baxın</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Tamamlanmamış (bərpa edildi)</string>
     <string name="gamespace_active_profiles">Aktiv profillər</string>
     <string name="gamespace_all_apps">Bütün tətbiqlər</string>
-    <string name="gamespace_boost_desc">AZenith idarəedicisi, thermalcore və FPSGO planlaşdırması ilə birbaşa başladın</string>
-    <string name="gamespace_boost_title">AZenith Oyun Sürətləndirməsi</string>
-    <string name="gamespace_engine_store">AZenith Mühərriki</string>
-    <string name="launch_azenith_space">AZenith Space-i başlat</string>
-    <string name="launch_azenith_space_desc">Konsol üslublu oyun mərkəzi, sürətli profillər və geympad yönümlü idarəetmə üçün AZenith Space-i başladın.</string>
+    <string name="gamespace_boost_desc">Spacewar Tuner idarəedicisi, thermalcore və FPSGO planlaşdırması ilə birbaşa başladın</string>
+    <string name="gamespace_boost_title">Spacewar Tuner Oyun Sürətləndirməsi</string>
+    <string name="gamespace_engine_store">Spacewar Tuner Mühərriki</string>
+    <string name="launch_azenith_space">Spacewar Tuner Space-i başlat</string>
+    <string name="launch_azenith_space_desc">Konsol üslublu oyun mərkəzi, sürətli profillər və geympad yönümlü idarəetmə üçün Spacewar Tuner Space-i başladın.</string>
     <string name="gamespace_hint_select">Seç</string>
     <string name="gamespace_hint_play">Oyna</string>
     <string name="gamespace_hint_open">Aç</string>
@@ -637,7 +637,7 @@
     <string name="gamespace_untuned">Deaktiv</string>
     <string name="gamespace_exit_title">Game Space-dən çıxılsın?</string>
     <string name="gamespace_exit_desc">Game Space qabığını bağlayıb AZenith-ə qayıdın və ya AZenith-i də bağlayın.</string>
-    <string name="zx_gamespace_name">AZenith Space</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Game Space-dən çıx</string>
     <string name="gamespace_exit_shell_subtitle">Standart tətbiq görünüşünə qayıt</string>
     <string name="gamespace_exit_app">AZenith-dən çıx</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">Kitabxananı bağla</string>
     <string name="gamespace_library_loading">Tətbiqlər yüklənir…</string>
     <string name="gamespace_library_no_enabled">Hələ aktiv tətbiq yoxdur</string>
-    <string name="gamespace_library_no_enabled_desc">Burada görmək üçün istənilən tətbiqdə AZenith performans tənzimləməsini aktivləşdirin.</string>
+    <string name="gamespace_library_no_enabled_desc">Burada görmək üçün istənilən tətbiqdə Spacewar Tuner performans tənzimləməsini aktivləşdirin.</string>
     <string name="gamespace_library_clear_filter">Bütün tətbiqləri göstər</string>
     <string name="gamespace_library_browse_all">Bütün tətbiqlərə bax</string>
     <string name="gamespace_search_hint">Game Space-də tətbiq axtarmaq üçün yazın</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">Trekləri idarə edin, audio fayllar (OGG, MP3, FLAC) əlavə edin və ya aktiv musiqini dəyişin</string>
     <string name="bgm_add_track">Musiqi əlavə et</string>
     <string name="bgm_reset_playlist">Standarta sıfırla</string>
-    <string name="bgm_default_track_name">AZenith Mövzusu</string>
+    <string name="bgm_default_track_name">Spacewar Tuner Mövzusu</string>
     <string name="bgm_delete_track">Treki sil</string>
     <string name="bgm_playing">Səslənir</string>
     <string name="bgm_stopped">Dayandırılıb</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">Ətraflı öyrən</string>
     <string name="thermalcore_vendor_handoff_title">İstilik nəzarətinin təhvili</string>
     <string name="thermalcore_vendor_handoff_info">ThermalCore-un aktivləşdirilməsi ziddiyyətli OEM istilik demonlarını təhlükəsiz şəkildə dayandırır və thermal_zone sensorlarını oxunaqlı saxlayaraq istilik zonası siyasətini user_space rejiminə keçirir. Deaktiv edilməsi nüvə siyasətlərini bərpa edir və istehsalçı istilik xidmətlərini yenidən başladır; OEM istilik xüsusiyyətləri dayandırılıbsa, yenidən başlatma tövsiyə olunur.</string>
-    <string name="uninstall_desc">AZenith modulunu və fayllarını bu cihazdan silin</string>
+    <string name="uninstall_desc">Spacewar Tuner modulunu və fayllarını bu cihazdan silin</string>
     <string name="pers_corner_rounded">Dairəvi</string>
     <string name="pers_corner_smooth">Hamar</string>
     <string name="pers_corner_soft">Yumşaq</string>
@@ -903,7 +903,7 @@
     <string name="gamespace_settings_haptic_desc">İnteraktiv toxunuş və keçidlərdə toxunma əks-əlaqəsi</string>
     <string name="gamespace_settings_toast_desc">Profil və vəziyyət dəyişikliklərində qısa bildirişlər göstərin</string>
     <string name="gamespace_settings_verbose_log_desc">Genişləndirilmiş sazlama diaqnostikasını /data/adb/.config/AZenith qovluğuna yazın</string>
-    <string name="gamespace_settings_show_icon_desc">Əsas ekranda AZenith başlatıcı nişanını göstərin</string>
+    <string name="gamespace_settings_show_icon_desc">Əsas ekranda Spacewar Tuner başlatıcı nişanını göstərin</string>
     <string name="gamespace_restart_failed">Yenidən başlatma alınmadı</string>
     <string name="gamespace_saving">Saxlanılır…</string>
     <string name="gamespace_saved">Saxlanıldı</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Tətbiq konfiqurasiyası</string>
     <string name="gamespace_app_configuration_desc">Tətbiqə görə performans, ekran və renderləmə ayarları</string>
     <string name="gamespace_reset_overrides">Fərdi ayarları sıfırla</string>
-    <string name="gamespace_azenith_service">AZenith Xidməti</string>
+    <string name="gamespace_azenith_service">Spacewar Tuner Xidməti</string>
     <string name="gamespace_active_profile_hooks">Aktiv profil bağlantıları</string>
     <string name="cd_crosshair_dot">Mərkəz nöqtəsi qatı</string>
     <string name="cd_crosshair_cross">Çarpaz xətlər qatı</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">Aktiv oyun yoxdur</string>
     <string name="sidepanel_toast_cannot_float_current_game">Cari oyunu üzən pəncərədə açmaq mümkün deyil</string>
     <string name="sidepanel_toast_recording_saved">Qeyd saxlanıldı</string>
-    <string name="sidepanel_toast_daemon_not_running">AZenith demonu işləmir</string>
+    <string name="sidepanel_toast_daemon_not_running">Spacewar Tuner demonu işləmir</string>
     <string name="sidepanel_toast_screenrec_requires_root">Ekran qeydi üçün root icazəsi tələb olunur</string>
     <string name="sidepanel_toast_recording_started">Qeyd başladı</string>
     <string name="sidepanel_toast_touchrec_requires_root">Toxunma qeydi üçün root icazəsi tələb olunur</string>

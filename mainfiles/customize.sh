@@ -360,6 +360,19 @@ if [ -f "$MODPATH/system/bin/sys.azenith-service" ]; then
     }
 fi
 
+# Spacewar Tuner: hardware scripts, keeping settings from earlier installs
+unzip -o "$ZIPFILE" 'scripts/*' -d "$MODPATH" >&2
+for f in touch_tune.conf nt_scan glyph_torch.conf oem_fix.off; do
+    for old in /data/adb/modules/yumi /data/adb/modules/AZenith; do
+        [ -f "$old/$f" ] && cp "$old/$f" "$MODPATH/$f"
+    done
+done
+# one-time cleanup: the old tuner module (and its app) is removed on the next reboot
+if [ -d /data/adb/modules/yumi ]; then
+    touch /data/adb/modules/yumi/disable /data/adb/modules/yumi/remove
+    ui_print "- Old tuner module will be removed on reboot"
+fi
+
 extract "$ZIPFILE" AZenith.apk "$MODPATH"
 
 # Install Apps

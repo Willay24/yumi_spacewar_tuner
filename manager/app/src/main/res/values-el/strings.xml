@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Σχετικά με το AZenith</string>
+    <string name="about_azenith">Σχετικά με το Spacewar Tuner</string>
     <string name="about_source_code">Δείτε τον πηγαίο κώδικα στο %1$s&lt;br/&gt;Εγγραφείτε στο κανάλι μας %2$s</string>
     <string name="accent_color">Χρώμα έμφασης</string>
     <string name="all_checks_finished">Όλοι οι έλεγχοι ολοκληρώθηκαν</string>
-    <string name="all_set">Όλα έτοιμα, μπορείτε τώρα να χρησιμοποιήσετε το AZenith</string>
+    <string name="all_set">Όλα έτοιμα, μπορείτε τώρα να χρησιμοποιήσετε το Spacewar Tuner</string>
     <string name="allow_verbose_log">Αναλυτική καταγραφή δαίμονα</string>
     <string name="android_version">Έκδοση Android</string>
-    <string name="app_name">AZenith</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">Όνομα εφαρμογής</string>
     <string name="app_priority">Προτεραιότητα εφαρμογής</string>
     <string name="app_priority_control">Έλεγχος προτεραιότητας εφαρμογής</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Ρυθμίσεις εφαρμογής</string>
     <string name="appearance">Εμφάνιση</string>
     <string name="applist_title">Λίστα εφαρμογών</string>
-    <string name="azenith_version">Έκδοση AZenith</string>
+    <string name="azenith_version">Έκδοση Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Ισορροπημένος χρονοπρογραμματιστής I/O</string>
     <string name="balanced_io_scheduler_desc">Χρονοπρογραμματιστής που χρησιμοποιείται στο ισορροπημένο προφίλ</string>
     <string name="balanced_mali_gov">Ισορροπημένος ρυθμιστής Mali GPU</string>
     <string name="balanced_mali_gov_desc">Ρυθμιστής GPU που χρησιμοποιείται στο ισορροπημένο προφίλ</string>
     <string name="banner">Μπάνερ</string>
     <string name="bcharging">Παράκαμψη φόρτισης</string>
-    <string name="bcharging_desc">Διαμόρφωση λειτουργίας παράκαμψης φόρτισης AZenith</string>
+    <string name="bcharging_desc">Διαμόρφωση λειτουργίας παράκαμψης φόρτισης Spacewar Tuner</string>
     <string name="bypass_not_supported">Η συσκευή δεν υποστηρίζει αυτήν τη λειτουργία</string>
     <string name="cd_app_icon">Εικονίδιο εφαρμογής</string>
     <string name="cd_back">Πίσω</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Απαιτείται επανεκκίνηση</string>
     <string name="dialog_restore_confirm">Επαναφορά</string>
     <string name="dialog_restore_fail_title">Αποτυχία επαναφοράς</string>
-    <string name="dialog_start_hw_test_content">Το AZenith θα εκτελέσει δοκιμή πτώσης τάσης ρεύματος στους εσωτερικούς κόμβους μπαταρίας. Η διαδικασία διάγνωσης είναι ασφαλής και διαρκεί λίγα δευτερόλεπτα.</string>
+    <string name="dialog_start_hw_test_content">Το Spacewar Tuner θα εκτελέσει δοκιμή πτώσης τάσης ρεύματος στους εσωτερικούς κόμβους μπαταρίας. Η διαδικασία διάγνωσης είναι ασφαλής και διαρκεί λίγα δευτερόλεπτα.</string>
     <string name="dialog_start_hw_test_title">Έναρξη δοκιμής υλικού;</string>
     <string name="dialog_switch_node_content">Να αλλάξει ο στόχος διαμόρφωσης παράκαμψης σε [%1$s];</string>
     <string name="dialog_switch_node_title">Αλλαγή κόμβου ελέγχου;</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Συνδυάστε φίλτρα για να περιορίσετε τη λίστα εφαρμογών</string>
     <string name="filter_sheet_count">Εμφανίζονται %1$d εφαρμογές</string>
     <string name="filter_group_type">Τύπος εφαρμογής</string>
-    <string name="filter_group_service">Υπηρεσία AZenith</string>
+    <string name="filter_group_service">Υπηρεσία Spacewar Tuner</string>
     <string name="filter_group_system">Εφαρμογές συστήματος</string>
     <string name="filter_system_show">Όλα</string>
     <string name="filter_system_only">Μόνο</string>
@@ -128,13 +128,13 @@
 
     <string name="game_preload">Προφόρτωση παιχνιδιού</string>
     <string name="game_preload_desc">Προφόρτωση βιβλιοθηκών εκτέλεσης κατά την εκκίνηση παιχνιδιού</string>
-    <string name="gamespace_boot_link">Σύνδεση με την υπηρεσία AZenith</string>
+    <string name="gamespace_boot_link">Σύνδεση με την υπηρεσία Spacewar Tuner</string>
     <string name="gamespace_boot_ready">Έτοιμο</string>
     <string name="gamespace_boot_scan">Σάρωση της βιβλιοθήκης παιχνιδιών</string>
     <string name="gamespace_boot_tune">Εφαρμογή του προφίλ απόδοσης</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for AZenith</string>
-    <string name="gamespace_enable">Εμφάνιση AZenith Space στον εκκινητή</string>
-    <string name="gamespace_enable_desc">Προσθήκη συντόμευσης AZenith Space στον εκκινητή σας</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Εμφάνιση Spacewar Tuner Space στον εκκινητή</string>
+    <string name="gamespace_enable_desc">Προσθήκη συντόμευσης Spacewar Tuner Space στον εκκινητή σας</string>
     <string name="gamespace_enter">Είσοδος στον Χώρο παιχνιδιών</string>
     <string name="gamespace_enter_desc">Μετάβαση στο περιβάλλον τώρα</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -170,7 +170,7 @@
     <string name="learn_more_desc">Έγγραφα, πηγαίος κώδικας, αρχείο αλλαγών και επεξήγηση βασικών αρχών AZenith. Μάθετε πώς υλοποιούνται οι λειτουργίες και πώς να προσαρμόζετε με ασφάλεια.</string>
     <string name="lets_go">Ας ξεκινήσουμε</string>
     <string name="master_switch">Γενικός διακόπτης</string>
-    <string name="master_switch_desc">Να επιτρέπεται στο AZenith να ρυθμίζει αυτήν την εφαρμογή</string>
+    <string name="master_switch_desc">Να επιτρέπεται στο Spacewar Tuner να ρυθμίζει αυτήν την εφαρμογή</string>
     <string name="max_val">Μέγιστο (%1$d)</string>
     <string name="memory_killer">Εκκαθάριση μνήμης</string>
     <string name="memory_killer_desc">Απελευθέρωση RAM κατά την εκκίνηση παιχνιδιού</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">Διαμόρφωση</string>
     <string name="next">Επόμενο</string>
     <string name="no">Όχι</string>
-    <string name="notif_ch_profiles">Προφίλ AZenith</string>
-    <string name="notif_ch_system">Σύστημα AZenith</string>
+    <string name="notif_ch_profiles">Προφίλ Spacewar Tuner</string>
+    <string name="notif_ch_system">Σύστημα Spacewar Tuner</string>
     <string name="off_label">Απενεργοποίηση</string>
     <string name="on_label">Ενεργοποίηση</string>
     <string name="perf_lite_mode">Ελαφριά λειτουργία απόδοσης</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">Επιβολή</string>
     <string name="selinux_permissive">Ανεκτικό</string>
     <string name="selinux_status">Κατάσταση SELinux</string>
-    <string name="setting_up">Ρύθμιση AZenith…</string>
+    <string name="setting_up">Ρύθμιση Spacewar Tuner…</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="sfl_latency">Καθυστέρηση SurfaceFlinger</string>
     <string name="sfl_latency_desc">Βελτιστοποίηση παραμέτρων SurfaceFlinger για μείωση καθυστέρησης οθόνης και βελτίωση απόκρισης αφής</string>
@@ -302,7 +302,7 @@
     <string name="str_author">Συγγραφέας</string>
     <string name="str_auto_mode">Αυτόματη λειτουργία</string>
     <string name="str_available_nodes">Διαθέσιμοι κόμβοι στόχοι (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">Το AZenith είναι έτοιμο!</string>
+    <string name="str_azenith_is_now_ready_to_go">Το Spacewar Tuner είναι έτοιμο!</string>
     <string name="str_backup_configuration">Δημιουργία αντιγράφου ασφαλείας διαμόρφωσης</string>
     <string name="str_backup_content_detected_select">Ανιχνεύθηκε περιεχόμενο αντιγράφου ασφαλείας. Επιλέξτε στοιχεία προς επαναφορά:</string>
     <string name="str_backup_restore">Αντίγραφο ασφαλείας και επαναφορά</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Εκκίνηση εφαρμογής</string>
     <string name="str_launch_compatibility_check">Εκκίνηση ελέγχου συμβατότητας</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Ας ρυθμίσουμε μερικές βασικές παραμέτρους</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Παρακαλώ χορηγήστε πρόσβαση Root στο AZenith</string>
+    <string name="str_let_s_grant_azenith_a_root_acc">Παρακαλώ χορηγήστε πρόσβαση Root στο Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Φόρτωση αποθηκευμένου αντιγράφου ασφαλείας</string>
     <string name="str_logs_diagnostics">Καταγραφή και διαγνωστικά</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">Προεπισκόπηση</string>
     <string name="str_restore_configuration">Επαναφορά διαμόρφωσης</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Η πρόσβαση Root απορρίφθηκε. Το AZenith χρειάζεται πρόσβαση Root για να λειτουργήσει.</string>
+    <string name="str_root_access_denied">Η πρόσβαση Root απορρίφθηκε. Το Spacewar Tuner χρειάζεται πρόσβαση Root για να λειτουργήσει.</string>
     <string name="str_root_access_granted">Πρόσβαση Root αποκτήθηκε, όλα έτοιμα!</string>
     <string name="str_run_diagnostics_above_or_check">Εκτελέστε τη διάγνωση παραπάνω ή ελέγξτε αν ο πυρήνας περιλαμβάνει κόμβους παράκαμψης φόρτισης</string>
     <string name="str_safely_test">Ασφαλής δοκιμή συμβατότητας συσκευής</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">Καλώς ορίσατε στο</string>
     <string name="str_you_re_all_set">Η ρύθμιση ολοκληρώθηκε</string>
     <string name="support_us">Υποστηρίξτε μας</string>
-    <string name="support_us_desc">Βοηθήστε την ανάπτυξη, κάντε το AZenith ακόμα καλύτερο</string>
+    <string name="support_us_desc">Βοηθήστε την ανάπτυξη, κάντε το Spacewar Tuner ακόμα καλύτερο</string>
     <string name="tap_haptic_feedback">Απτική ανάδραση</string>
     <string name="theme">Θέμα</string>
     <string name="theme_desc">Προσαρμογή θέματος και χρώματος έμφασης</string>
@@ -418,7 +418,7 @@
     <string name="version_format">Έκδοση %1$s</string>
     <string name="walt_tunes">Βελτιστοποίηση ρυθμιστή WALT</string>
     <string name="walt_tunes_desc">Βελτιστοποίηση παραμέτρων ρυθμιστή WALT για βελτίωση απόκρισης χρονοπρογραμματισμού CPU</string>
-    <string name="welcome_azenith">Καλώς ορίσατε στο AZenith</string>
+    <string name="welcome_azenith">Καλώς ορίσατε στο Spacewar Tuner</string>
     <string name="yes">Ναι</string>
     <string name="str_use_scroll_animation">Χρήση κινούμενης εικόνας κύλισης</string>
     <string name="str_use_scroll_animation_summary">Ενεργοποίηση κίνησης σάρωσης μεταξύ σελίδων</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">Εξατομίκευση</string>
     <string name="personalization_desc">Χρώμα έμφασης, εικόνα banner και εφέ διεπαφής</string>
     <string name="show_notifications">Εμφάνιση ειδοποιήσεων τρέχοντος προφίλ</string>
-    <string name="dialog_exit_confirm_title">Κλείσιμο του AZenith;</string>
+    <string name="dialog_exit_confirm_title">Κλείσιμο του Spacewar Tuner;</string>
     <string name="dialog_exit_confirm_content">Είστε βέβαιοι ότι θέλετε να βγείτε από την εφαρμογή;</string>
     <string name="dialog_exit_confirm_button">Έξοδος</string>
     <string name="spec_material_you">Υλικό Εσείς</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">Επιλεγμένο</string>
     <string name="str_unavailable_snapdragon">Αυτή η επιλογή είναι διαθέσιμη μόνο για συσκευές Snapdragon.</string>
     <string name="str_unavailable_mediatek">Αυτή η επιλογή είναι διαθέσιμη μόνο για συσκευές MediaTek.</string>
-    <string name="send_logs_title">Αποστολή αρχείων καταγραφής AZenith</string>
+    <string name="send_logs_title">Αποστολή αρχείων καταγραφής Spacewar Tuner</string>
     <string name="str_unknown_soc">Άγνωστο (%1$s)</string>
     <string name="color_preset_vivid">Ζωντανό</string>
     <string name="color_preset_warm">Ζεστό</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">Όλες οι βιβλιοθήκες τρίτων που χρησιμοποιούνται από αυτήν την εφαρμογή</string>
     <string name="str_libraries_used">Βιβλιοθήκες Ανοιχτού Κώδικα</string>
     <string name="str_licenses">Άδειες</string>
-    <string name="str_project_license_desc">Το AZenith είναι δωρεάν λογισμικό ανοιχτού κώδικα, που κυκλοφορεί με την άδεια Apache 2.0.</string>
+    <string name="str_project_license_desc">Το Spacewar Tuner είναι δωρεάν λογισμικό ανοιχτού κώδικα, που κυκλοφορεί με την άδεια Apache 2.0.</string>
     <string name="str_update_channel">Ενημέρωση καναλιού</string>
     <string name="str_view_full_license">Δείτε την πλήρη άδεια</string>
     <string name="str_view_on_github">Προβολή στο GitHub</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Ημιτελής (ανακτήθηκε)</string>
     <string name="gamespace_active_profiles">Ενεργά προφίλ</string>
     <string name="gamespace_all_apps">Όλες οι εφαρμογές</string>
-    <string name="gamespace_boost_desc">Άμεση εκκίνηση με ρυθμιστή AZenith, thermalcore και χρονοπρογραμματισμό FPSGO</string>
-    <string name="gamespace_boost_title">AZenith Game Boost</string>
-    <string name="gamespace_engine_store">AZenith Engine</string>
-    <string name="launch_azenith_space">Εκκίνηση AZenith Space</string>
-    <string name="launch_azenith_space_desc">Εκκινήστε το AZenith Space για ένα κέντρο παιχνιδιών τύπου κονσόλας, γρήγορα προφίλ και έλεγχο με χειριστήριο.</string>
+    <string name="gamespace_boost_desc">Άμεση εκκίνηση με ρυθμιστή Spacewar Tuner, thermalcore και χρονοπρογραμματισμό FPSGO</string>
+    <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
+    <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
+    <string name="launch_azenith_space">Εκκίνηση Spacewar Tuner Space</string>
+    <string name="launch_azenith_space_desc">Εκκινήστε το Spacewar Tuner Space για ένα κέντρο παιχνιδιών τύπου κονσόλας, γρήγορα προφίλ και έλεγχο με χειριστήριο.</string>
     <string name="gamespace_hint_select">Επιλογή</string>
     <string name="gamespace_hint_play">Παίξε</string>
     <string name="gamespace_hint_open">Άνοιγμα</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">Ρυθμίσεις</string>
     <string name="gamespace_hint_wallpaper">Ταπετσαρία</string>
     <string name="gamespace_perf_thermal">Απόδοση &amp; Θερμοκρασία</string>
-    <string name="gamespace_perf_thermal_desc">Αφήστε το AZenith να ρυθμίσει τα FPSGO, GPU και θερμικά όρια για εσάς.</string>
+    <string name="gamespace_perf_thermal_desc">Αφήστε το Spacewar Tuner να ρυθμίσει τα FPSGO, GPU και θερμικά όρια για εσάς.</string>
     <string name="gamespace_play_game">Εκκίνηση παιχνιδιού</string>
     <string name="gamespace_spotlight">Επιλεγμένα</string>
     <string name="gamespace_tab_games">Παιχνίδια</string>
@@ -636,12 +636,12 @@
     <string name="gamespace_tuned">Ενεργό</string>
     <string name="gamespace_untuned">Ανενεργό</string>
     <string name="gamespace_exit_title">Έξοδος από το Game Space;</string>
-    <string name="gamespace_exit_desc">Κλείσιμο του περιβάλλοντος Game Space και επιστροφή στο AZenith, ή κλείσιμο και του AZenith.</string>
-    <string name="zx_gamespace_name">AZenith Space</string>
+    <string name="gamespace_exit_desc">Κλείσιμο του περιβάλλοντος Game Space και επιστροφή στο Spacewar Tuner, ή κλείσιμο και του AZenith.</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Έξοδος από το Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Επιστροφή στην τυπική προβολή</string>
-    <string name="gamespace_exit_app">Έξοδος από το AZenith</string>
-    <string name="gamespace_exit_app_subtitle">Πλήρες κλείσιμο του AZenith</string>
+    <string name="gamespace_exit_app">Έξοδος από το Spacewar Tuner</string>
+    <string name="gamespace_exit_app_subtitle">Πλήρες κλείσιμο του Spacewar Tuner</string>
     <string name="gamespace_info_module">Κατάσταση μονάδας</string>
     <string name="gamespace_info_pid">PID υπηρεσίας</string>
     <string name="gamespace_info_battery">Μπαταρία</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">Κλείσιμο βιβλιοθήκης</string>
     <string name="gamespace_library_loading">Φόρτωση εφαρμογών…</string>
     <string name="gamespace_library_no_enabled">Καμία ενεργοποιημένη εφαρμογή ακόμα</string>
-    <string name="gamespace_library_no_enabled_desc">Ενεργοποιήστε τη ρύθμιση απόδοσης AZenith για οποιαδήποτε εφαρμογή ώστε να εμφανιστεί εδώ.</string>
+    <string name="gamespace_library_no_enabled_desc">Ενεργοποιήστε τη ρύθμιση απόδοσης Spacewar Tuner για οποιαδήποτε εφαρμογή ώστε να εμφανιστεί εδώ.</string>
     <string name="gamespace_library_clear_filter">Εμφάνιση όλων</string>
     <string name="gamespace_library_browse_all">Περιήγηση σε όλες τις εφαρμογές</string>
     <string name="gamespace_search_hint">Πληκτρολογήστε για αναζήτηση στο Game Space</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">Διαχείριση κομματιών, προσθήκη αρχείων ήχου (OGG, MP3, FLAC) ή εναλλαγή ενεργής μουσικής</string>
     <string name="bgm_add_track">Προσθήκη μουσικής</string>
     <string name="bgm_reset_playlist">Επαναφορά προεπιλογής</string>
-    <string name="bgm_default_track_name">Θέμα AZenith</string>
+    <string name="bgm_default_track_name">Θέμα Spacewar Tuner</string>
     <string name="bgm_delete_track">Αφαίρεση κομματιού</string>
     <string name="bgm_playing">Αναπαραγωγή</string>
     <string name="bgm_stopped">Σε παύση</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">Μάθετε περισσότερα</string>
     <string name="thermalcore_vendor_handoff_title">Μεταβίβαση θερμικού ελέγχου</string>
     <string name="thermalcore_vendor_handoff_info">Η ενεργοποίηση του ThermalCore διακόπτει με ασφάλεια τις αντικρουόμενες υπηρεσίες θερμικού ελέγχου OEM και μεταβαίνει στην πολιτική user_space, διατηρώντας αναγνώσιμους τους αισθητήρες thermal_zone. Η απενεργοποίηση επαναφέρει τις πολιτικές πυρήνα και τις υπηρεσίες κατασκευαστή· συνιστάται επανεκκίνηση αν αναστάλθηκαν ιδιότητες OEM.</string>
-    <string name="uninstall_desc">Αφαίρεση της μονάδας AZenith και των αρχείων της από τη συσκευή</string>
+    <string name="uninstall_desc">Αφαίρεση της μονάδας Spacewar Tuner και των αρχείων της από τη συσκευή</string>
     <string name="pers_corner_rounded">Στρογγυλεμένες</string>
     <string name="pers_corner_smooth">Ομαλές</string>
     <string name="pers_corner_soft">Απαλές</string>
@@ -903,7 +903,7 @@
     <string name="gamespace_settings_haptic_desc">Απτική ανάδραση σε πατήματα και διακόπτες</string>
     <string name="gamespace_settings_toast_desc">Σύντομες ειδοποιήσεις κατά την αλλαγή προφίλ και κατάστασης</string>
     <string name="gamespace_settings_verbose_log_desc">Εγγραφή εκτεταμένων διαγνωστικών στο /data/adb/.config/AZenith</string>
-    <string name="gamespace_settings_show_icon_desc">Εμφάνιση εικονιδίου AZenith στην αρχική οθόνη</string>
+    <string name="gamespace_settings_show_icon_desc">Εμφάνιση εικονιδίου Spacewar Tuner στην αρχική οθόνη</string>
     <string name="gamespace_restart_failed">Αποτυχία επανεκκίνησης</string>
     <string name="gamespace_saving">Αποθήκευση…</string>
     <string name="gamespace_saved">Αποθηκεύτηκε</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Διαμόρφωση εφαρμογής</string>
     <string name="gamespace_app_configuration_desc">Παρακάμψεις απόδοσης, οθόνης και απόδοσης γραφικών ανά εφαρμογή</string>
     <string name="gamespace_reset_overrides">Επαναφορά παρακάμψεων</string>
-    <string name="gamespace_azenith_service">Υπηρεσία AZenith</string>
+    <string name="gamespace_azenith_service">Υπηρεσία Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Ενεργά άγκιστρα προφίλ</string>
     <string name="cd_crosshair_dot">Επίπεδο κεντρικής κουκκίδας</string>
     <string name="cd_crosshair_cross">Επίπεδο σταυρωτών γραμμών</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">Κανένα ενεργό παιχνίδι</string>
     <string name="sidepanel_toast_cannot_float_current_game">Αδυναμία ανοίγματος του τρέχοντος παιχνιδιού σε αιωρούμενο παράθυρο</string>
     <string name="sidepanel_toast_recording_saved">Η εγγραφή αποθηκεύτηκε</string>
-    <string name="sidepanel_toast_daemon_not_running">Ο δαίμονας AZenith δεν εκτελείται</string>
+    <string name="sidepanel_toast_daemon_not_running">Ο δαίμονας Spacewar Tuner δεν εκτελείται</string>
     <string name="sidepanel_toast_screenrec_requires_root">Η εγγραφή οθόνης απαιτεί root</string>
     <string name="sidepanel_toast_recording_started">Η εγγραφή ξεκίνησε</string>
     <string name="sidepanel_toast_touchrec_requires_root">Απαιτείται πρόσβαση root για την Εγγραφή αφής</string>

@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - main
+      - spacewar
     paths:
       - ".github/workflows/build.yml"
       - ".github/scripts/**"
@@ -385,20 +386,3 @@ jobs:
       - name: Compile Flashable Zip
         id: compileZip
         run: bash .github/scripts/compile_zip.sh
-
-      - name: Upload To Telegram
-        env:
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_URL: ${{ github.event.head_commit.url }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TITLE: AZenith
-        run: |
-          if [ -n "$CHAT_ID" ] && [ -n "$BOT_TOKEN" ]; then
-            export VERSION=$(git rev-list --count HEAD)
-            bash .github/scripts/telebot.sh "${{ steps.compileZip.outputs.zipName }}"
-          else
-            echo "Telegram bot token or chatid is undefined!"
-            exit 1
-          fi

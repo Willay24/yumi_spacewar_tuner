@@ -514,6 +514,14 @@ fun GetStartedScreen(navController: NavController, onCompleted: () -> Unit = {})
                                 }
                             )
 
+                            Text(
+                                text = "a fork of AZenith source",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Light,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.graphicsLayer { alpha = enterTransition.value }
+                            )
+
                             Spacer(modifier = Modifier.height(20.dp))
 
                             val underlineColor = MaterialTheme.colorScheme.primary

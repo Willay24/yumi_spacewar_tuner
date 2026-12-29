@@ -124,3 +124,7 @@ These audio files are **not** covered by AZenith's Apache License 2.0 and remain
 ---
 
 This file must be included with all distributions of AZenith.
+
+
+## Spacewar Tuner fork
+Modified from AZenith: visible name, home screen additions and hardware scripts.

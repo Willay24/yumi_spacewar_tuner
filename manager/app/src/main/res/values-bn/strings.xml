@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">AZenith সম্পর্কে</string>
+    <string name="about_azenith">Spacewar Tuner সম্পর্কে</string>
     <string name="about_source_code">%1$s-এ সোর্স কোড দেখুন&lt;br/&gt;আমাদের %2$s চ্যানেলে যোগ দিন</string>
     <string name="accent_color">মূল রঙ</string>
     <string name="all_checks_finished">সমস্ত পরীক্ষা শেষ</string>
-    <string name="all_set">সবকিছু প্রস্তুত, আপনি এখন AZenith ব্যবহার করতে পারেন</string>
+    <string name="all_set">সবকিছু প্রস্তুত, আপনি এখন Spacewar Tuner ব্যবহার করতে পারেন</string>
     <string name="allow_verbose_log">ডেমন প্রক্রিয়া বিস্তারিত লগ আউটপুট করে</string>
     <string name="android_version">Android সংস্করণ</string>
-    <string name="app_name">AZenith</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">অ্যাপের নাম</string>
     <string name="app_priority">অ্যাপ প্রাধিকার</string>
     <string name="app_priority_control">অ্যাপ প্রাধিকার নিয়ন্ত্রণ</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">অ্যাপ সেটিংস</string>
     <string name="appearance">চেহারা</string>
     <string name="applist_title">অ্যাপ তালিকা</string>
-    <string name="azenith_version">AZenith সংস্করণ</string>
+    <string name="azenith_version">Spacewar Tuner সংস্করণ</string>
     <string name="balanced_io_scheduler">সুষম I/O শিডিউলার</string>
     <string name="balanced_io_scheduler_desc">সুষম কনফিগারেশন স্কিমের জন্য ব্যবহৃত শিডিউলার</string>
     <string name="balanced_mali_gov">সুষম Mali GPU গভর্নর</string>
     <string name="balanced_mali_gov_desc">সুষম কনফিগারেশন স্কিমের জন্য ব্যবহৃত GPU গভর্নর</string>
     <string name="banner">ব্যানার</string>
     <string name="bcharging">বাইপাস চার্জিং</string>
-    <string name="bcharging_desc">AZenith বাইপাস চার্জিং ফাংশন কনফিগার করুন</string>
+    <string name="bcharging_desc">Spacewar Tuner বাইপাস চার্জিং ফাংশন কনফিগার করুন</string>
     <string name="bypass_not_supported">বর্তমান ডিভাইস এই ফাংশন সমর্থন করে না</string>
     <string name="cd_app_icon">অ্যাপ আইকন</string>
     <string name="cd_back">পেছনে</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">রিস্টার্ট প্রয়োজন</string>
     <string name="dialog_restore_confirm">পুনরুদ্ধার</string>
     <string name="dialog_restore_fail_title">পুনরুদ্ধার ব্যর্থ</string>
-    <string name="dialog_start_hw_test_content">AZenith অন্তর্নিহিত ব্যাটারি নোডে কারেন্ট ভোল্টেজ ড্রপ পরীক্ষা করবে। ডায়াগনস্টিক নিরাপদ এবং কয়েক সেকেন্ড স্থায়ী হয়</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner অন্তর্নিহিত ব্যাটারি নোডে কারেন্ট ভোল্টেজ ড্রপ পরীক্ষা করবে। ডায়াগনস্টিক নিরাপদ এবং কয়েক সেকেন্ড স্থায়ী হয়</string>
     <string name="dialog_start_hw_test_title">হার্ডওয়্যার পরীক্ষা শুরু করবেন?</string>
     <string name="dialog_switch_node_content">কি বাইপাস কনফিগারেশন টার্গেট জোরপূর্বক [%1$s] এ পরিবর্তন করবেন?</string>
     <string name="dialog_switch_node_title">নিয়ন্ত্রণ নোড পরিবর্তন করবেন?</string>
@@ -128,13 +128,13 @@
 
     <string name="game_preload">গেম প্রি-লোড</string>
     <string name="game_preload_desc">গেম শুরু করার সময় রানটাইম লাইব্রেরি প্রি-লোড করুন</string>
-    <string name="gamespace_boot_link">AZenith ডেমনের সাথে সংযুক্ত হচ্ছে</string>
+    <string name="gamespace_boot_link">Spacewar Tuner ডেমনের সাথে সংযুক্ত হচ্ছে</string>
     <string name="gamespace_boot_ready">প্রস্তুত</string>
     <string name="gamespace_boot_scan">গেম লাইব্রেরি স্ক্যান করা হচ্ছে</string>
     <string name="gamespace_boot_tune">পারফরম্যান্স প্রোফাইল প্রয়োগ করা হচ্ছে</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for AZenith</string>
-    <string name="gamespace_enable">লঞ্চারে AZenith Space দেখান</string>
-    <string name="gamespace_enable_desc">আপনার লঞ্চারে AZenith Space শর্টকাট যোগ করুন</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">লঞ্চারে Spacewar Tuner Space দেখান</string>
+    <string name="gamespace_enable_desc">আপনার লঞ্চারে Spacewar Tuner Space শর্টকাট যোগ করুন</string>
     <string name="gamespace_enter">গেম স্পেসে প্রবেশ করুন</string>
     <string name="gamespace_enter_desc">এখনই শেলে যান</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -167,7 +167,7 @@
     <string name="label_recommended">প্রস্তাবিত</string>
     <string name="label_system">সিস্টেম</string>
     <string name="learn_more">আরও জানুন</string>
-    <string name="learn_more_desc">ডকুমেন্টেশন, সোর্স কোড, পরিবর্তন লগ এবং AZenith এর মৌলিক নীতি ব্যাখ্যা, ফাংশন বাস্তবায়ন ও নিরাপদ কাস্টমাইজেশন পদ্ধতি জানুন</string>
+    <string name="learn_more_desc">ডকুমেন্টেশন, সোর্স কোড, পরিবর্তন লগ এবং Spacewar Tuner এর মৌলিক নীতি ব্যাখ্যা, ফাংশন বাস্তবায়ন ও নিরাপদ কাস্টমাইজেশন পদ্ধতি জানুন</string>
     <string name="lets_go">শুরু করুন</string>
     <string name="master_switch">মাস্টার সুইচ</string>
     <string name="master_switch_desc">AZenith-কে এই অ্যাপটি কনফিগার করার অনুমতি দিন</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">কনফিগারেশন</string>
     <string name="next">পরবর্তী</string>
     <string name="no">না</string>
-    <string name="notif_ch_profiles">AZenith কনফিগারেশন স্কিম</string>
-    <string name="notif_ch_system">AZenith সিস্টেম</string>
+    <string name="notif_ch_profiles">Spacewar Tuner কনফিগারেশন স্কিম</string>
+    <string name="notif_ch_system">Spacewar Tuner সিস্টেম</string>
     <string name="off_label">বন্ধ</string>
     <string name="on_label">চালু</string>
     <string name="perf_lite_mode">পারফরম্যান্স লাইট মোড</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">জোরদার মোড</string>
     <string name="selinux_permissive">সহনশীল মোড</string>
     <string name="selinux_status">SELinux অবস্থা</string>
-    <string name="setting_up">AZenith সেটআপ হচ্ছে…</string>
+    <string name="setting_up">Spacewar Tuner সেটআপ হচ্ছে…</string>
     <string name="settings">সেটিংস</string>
     <string name="sfl_latency">SurfaceFlinger লেটেন্সি</string>
     <string name="sfl_latency_desc">SurfaceFlinger প্যারামিটার অপ্টিমাইজ করে, ডিসপ্লে লেটেন্সি কমায় এবং টাচ রেসপন্স ত্বরান্বিত করে</string>
@@ -302,14 +302,14 @@
     <string name="str_author">লেখক</string>
     <string name="str_auto_mode">অটো মোড</string>
     <string name="str_available_nodes">উপলব্ধ টার্গেট নোড (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">AZenith প্রস্তুত!</string>
+    <string name="str_azenith_is_now_ready_to_go">Spacewar Tuner প্রস্তুত!</string>
     <string name="str_backup_configuration">ব্যাকআপ কনফিগারেশন</string>
     <string name="str_backup_content_detected_select">ব্যাকআপ বিষয়বস্তু সনাক্ত করা হয়েছে, পুনরুদ্ধার করতে আইটেম নির্বাচন করুন:</string>
     <string name="str_backup_restore">ব্যাকআপ ও পুনরুদ্ধার</string>
     <string name="str_banner_updated">ছবি আপডেট করা হয়েছে</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">নির্মাণ তারিখ</string>
-    <string name="str_by_using_per_app_refresh_rate">এই অ্যাপ রিফ্রেশ রেট সক্রিয় করার পর, স্ক্রিন রিফ্রেশ রেট সম্পূর্ণরূপে AZenith দ্বারা পরিচালিত হবে</string>
+    <string name="str_by_using_per_app_refresh_rate">এই অ্যাপ রিফ্রেশ রেট সক্রিয় করার পর, স্ক্রিন রিফ্রেশ রেট সম্পূর্ণরূপে Spacewar Tuner দ্বারা পরিচালিত হবে</string>
     <string name="str_changelog">পরিবর্তন লগ</string>
     <string name="str_channel">চ্যানেল</string>
     <string name="str_check_environment">রানিং এনভায়রনমেন্ট পরীক্ষা করুন</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">অ্যাপ চালু করুন</string>
     <string name="str_launch_compatibility_check">সামঞ্জস্যতা পরীক্ষা শুরু করুন</string>
     <string name="str_let_s_adjust_a_few_basic_setti">আমরা কিছু মৌলিক সেটিংস সামঞ্জস্য করি</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">অনুগ্রহ করে AZenith কে রুট অ্যাক্সেস প্রদান করুন</string>
+    <string name="str_let_s_grant_azenith_a_root_acc">অনুগ্রহ করে Spacewar Tuner কে রুট অ্যাক্সেস প্রদান করুন</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">সংরক্ষিত ব্যাকআপ ফাইল লোড করুন</string>
     <string name="str_logs_diagnostics">লগ ও ডায়াগনস্টিক</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">প্রিভিউ</string>
     <string name="str_restore_configuration">কনফিগারেশন পুনরুদ্ধার করুন</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">রুট অ্যাক্সেস প্রত্যাখ্যান করা হয়েছে, AZenith চালানোর জন্য রুট অ্যাক্সেস প্রয়োজন</string>
+    <string name="str_root_access_denied">রুট অ্যাক্সেস প্রত্যাখ্যান করা হয়েছে, Spacewar Tuner চালানোর জন্য রুট অ্যাক্সেস প্রয়োজন</string>
     <string name="str_root_access_granted">রুট অ্যাক্সেস প্রাপ্ত, সবকিছু প্রস্তুত!</string>
     <string name="str_run_diagnostics_above_or_check">উপরের ডায়াগনস্টিক চালান, বা কার্নেলে বাইপাস চার্জিং নোড আছে কিনা পরীক্ষা করুন</string>
     <string name="str_safely_test">নিরাপদে ডিভাইস সামঞ্জস্যতা পরীক্ষা করুন</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">স্বাগতম</string>
     <string name="str_you_re_all_set">সেটআপ সম্পন্ন</string>
     <string name="support_us">আমাদের সমর্থন করুন</string>
-    <string name="support_us_desc">উন্নয়নে সহায়তা করুন, AZenith কে ক্রমাগত অপ্টিমাইজ হতে দিন</string>
+    <string name="support_us_desc">উন্নয়নে সহায়তা করুন, Spacewar Tuner কে ক্রমাগত অপ্টিমাইজ হতে দিন</string>
     <string name="tap_haptic_feedback">হ্যাপটিক ফিডব্যাক</string>
     <string name="theme">থিম</string>
     <string name="theme_desc">কাস্টম থিম ও থিম রঙ</string>
@@ -412,13 +412,13 @@
     <string name="trim_filesystem">ফাইল সিস্টেম Trim অপ্টিমাইজেশন</string>
     <string name="trim_filesystem_desc">সিস্টেম পার্টিশনের অব্যবহৃত ফ্ল্যাশ ব্লক পুনরুদ্ধার করে, I/O পড়া/লেখার পারফরম্যান্স বাড়ায়</string>
     <string name="uninstall">আনইনস্টল</string>
-    <string name="uninstall_confirm_content">মডিউল আনইনস্টল করলে সমস্ত AZenith সম্পর্কিত ফাইল মুছে যাবে, ডিভাইস রিস্টার্ট প্রয়োজন। কি চালিয়ে যাবেন?</string>
+    <string name="uninstall_confirm_content">মডিউল আনইনস্টল করলে সমস্ত Spacewar Tuner সম্পর্কিত ফাইল মুছে যাবে, ডিভাইস রিস্টার্ট প্রয়োজন। কি চালিয়ে যাবেন?</string>
     <string name="unknown_app">অজানা অ্যাপ</string>
     <string name="unknown_package">অজানা প্যাকেজ</string>
     <string name="version_format">সংস্করণ %1$s</string>
     <string name="walt_tunes">WALT গভর্নর টিউনিং</string>
     <string name="walt_tunes_desc">WALT গভর্নর প্যারামিটার অপ্টিমাইজ করে CPU শিডিউলিং রেসপন্স গতি বাড়ায়</string>
-    <string name="welcome_azenith">AZenith এ স্বাগতম</string>
+    <string name="welcome_azenith">Spacewar Tuner এ স্বাগতম</string>
     <string name="yes">হ্যাঁ</string>
     <string name="str_use_scroll_animation">স্ক্রোল অ্যানিমেশন ব্যবহার করুন</string>
     <string name="str_use_scroll_animation_summary">পৃষ্ঠাগুলির মধ্যে সোয়াইপ অ্যানিমেশন সক্ষম করুন</string>
@@ -426,7 +426,7 @@
     <string name="disable_tweak_desc">প্রোফাইল টুইক, CPU গভর্নর এবং I/O শিডিউলার ওভাররাইড বিরতি দিন</string>
     <string name="gov_settings">গভর্নর সেটিংস</string>
     <string name="gov_settingsdesc">গভর্নর এবং শিডিউলার কনফিগার করুন</string>
-    <string name="gov_settingsdesc2">প্রতিটি AZenith প্রোফাইলে প্রয়োগ করা CPU ও GPU গভর্নর এবং I/O শিডিউলার কনফিগার করুন।</string>
+    <string name="gov_settingsdesc2">প্রতিটি Spacewar Tuner প্রোফাইলে প্রয়োগ করা CPU ও GPU গভর্নর এবং I/O শিডিউলার কনফিগার করুন।</string>
     <string name="presets">প্রিসেট</string>
     <string name="str_bypass_need_setup">বাইপাস চার্জিং পাথ এখনও সেট আপ করা হয়নি। অনুগ্রহ করে প্রথমে সামঞ্জস্য পরীক্ষা এর মাধ্যমে সেটআপ সম্পূর্ণ করুন।</string>
     <string name="reboot_required_content">এই বিকল্পটি প্রয়োগ করার জন্য ডিভাইসটি রিবুট করা আবশ্যক। চালিয়ে যাবেন?</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">ব্যক্তিগতকরণ</string>
     <string name="personalization_desc">অ্যাকসেন্ট রঙ, ব্যানার ইমেজ এবং ইন্টারফেস প্রভাব</string>
     <string name="show_notifications">বর্তমান প্রোফাইল বিজ্ঞপ্তি দেখান</string>
-    <string name="dialog_exit_confirm_title">AZenith বন্ধ?</string>
+    <string name="dialog_exit_confirm_title">Spacewar Tuner বন্ধ?</string>
     <string name="dialog_exit_confirm_content">আপনি কি নিশ্চিত যে আপনি অ্যাপ্লিকেশন থেকে প্রস্থান করতে চান?</string>
     <string name="dialog_exit_confirm_button">প্রস্থান করুন</string>
     <string name="spec_material_you">উপাদান আপনি</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">নির্বাচিত</string>
     <string name="str_unavailable_snapdragon">এই বিকল্পটি শুধুমাত্র স্ন্যাপড্রাগন ডিভাইসের জন্য উপলব্ধ।</string>
     <string name="str_unavailable_mediatek">এই বিকল্পটি শুধুমাত্র MediaTek ডিভাইসের জন্য উপলব্ধ।</string>
-    <string name="send_logs_title">AZenith লগ পাঠান</string>
+    <string name="send_logs_title">Spacewar Tuner লগ পাঠান</string>
     <string name="str_unknown_soc">অজানা (%1$s)</string>
     <string name="color_preset_vivid">প্রাণবন্ত</string>
     <string name="color_preset_warm">উষ্ণ</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">এই অ্যাপ দ্বারা ব্যবহৃত সমস্ত তৃতীয় পক্ষের লাইব্রেরি</string>
     <string name="str_libraries_used">ওপেন সোর্স লাইব্রেরি</string>
     <string name="str_licenses">লাইসেন্স</string>
-    <string name="str_project_license_desc">AZenith হল বিনামূল্যের এবং ওপেন সোর্স সফ্টওয়্যার, Apache License 2.0-এর অধীনে প্রকাশিত।</string>
+    <string name="str_project_license_desc">Spacewar Tuner হল বিনামূল্যের এবং ওপেন সোর্স সফ্টওয়্যার, Apache License 2.0-এর অধীনে প্রকাশিত।</string>
     <string name="str_update_channel">চ্যানেল আপডেট করুন</string>
     <string name="str_view_full_license">সম্পূর্ণ লাইসেন্স দেখুন</string>
     <string name="str_view_on_github">GitHub এ দেখুন</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">অসম্পূর্ণ (পুনরুদ্ধারকৃত)</string>
     <string name="gamespace_active_profiles">সক্রিয় প্রোফাইল</string>
     <string name="gamespace_all_apps">সকল অ্যাপ</string>
-    <string name="gamespace_boost_desc">AZenith গভর্নর, thermalcore এবং FPSGO শিডিউলিং সহ সরাসরি চালু করুন</string>
-    <string name="gamespace_boost_title">AZenith গেম বুস্ট</string>
-    <string name="gamespace_engine_store">AZenith ইঞ্জিন</string>
-    <string name="launch_azenith_space">AZenith Space চালু করুন</string>
-    <string name="launch_azenith_space_desc">কনসোল-স্টাইল গেম হাব, দ্রুত প্রোফাইল এবং গেমপ্যাড-প্রথম নিয়ন্ত্রণের জন্য AZenith Space চালু করুন।</string>
+    <string name="gamespace_boost_desc">Spacewar Tuner গভর্নর, thermalcore এবং FPSGO শিডিউলিং সহ সরাসরি চালু করুন</string>
+    <string name="gamespace_boost_title">Spacewar Tuner গেম বুস্ট</string>
+    <string name="gamespace_engine_store">Spacewar Tuner ইঞ্জিন</string>
+    <string name="launch_azenith_space">Spacewar Tuner Space চালু করুন</string>
+    <string name="launch_azenith_space_desc">কনসোল-স্টাইল গেম হাব, দ্রুত প্রোফাইল এবং গেমপ্যাড-প্রথম নিয়ন্ত্রণের জন্য Spacewar Tuner Space চালু করুন।</string>
     <string name="gamespace_hint_select">নির্বাচন</string>
     <string name="gamespace_hint_play">খেলুন</string>
     <string name="gamespace_hint_open">খুলুন</string>
@@ -637,11 +637,11 @@
     <string name="gamespace_untuned">নিষ্ক্রিয়</string>
     <string name="gamespace_exit_title">Game Space থেকে বের হবেন?</string>
     <string name="gamespace_exit_desc">Game Space শেল বন্ধ করে AZenith-এ ফিরে যান, অথবা AZenith-ও বন্ধ করুন।</string>
-    <string name="zx_gamespace_name">AZenith Space</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Game Space বন্ধ করুন</string>
     <string name="gamespace_exit_shell_subtitle">সাধারণ অ্যাপ ভিউতে ফিরে যান</string>
-    <string name="gamespace_exit_app">AZenith বন্ধ করুন</string>
-    <string name="gamespace_exit_app_subtitle">AZenith সম্পূর্ণভাবে বন্ধ করুন</string>
+    <string name="gamespace_exit_app">Spacewar Tuner বন্ধ করুন</string>
+    <string name="gamespace_exit_app_subtitle">Spacewar Tuner সম্পূর্ণভাবে বন্ধ করুন</string>
     <string name="gamespace_info_module">মডিউলের অবস্থা</string>
     <string name="gamespace_info_pid">সার্ভিস PID</string>
     <string name="gamespace_info_battery">ব্যাটারি</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">লাইব্রেরি বন্ধ করুন</string>
     <string name="gamespace_library_loading">অ্যাপ লোড হচ্ছে…</string>
     <string name="gamespace_library_no_enabled">এখনো কোনো সক্রিয় অ্যাপ নেই</string>
-    <string name="gamespace_library_no_enabled_desc">এখানে দেখতে যেকোনো অ্যাপের জন্য AZenith পারফরম্যান্স টিউনিং চালু করুন।</string>
+    <string name="gamespace_library_no_enabled_desc">এখানে দেখতে যেকোনো অ্যাপের জন্য Spacewar Tuner পারফরম্যান্স টিউনিং চালু করুন।</string>
     <string name="gamespace_library_clear_filter">সকল অ্যাপ দেখান</string>
     <string name="gamespace_library_browse_all">সকল অ্যাপ ব্রাউজ করুন</string>
     <string name="gamespace_search_hint">Game Space-এ অ্যাপ খুঁজতে টাইপ করুন</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">ট্র্যাক পরিচালনা করুন, অডিও ফাইল (OGG, MP3, FLAC) যোগ করুন বা সক্রিয় মিউজিক পরিবর্তন করুন</string>
     <string name="bgm_add_track">মিউজিক যোগ করুন</string>
     <string name="bgm_reset_playlist">ডিফল্টে রিসেট করুন</string>
-    <string name="bgm_default_track_name">AZenith থিম</string>
+    <string name="bgm_default_track_name">Spacewar Tuner থিম</string>
     <string name="bgm_delete_track">ট্র্যাক সরান</string>
     <string name="bgm_playing">চলছে</string>
     <string name="bgm_stopped">বিরতি</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">আরও জানুন</string>
     <string name="thermalcore_vendor_handoff_title">থার্মাল নিয়ন্ত্রণ হ্যান্ডঅফ</string>
     <string name="thermalcore_vendor_handoff_info">ThermalCore চালু করলে দ্বন্দ্বপূর্ণ OEM থার্মাল ডেমনগুলো নিরাপদে বন্ধ হয় এবং thermal_zone সেন্সর পাঠযোগ্য রেখে থার্মাল জোন নীতি user_space-এ পরিবর্তিত হয়। এটি বন্ধ করলে কার্নেল নীতি পুনরুদ্ধার হয় এবং ভেন্ডর থার্মাল সার্ভিস পুনরায় চালু হয়; OEM থার্মাল প্রোপার্টি স্থগিত হয়ে থাকলে রিবুট করার পরামর্শ দেওয়া হয়।</string>
-    <string name="uninstall_desc">এই ডিভাইস থেকে AZenith মডিউল এবং এর ফাইলগুলো সরান</string>
+    <string name="uninstall_desc">এই ডিভাইস থেকে Spacewar Tuner মডিউল এবং এর ফাইলগুলো সরান</string>
     <string name="pers_corner_rounded">গোলাকার</string>
     <string name="pers_corner_smooth">মসৃণ</string>
     <string name="pers_corner_soft">নরম</string>
@@ -903,7 +903,7 @@
     <string name="gamespace_settings_haptic_desc">ইন্টারেক্টিভ ট্যাপ এবং টগলে হ্যাপটিক ফিডব্যাক</string>
     <string name="gamespace_settings_toast_desc">প্রোফাইল এবং অবস্থা পরিবর্তনে সংক্ষিপ্ত টোস্ট বিজ্ঞপ্তি দেখান</string>
     <string name="gamespace_settings_verbose_log_desc">/data/adb/.config/AZenith-এ বিস্তারিত ডিবাগ ডায়াগনস্টিক লিখুন</string>
-    <string name="gamespace_settings_show_icon_desc">হোম স্ক্রিনে AZenith লঞ্চার আইকন দেখান</string>
+    <string name="gamespace_settings_show_icon_desc">হোম স্ক্রিনে Spacewar Tuner লঞ্চার আইকন দেখান</string>
     <string name="gamespace_restart_failed">পুনরায় চালু করা যায়নি</string>
     <string name="gamespace_saving">সংরক্ষণ হচ্ছে…</string>
     <string name="gamespace_saved">সংরক্ষিত</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">অ্যাপ কনফিগারেশন</string>
     <string name="gamespace_app_configuration_desc">প্রতিটি অ্যাপের জন্য পারফরম্যান্স, ডিসপ্লে এবং রেন্ডারিং ওভাররাইড</string>
     <string name="gamespace_reset_overrides">ওভাররাইড রিসেট করুন</string>
-    <string name="gamespace_azenith_service">AZenith সার্ভিস</string>
+    <string name="gamespace_azenith_service">Spacewar Tuner সার্ভিস</string>
     <string name="gamespace_active_profile_hooks">সক্রিয় প্রোফাইল হুক</string>
     <string name="cd_crosshair_dot">কেন্দ্রের বিন্দু লেয়ার</string>
     <string name="cd_crosshair_cross">ক্রস লাইন লেয়ার</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">কোনো সক্রিয় গেম নেই</string>
     <string name="sidepanel_toast_cannot_float_current_game">বর্তমান গেমটি ভাসমান উইন্ডোতে খোলা যাবে না</string>
     <string name="sidepanel_toast_recording_saved">রেকর্ডিং সংরক্ষিত হয়েছে</string>
-    <string name="sidepanel_toast_daemon_not_running">AZenith ডেমন চলছে না</string>
+    <string name="sidepanel_toast_daemon_not_running">Spacewar Tuner ডেমন চলছে না</string>
     <string name="sidepanel_toast_screenrec_requires_root">স্ক্রিন রেকর্ডের জন্য রুট প্রয়োজন</string>
     <string name="sidepanel_toast_recording_started">রেকর্ডিং শুরু হয়েছে</string>
     <string name="sidepanel_toast_touchrec_requires_root">টাচ রেকর্ডের জন্য রুট অ্যাক্সেস প্রয়োজন</string>
