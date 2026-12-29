@@ -24,3 +24,7 @@ yumi-*.zip
 *.bak
 output/
 *.log
+# Android
+android/build/
+android/.gradle/
+*.jks

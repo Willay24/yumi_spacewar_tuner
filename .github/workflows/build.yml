@@ -116,6 +116,37 @@ jobs:
       - name: Run xtask build
         run: cargo xtask build
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.14.3'
+
+      - name: Build APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+            gradle -p android assembleRelease
+            cp android/build/outputs/apk/release/*.apk output/Spacewar-Tuner.apk
+          elif [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "::error::Release signing secrets are missing"; exit 1
+          else
+            gradle -p android assembleDebug
+            cp android/build/outputs/apk/debug/*.apk output/Spacewar-Tuner-debug.apk
+          fi
+
       # 9. 动态获取 xtask 生成的 zip 文件名
       - name: Get Artifact Name
         id: artifact-name
@@ -138,7 +169,9 @@ jobs:
           # 使用上一步获取的动态名称
           name: ${{ steps.artifact-name.outputs.name }}
           # 精确指定要上传的那一个文件
-          path: ${{ steps.artifact-name.outputs.path }}
+          path: |
+            output/*.zip
+            output/*.apk
 
   # 构建通过后自动发布预发布版（仅 main 分支，PR 不发布）
   prerelease:
@@ -172,7 +205,9 @@ jobs:
           prerelease: true
           make_latest: false
           generate_release_notes: true
-          files: dist/*.zip
+          files: |
+            dist/*.zip
+            dist/*.apk
           fail_on_unmatched_files: true
 
   # 只有版本标签才发布正式版
@@ -218,5 +253,7 @@ jobs:
           prerelease: false
           make_latest: true
           generate_release_notes: true
-          files: dist/*.zip
+          files: |
+            dist/*.zip
+            dist/*.apk
           fail_on_unmatched_files: true
