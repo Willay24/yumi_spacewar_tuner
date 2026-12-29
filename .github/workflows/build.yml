@@ -386,3 +386,10 @@ jobs:
       - name: Compile Flashable Zip
         id: compileZip
         run: bash .github/scripts/compile_zip.sh
+
+      - name: Upload Module Zip
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          path: ${{ steps.compileZip.outputs.zipName }}
+          archive: false
+          if-no-files-found: error
