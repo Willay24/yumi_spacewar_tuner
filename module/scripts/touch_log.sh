@@ -36,8 +36,8 @@ nodes() {
     done
   done
   ls -l /sys/class/ntouch/*/ /sys/class/touch/*/ 2>&1
-  show /sys/class/ntouch/ntouch_dev/touch_mode /sys/class/ntouch/ntouch_dev/game_mode \
-       /sys/class/ntouch/ntouch_dev/palm_sensor
+  show /sys/class/ntouch/ntouch_dev/glove_mode /sys/class/ntouch/ntouch_dev/charger_mode \
+       /sys/class/ntouch/ntouch_dev/edge_mode
 }
 
 report() {
@@ -72,7 +72,7 @@ report() {
     done
   sec "interrupts (before capture)"; grep -iE 'CPU0|fts|focal|touch|goodix|spi' /proc/interrupts
   sec "tuner state"
-  show "$MOD/nothing_touch.conf" "$MOD/nt_scan" "$MOD/current_mode.txt" "$MOD/rules.yaml"
+  show "$MOD/touch_tune.conf" "$MOD/nt_scan" "$MOD/current_mode.txt" "$MOD/rules.yaml"
   tail -n 100 "$MOD/logs/daemon.log" 2>/dev/null
 
   sec "live capture ${SECS}s: lock, tap once, wait, double tap, wait, unlock, swipe"

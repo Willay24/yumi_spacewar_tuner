@@ -1,10 +1,8 @@
 import { reactive } from 'vue'
 import { exec } from '@/kernelsu'
 
-export type Profile = 'default' | 'gaming'
-
-// sens/tol/edge are the Gaming profile's values; Default leaves the panel stock
-export const touch = reactive({ linked: false, scanning: false, message: 'Tap Scan to check your kernel', on: false, sens: 3, tol: 2, edge: 1, profile: 'default' as Profile })
+// glove and charger are 0/1. edge: 0 off, 1 USB on the right, 2 USB on the left
+export const touch = reactive({ linked: false, scanning: false, message: 'Tap Scan to check your kernel', on: false, glove: 0, charger: 0, edge: 0 })
 
 const mock = import.meta.env.DEV || typeof window.ksu === 'undefined'
 
@@ -14,15 +12,13 @@ async function run(args: string): Promise<{ errno: number, stdout: string }> {
 }
 
 function read(out: string) {
-  const [flag, on, sens, tol, edge, profile, live] = out.trim().split(/\s+/)
+  const [flag, on, glove, charger, edge] = out.trim().split(/\s+/)
   touch.linked = flag === 'LINKED'
   if (!touch.linked) return
   touch.message = 'Nothing Touch nodes detected'
   // No saved settings yet means it has never been switched on
   touch.on = on === '1'
-  if (edge !== undefined) Object.assign(touch, { sens: Number(sens), tol: Number(tol), edge: Number(edge) })
-  touch.profile = profile === 'gaming' ? 'gaming' : 'default'
-  if (touch.on && touch.profile === 'gaming' && live === '0') touch.message = 'Gaming profile is not active, switch it on again'
+  if (edge !== undefined) Object.assign(touch, { glove: Number(glove), charger: Number(charger), edge: Number(edge) })
 }
 
 export async function loadTouch() {
@@ -46,7 +42,7 @@ export async function scanTouch() {
 let queue: Promise<unknown> = Promise.resolve()
 
 export function applyTouch(): Promise<boolean> {
-  const args = `apply ${Number(touch.on)} ${touch.sens} ${touch.tol} ${touch.edge} ${touch.profile}`
+  const args = `apply ${Number(touch.on)} ${touch.glove} ${touch.charger} ${touch.edge}`
   const result = queue.then(async () => {
     try {
       const { errno } = await run(args)
