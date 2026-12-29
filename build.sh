@@ -7,4 +7,5 @@ cd "$(dirname "$0")"
 cargo xtask build          # builds webui, daemon and module zip
 gradle -p android clean assembleRelease
 cp android/build/outputs/apk/release/*-release.apk output/Spacewar-Tuner.apk
+zip -j "$(ls -t output/*.zip | head -n 1)" output/Spacewar-Tuner.apk
 ls -lh output/*.zip output/*.apk

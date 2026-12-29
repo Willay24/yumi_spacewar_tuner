@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        web.setOnApplyWindowInsetsListener((v, insets) -> {
+        web.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() { @Override public android.view.WindowInsets onApplyWindowInsets(View v, android.view.WindowInsets insets) {
             float d = getResources().getDisplayMetrics().density;
             int top = Math.round(insets.getSystemWindowInsetTop() / d);
             int bottom = Math.round(insets.getSystemWindowInsetBottom() / d);
@@ -60,10 +60,40 @@ public class MainActivity extends Activity {
             web.evaluateJavascript("document.documentElement.style.setProperty('--safe-area-inset-top','" + top
                     + "px');document.documentElement.style.setProperty('--safe-area-inset-bottom','" + bottom + "px')", null);
             return insets;
-        });
+        } });
 
+        web.setBackgroundColor(Color.TRANSPARENT); // no white flash before the page paints
         setContentView(web);
         web.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    /** System dialog first; once Android stops showing it, open the settings page. */
+    void askNotifications() {
+        String permission = "android.permission.POST_NOTIFICATIONS";
+        boolean asked = getPreferences(MODE_PRIVATE).getBoolean("asked", false);
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(permission) != 0
+                && (!asked || shouldShowRequestPermissionRationale(permission))) {
+            getPreferences(MODE_PRIVATE).edit().putBoolean("asked", true).apply();
+            requestPermissions(new String[]{permission}, 1);
+        } else {
+            startActivity(new Intent("android.settings.APP_NOTIFICATION_SETTINGS")
+                    .putExtra("android.provider.extra.APP_PACKAGE", getPackageName()));
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        refreshPermissions();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshPermissions();
+    }
+
+    private void refreshPermissions() {
+        web.evaluateJavascript("dispatchEvent(new Event('app-permissions'))", null);
     }
 
     private WebResourceResponse serve(String scheme, String host, String path) {

@@ -22,6 +22,7 @@ export const useSchedulerStore = defineStore('scheduler', {
         this.currentMode = mode;
         this.appRules = rules;
         this.isDaemonRunning = running;
+        if (running) window.ksu?.showStatus?.(mode);
       } finally {
         this.loading = false;
       }
@@ -29,6 +30,7 @@ export const useSchedulerStore = defineStore('scheduler', {
     async switchMode(mode: string) {
       await Bridge.setMode(mode);
       this.currentMode = mode;
+      window.ksu?.showStatus?.(mode);
     }
   }
 });

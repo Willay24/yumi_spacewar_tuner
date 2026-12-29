@@ -11,3 +11,4 @@ fi
 
 
 echo "Spacewar-Tuner uninstalled. Please reboot your phone."
+pm uninstall com.willay.spacewartuner >/dev/null 2>&1

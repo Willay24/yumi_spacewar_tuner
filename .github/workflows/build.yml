@@ -147,6 +147,9 @@ jobs:
             cp android/build/outputs/apk/debug/*.apk output/Spacewar-Tuner-debug.apk
           fi
 
+      - name: Bundle APK into module zip
+        run: zip -j "$(ls output/*.zip | head -n 1)" output/*.apk
+
       # 9. 动态获取 xtask 生成的 zip 文件名
       - name: Get Artifact Name
         id: artifact-name

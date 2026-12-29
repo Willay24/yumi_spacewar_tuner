@@ -47,3 +47,9 @@ sh "$SCRIPTS_DIR/oem_fix.sh" boot
 nohup "$DAEMON_PATH" > /dev/null 2>&1 &
 
 # nohup "$DAEMON_PATH" > "$LOG_DIR/boot_error.log" 2>&1 &
+# Status notification; ignored if the app is not installed
+sleep 5
+if pidof yumi >/dev/null; then
+  am broadcast --user 0 --include-stopped-packages -n com.willay.spacewartuner/.StatusReceiver \
+    --es mode "$(cat "$MODDIR/current_mode.txt" 2>/dev/null)" >/dev/null 2>&1
+fi

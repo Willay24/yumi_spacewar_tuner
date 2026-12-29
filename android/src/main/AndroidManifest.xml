@@ -1,7 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Needed to list apps in the App Rules tab -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-    <application android:label="Spacewar Tuner" android:icon="@drawable/ic_launcher"
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:label="Spacewar Tuner" android:icon="@mipmap/ic_launcher"
         android:allowBackup="false" android:theme="@style/App">
         <activity android:name=".MainActivity" android:exported="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
@@ -10,5 +11,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- DUMP: only root and shell can send this -->
+        <receiver android:name=".StatusReceiver" android:exported="true"
+            android:permission="android.permission.DUMP" />
     </application>
 </manifest>

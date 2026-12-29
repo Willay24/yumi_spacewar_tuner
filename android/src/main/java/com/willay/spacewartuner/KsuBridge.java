@@ -79,6 +79,19 @@ final class KsuBridge {
     @JavascriptInterface public void fullScreen(boolean on) { }
     @JavascriptInterface public void exit() { activity.runOnUiThread(new Runnable() { public void run() { activity.finish(); } }); }
 
+    // App-only extras; the WebUI checks they exist before calling
+    @JavascriptInterface
+    public boolean notificationsGranted() {
+        return activity.getSystemService(android.app.NotificationManager.class).areNotificationsEnabled();
+    }
+
+    @JavascriptInterface
+    public void requestNotifications() {
+        activity.runOnUiThread(new Runnable() { public void run() { ((MainActivity) activity).askNotifications(); } });
+    }
+
+    @JavascriptInterface public void showStatus(String mode) { Status.show(activity, mode); }
+
     void close() {
         worker.shutdownNow();
         // not synchronized with a running command on purpose: never block the UI thread

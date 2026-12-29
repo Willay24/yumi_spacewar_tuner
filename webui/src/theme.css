@@ -53,3 +53,8 @@ button:disabled { cursor: default; }
 .thin::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--md-primary) var(--p), var(--md-secondary-container) var(--p)); }
 .thin::-webkit-slider-thumb { appearance: none; width: 4px; height: 20px; margin-top: -8px; border-radius: 2px; background: var(--md-primary); box-shadow: 0 0 0 4px var(--md-surface-container, transparent); }
 .thin:disabled { opacity: .38; }
+
+.page-enter-active, .page-leave-active { transition: opacity .18s ease, transform .18s ease; }
+.page-enter-from { opacity: 0; transform: translateY(12px); }
+.page-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .page-enter-active, .page-leave-active { transition: none; } }
