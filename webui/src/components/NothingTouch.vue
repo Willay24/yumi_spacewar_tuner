@@ -1,38 +1,29 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { touch, loadTouch, scanTouch, applyTouch, type Profile } from '@/utils/touch'
+import { onMounted } from 'vue'
+import { touch, loadTouch, scanTouch, applyTouch } from '@/utils/touch'
 import Icon from '@/components/md/Icon.vue'
 import Switch from '@/components/md/Switch.vue'
 
-const sliders = [
-  { key: 'sens', name: 'Sensitivity', max: 4 },
-  { key: 'tol', name: 'Touch tolerance', max: 4 },
-  { key: 'edge', name: 'Edge filter', max: 3 }
+const switches = [
+  { key: 'glove', name: 'Glove mode', sub: 'Higher sensitivity for gloved fingers' },
+  { key: 'charger', name: 'Force charger noise filter', sub: 'The kernel already enables it while charging' }
 ] as const
-type Key = typeof sliders[number]['key']
+const choices = [
+  { key: 'edge', name: 'Edge rejection', sub: 'For landscape grip. The system may change this on rotation', extra: false, items: [['Off', 0], ['USB right', 1], ['USB left', 2]] },
+  { key: 'deadzone', name: 'Side mistouch guard', sub: 'Ignores touches that start at the left or right edge', extra: true, items: [['Off', 0], ['Low', 15], ['Medium', 30], ['High', 50]] },
+  { key: 'slop', name: 'Tap stabiliser', sub: 'Holds small finger wobble. Not used in game mode', extra: true, items: [['Off', 0], ['Low', 6], ['Medium', 12], ['High', 20]] },
+  { key: 'retap', name: 'Ghost tap filter', sub: 'Drops an instant second tap on the same spot', extra: true, items: [['Off', 0], ['25 ms', 25], ['40 ms', 40], ['60 ms', 60]] }
+] as const
+type Key = typeof switches[number]['key'] | typeof choices[number]['key'] | 'game'
 
-const profiles: { key: Profile, name: string }[] = [
-  { key: 'default', name: 'Default' },
-  { key: 'gaming', name: 'Gaming' }
-]
-// The panel only takes tuning values in game mode
-const tunable = computed(() => touch.linked && touch.on && touch.profile === 'gaming')
-
-const pick = async (key: Profile) => {
-  const before = touch.profile
-  if (key === before) return
-  touch.profile = key
-  if (!await applyTouch()) touch.profile = before
-}
-
-// Put the switch (and the glyph) back if the kernel write fails
-const toggle = async (v: boolean) => {
+async function toggle(v: boolean) {
   touch.on = v
   if (!await applyTouch()) touch.on = !v
 }
-const step = (key: Key, by: number, max: number) => {
-  touch[key] = Math.min(max, Math.max(0, touch[key] + by))
-  applyTouch()
+async function set(key: Key, v: number) {
+  const before = touch[key]
+  touch[key] = v
+  if (!await applyTouch()) touch[key] = before
 }
 
 onMounted(loadTouch)
@@ -56,24 +47,23 @@ onMounted(loadTouch)
         <span class="grow"><span class="title">Enable Nothing Touch</span><span class="sub">{{ touch.on ? 'On' : 'Off' }}</span></span>
         <Switch :model-value="touch.on" label="Enable Nothing Touch" :disabled="!touch.linked" @update:model-value="toggle" />
       </div>
-      <div v-for="s in sliders" :key="s.key" class="row control">
-        <div class="bhead">
-          <span><span class="title">{{ s.name }}</span><span class="sub">Level {{ touch[s.key] }} of {{ s.max }}</span></span>
+      <div v-for="s in switches" :key="s.key" class="row">
+        <span class="grow"><span class="title">{{ s.name }}</span><span class="sub">{{ s.sub }}</span></span>
+        <Switch :model-value="touch[s.key] === 1" :label="s.name" :disabled="!touch.linked || !touch.on" @update:model-value="(v: boolean) => set(s.key, Number(v))" />
+      </div>
+      <div v-if="touch.extras" class="row">
+        <span class="grow"><span class="title">Game response</span><span class="sub">Lower latency while dragging. Uses more battery</span></span>
+        <Switch :model-value="touch.game === 1" label="Game response" :disabled="!touch.linked || !touch.on" @update:model-value="(v: boolean) => set('game', Number(v))" />
+      </div>
+      <template v-for="c in choices" :key="c.key">
+        <div v-if="!c.extra || touch.extras" class="row control">
+          <div class="head"><span class="title">{{ c.name }}</span><span class="sub">{{ c.sub }}</span></div>
           <div class="buttons">
-            <button type="button" class="btn outlined" :disabled="!tunable || touch[s.key] <= 0" :aria-label="'Lower ' + s.name" @click="step(s.key, -1, s.max)"><Icon name="remove" :size="18" />Lower</button>
-            <button type="button" class="btn outlined" :disabled="!tunable || touch[s.key] >= s.max" :aria-label="'Raise ' + s.name" @click="step(s.key, 1, s.max)"><Icon name="add" :size="18" />Higher</button>
+            <button v-for="[label, value] in c.items" :key="value" type="button" class="btn outlined" :class="{ filled: touch[c.key] === value }"
+              :disabled="!touch.linked || !touch.on" :aria-pressed="touch[c.key] === value" @click="set(c.key, value)">{{ label }}</button>
           </div>
         </div>
-        <input v-model.number="touch[s.key]" class="thin" type="range" min="0" :max="s.max" step="1" :aria-label="s.name"
-          :disabled="!tunable" :style="{ '--p': (touch[s.key] / s.max) * 100 + '%' }" @change="applyTouch">
-      </div>
-      <div class="row control">
-        <div class="head"><span class="title">Touch Profile</span><span class="sub">{{ touch.profile === 'gaming' ? 'Game mode with the levels above' : 'Panel defaults. Pick Gaming to adjust the levels above' }}</span></div>
-        <div class="buttons">
-          <button v-for="p in profiles" :key="p.key" type="button" class="btn outlined" :class="{ filled: touch.profile === p.key }"
-            :disabled="!touch.linked || !touch.on" :aria-pressed="touch.profile === p.key" @click="pick(p.key)">{{ p.name }}</button>
-        </div>
-      </div>
+      </template>
     </div>
   </section>
 </template>
@@ -85,7 +75,7 @@ onMounted(loadTouch)
 .quick span { font-size: 12px; color: var(--md-on-surface-variant); }
 .quick > .md-icon { color: var(--md-primary); }
 .control { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 16px; }
-.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.buttons { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
 .outlined.filled { border-color: var(--md-primary); }
 .locked { opacity: .42; filter: grayscale(1); }
 .group { transition: opacity .5s, filter .5s; }
