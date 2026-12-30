@@ -158,8 +158,13 @@ fn apply_gpu_core_clock(min_bound: GpuBound, max_bound: GpuBound) {
         return;
     };
 
-    write_lock(&min_freq.to_string(), &format!("{}/min_freq", GPU_PATH));
+    // The kernel rejects min > max and max < min, so drop the floor to the
+    // lowest step first, move the ceiling, then set the requested floor.
+    if let Some(&lowest) = freqs.first() {
+        write_lock(&lowest.to_string(), &format!("{}/min_freq", GPU_PATH));
+    }
     write_lock(&max_freq.to_string(), &format!("{}/max_freq", GPU_PATH));
+    write_lock(&min_freq.to_string(), &format!("{}/min_freq", GPU_PATH));
 }
 
 pub fn snapdragon_balance() {
