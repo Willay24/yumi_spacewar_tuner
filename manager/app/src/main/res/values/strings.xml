@@ -1592,4 +1592,27 @@
     <string name="sidepanel_tile_cleanup">Cleanup</string>
     <string name="sidepanel_tile_no_calls">No Calls</string>
     <string name="sidepanel_tile_lock_bright">Lock Bright</string>
+    <string name="batmon_title">Battery monitor</string>
+    <string name="batmon_desc">Drain rates, deep sleep and live power</string>
+    <string name="batmon_running">Recording battery statistics</string>
+    <string name="batmon_since_charge">Since charge</string>
+    <string name="batmon_24h">24 hours</string>
+    <string name="batmon_7d">7 days</string>
+    <string name="batmon_screen_on">Screen on</string>
+    <string name="batmon_screen_off">Screen off</string>
+    <string name="batmon_deep_sleep">Deep sleep</string>
+    <string name="batmon_consumed">Battery consumed</string>
+    <string name="batmon_active_drain">Active drain</string>
+    <string name="batmon_idle_drain">Idle drain</string>
+    <string name="batmon_service">Battery monitor service</string>
+    <string name="batmon_full_only">Count only from a full charge</string>
+    <string name="batmon_reset">Reset stats</string>
+    <string name="batmon_active_ma">Screen-on average</string>
+    <string name="batmon_idle_ma">Screen-off average</string>
+    <string name="batmon_time_left">Screen-on time left (est.)</string>
+    <string name="batmon_health">Battery health</string>
+    <string name="batmon_cycles">Charge cycles</string>
+    <string name="batmon_full">Full capacity</string>
+    <string name="batmon_design">Design capacity</string>
+    <string name="batmon_resistance">Internal resistance (raw)</string>
 </resources>
