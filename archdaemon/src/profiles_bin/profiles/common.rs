@@ -61,7 +61,7 @@ pub fn apply_cpu_freq(mode: CpuFreqMode) {
     }
 }
 
-/// Block I/O queue settings (only performance & balanced tune this).
+/// Block I/O queue settings.
 #[derive(Clone, Copy)]
 pub struct BlockIoTweaks {
     pub read_ahead_kb: &'static str,
