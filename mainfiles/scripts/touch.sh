@@ -1,8 +1,10 @@
 #!/system/bin/sh
-# Nothing Touch control. Usage: touch.sh state|scan|apply ON GLOVE CHARGER EDGE|boot
+# Nothing Touch control. Usage: touch.sh state|scan|apply ON GLOVE CHARGER EDGE GAME DEADZONE SLOP RETAP|boot|profile 0|1
 MOD=${0%/*}/..
 NT=/sys/class/ntouch/ntouch_dev
 CONF=$MOD/touch_tune.conf
+# Present while the performance profile runs; /dev is cleared on reboot
+PERF=/dev/.spacewar_nt_perf
 
 supported() {
   for n in glove_mode charger_mode edge_mode; do
@@ -24,7 +26,9 @@ tune() {
   set_node glove_mode "${1:-0}" && set_node charger_mode "${2:-0}" &&
     set_node edge_mode "${3:-0}" || return 1
   extras || return 0
-  set_node game_mode "${4:-0}" && set_node edge_deadzone "${5:-0}" &&
+  game=${4:-0}
+  [ $# -gt 0 ] && [ -f "$PERF" ] && game=1
+  set_node game_mode "$game" && set_node edge_deadzone "${5:-0}" &&
     set_node tap_slop "${6:-0}" && set_node retap_ms "${7:-0}"
 }
 
@@ -39,6 +43,15 @@ case $1 in
     fi
     echo "$@" > "$CONF"
     exit 0 ;;
+  profile)
+    # AZenith profile hook: only game_mode follows the profile, so edge_mode
+    # written by the system on rotation is left alone
+    if [ "$2" = 1 ]; then : > "$PERF"; else rm -f "$PERF"; fi
+    linked && extras && read -r on g c e game rest < "$CONF" 2>/dev/null &&
+      [ "$on" = 1 ] || exit 0
+    [ -f "$PERF" ] && game=1
+    set_node game_mode "${game:-0}"
+    exit ;;
   boot)
     linked && read -r on g c e game dz slop retap < "$CONF" 2>/dev/null &&
       [ "$on" = 1 ] && tune "$g" "$c" "$e" "$game" "$dz" "$slop" "$retap"

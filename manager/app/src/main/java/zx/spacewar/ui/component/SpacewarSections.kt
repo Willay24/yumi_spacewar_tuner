@@ -208,7 +208,7 @@ private fun NothingTouchSection(rooted: Boolean) {
             GroupRow(first = true) { SwitchLine("Enable Nothing Touch", if (v[0] == 1) "On" else "Off", v[0] == 1, usable, Icons.Rounded.TouchApp) { set(0, if (it) 1 else 0) } }
             GroupRow { SwitchLine("Glove mode", "Higher sensitivity for gloved fingers", v[1] == 1, live) { set(1, if (it) 1 else 0) } }
             GroupRow { SwitchLine("Force charger noise filter", "The kernel already enables it while charging", v[2] == 1, live) { set(2, if (it) 1 else 0) } }
-            if (Touch.extras) GroupRow { SwitchLine("Game response", "Lower latency while dragging. Uses more battery", v[4] == 1, live) { set(4, if (it) 1 else 0) } }
+            if (Touch.extras) GroupRow { SwitchLine("Game response", "Always on. When off, only the performance profile uses it", v[4] == 1, live) { set(4, if (it) 1 else 0) } }
             GroupRow(last = !open || !usable, onClick = if (usable) ({ open = !open }) else null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Labels(if (open) "Show less" else "Show more", if (Touch.extras) "Touch filters and edge rejection" else "Edge rejection", Modifier.weight(1f))

@@ -251,11 +251,18 @@ pub fn apply_common_tweaks(tweaks: &CommonTweaks) {
     }
 }
 
-/// Oppo/Oplus/Realme touch panel latency knobs (step 6.5).
+/// Touch panel tuning (step 6.5): Nothing Touch, then Oppo/Oplus/Realme knobs.
 ///
 /// `gaming = true` lowers the touch latency limits and enables the game switch;
 /// `false` restores the stock behaviour when the profile is left.
 pub fn apply_touchpanel(gaming: bool) {
+    // touch.sh stays the only writer of the Nothing Touch nodes
+    let script = "/data/adb/modules/Spacewar/scripts/touch.sh";
+    if Path::new(script).exists() {
+        let state = if gaming { "1" } else { "0" };
+        crate::shell::run_tool("sh", &[script, "profile", state]);
+    }
+
     let path = "/proc/touchpanel";
     if !Path::new(path).exists() {
         return;
