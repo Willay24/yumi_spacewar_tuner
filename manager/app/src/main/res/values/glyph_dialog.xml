@@ -1,0 +1,6 @@
+<resources>
+    <!-- Translucent window, required for background blur -->
+    <style name="GlyphDialog" parent="@android:style/Theme.DeviceDefault.Dialog.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+    </style>
+</resources>
