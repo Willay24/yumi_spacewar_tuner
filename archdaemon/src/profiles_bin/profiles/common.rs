@@ -98,7 +98,7 @@ pub struct CommonTweaks {
     pub lock_sched_groups: bool,
     /// Restrict `/dev/cpuset/{background,system-background}/cpus` to the
     /// LITTLE cluster (`policy0/related_cpus`) when `true` (performance & eco),
-    /// or restore them to all present CPUs when `false` (balanced).
+    /// or restore the boot-time masks when `false` (balanced).
     pub restrict_bg_cpuset: bool,
     /// `/sys/module/battery_saver/parameters/enabled`, numeric form (`0`/`1`)
     pub battery_saver: &'static str,
@@ -178,9 +178,8 @@ pub fn apply_common_tweaks(tweaks: &CommonTweaks) {
     // cpuset cluster masking (adopted from Uperf): isolate background and
     // system-background tasks to the LITTLE cluster in Performance (so they do
     // not steal big/prime core cycles mid-game) and Eco (so they do not wake
-    // high-power clusters), and restore full masks in Balanced.
+    // high-power clusters), and restore the boot-time masks in Balanced.
     let (all_cpus, little_cpus) = resolve_cpuset_masks();
-    let bg_cpus = if tweaks.restrict_bg_cpuset { &little_cpus } else { &all_cpus };
     for group in &["top-app", "foreground"] {
         let path = format!("/dev/cpuset/{}/cpus", group);
         if Path::new(&path).exists() {
@@ -191,14 +190,15 @@ pub fn apply_common_tweaks(tweaks: &CommonTweaks) {
             }
         }
     }
-    for group in &["background", "system-background"] {
+    for group in BG_CPUSETS {
         let path = format!("/dev/cpuset/{}/cpus", group);
-        if Path::new(&path).exists() {
-            if tweaks.restrict_bg_cpuset {
-                write_lock(bg_cpus, &path);
-            } else {
-                write_unlock(bg_cpus, &path);
-            }
+        if !Path::new(&path).exists() {
+            continue;
+        }
+        if tweaks.restrict_bg_cpuset {
+            write_lock(&little_cpus, &path);
+        } else if let Ok(stock) = fs::read_to_string(stock_cpuset_path(group)) {
+            write_unlock(stock.trim(), &path);
         }
     }
 
@@ -292,6 +292,29 @@ pub fn apply_drop_caches(value: Option<&str>) {
 pub fn clear_background_apps_if_enabled() {
     if get_clearapps() {
         clear_background_apps();
+    }
+}
+
+const BG_CPUSETS: [&str; 2] = ["background", "system-background"];
+
+/// Kept in `/dev` (tmpfs), so a reboot discards it.
+fn stock_cpuset_path(group: &str) -> String {
+    format!("/dev/.spacewar_cpuset_{}", group)
+}
+
+/// Record Android's background cpusets before any profile changes them. An
+/// existing copy wins, so a daemon restart cannot save an already restricted mask.
+pub fn save_stock_cpusets() {
+    for group in BG_CPUSETS {
+        let saved = stock_cpuset_path(group);
+        if Path::new(&saved).exists() {
+            continue;
+        }
+        if let Ok(mask) = fs::read_to_string(format!("/dev/cpuset/{}/cpus", group)) {
+            if !mask.trim().is_empty() {
+                let _ = fs::write(&saved, mask.trim());
+            }
+        }
     }
 }
 
