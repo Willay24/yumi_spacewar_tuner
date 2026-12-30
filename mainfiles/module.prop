@@ -5,3 +5,4 @@ versionCode=
 author=Willay
 description=A simple Spacewar Kernel Tuner, fork of Azenith
 banner=module.banner.jpg
+updateJson=https://raw.githubusercontent.com/Willay24/yumi_spacewar_tuner/spacewar/update.json
