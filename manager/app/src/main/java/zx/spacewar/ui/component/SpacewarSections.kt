@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.Role
 
 import android.net.Uri
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -94,7 +95,7 @@ private object Touch {
 
 private val lock = Mutex() // one hardware write at a time, in tap order
 
-private suspend fun script(name: String, args: String): Pair<Boolean, List<String>> = lock.withLock {
+internal suspend fun script(name: String, args: String): Pair<Boolean, List<String>> = lock.withLock {
     withContext(Dispatchers.IO) {
         val r = Shell.cmd("sh /data/adb/modules/Spacewar/scripts/$name.sh $args").exec()
         r.isSuccess to r.out.joinToString(" ").trim().split(Regex("\\s+"))
@@ -245,13 +246,16 @@ private fun GlyphSection(rooted: Boolean) {
             if (dot) script("glyph_torch", "red 1 ${args.substringBefore(' ')}")
         }
     }
-    LaunchedEffect(rooted) {
-        if (!rooted) return@LaunchedEffect
+    LifecycleResumeEffect(rooted) {
+        val job = scope.launch {
+        if (!rooted) return@launch
         val s = script("glyph_torch", "state").second
         ready = s.size >= 5 && s[0] == "READY"
         if (ready) {
             on = s[1] == "1"; level = s[2].toIntOrNull() ?: 50; fill = s[3].toIntOrNull() ?: 100; red = s[4] == "1"
         }
+        }
+        onPauseOrDispose { job.cancel() }
     }
 
     Column {
