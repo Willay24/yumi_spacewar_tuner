@@ -227,6 +227,16 @@ impl ThermalFusion {
         Some((temp_mc, zone_name))
     }
 
+    /// Board (skin) NTC in deci-C. On Spacewar this is `quiet-therm-usr`, the
+    /// sensor the vendor thermal-engine throttles on.
+    pub fn read_skin_deg10(&mut self) -> Option<i32> {
+        self.zones
+            .iter_mut()
+            .find(|z| z.zone_type == "quiet-therm-usr")
+            .and_then(|z| z.read_temp())
+            .map(|mc| mc / 100)
+    }
+
     pub fn get_max_cpu_temp(&mut self) -> Option<i32> {
         self.get_max_cpu_temp_bounded(None).map(|(t, _)| t)
     }

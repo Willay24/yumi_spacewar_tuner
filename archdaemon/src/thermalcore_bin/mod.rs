@@ -26,6 +26,7 @@ pub mod monitor;
 pub mod offline;
 pub mod policy_manager;
 pub mod prediction;
+pub mod qcom_cpucap;
 pub mod state;
 pub mod thermal_zones;
 pub mod utils;
