@@ -21,7 +21,8 @@
 #-renamesourcefileattribute SourceFile
 
 -keep class org.lsposed.hiddenapibypass.** { *; }
--keep class zx.spacewar.ui.gamespace.ZXFloatingAppRootService { *; }
+-keep class zx.spacewar.ui.gamespace.ZXFloatingAppRootService** { *; }
+-keep class zx.spacewar.ui.gamespace.ZXFloatingDisplayMain { *; }
 
 # Strip verbose and debug log calls in release builds to shrink DEX and strings.
 -assumenosideeffects class android.util.Log {
