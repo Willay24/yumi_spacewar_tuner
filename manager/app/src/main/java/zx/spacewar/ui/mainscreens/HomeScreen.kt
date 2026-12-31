@@ -244,7 +244,7 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
                     StartupStage.WaitingForRoot -> stringResource(R.string.status_waiting_for_root)
                     StartupStage.RootGranted -> stringResource(R.string.ipc_connected)
                     StartupStage.FetchingModule -> stringResource(R.string.status_fetching)
-                    StartupStage.RootUnavailable -> stringResource(R.string.status_root_unavailable)
+                    StartupStage.RootUnavailable -> stringResource(R.string.status_daemon_unavailable)
                     StartupStage.Ready ->
                         if (!uiState.moduleInstalled) stringResource(R.string.module_not_installed)
                         else stringResource(uiState.serviceStatusRes)
