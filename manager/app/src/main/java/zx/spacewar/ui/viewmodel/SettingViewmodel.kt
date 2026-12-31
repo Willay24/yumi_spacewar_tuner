@@ -122,7 +122,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch(Dispatchers.IO) {
             val flag = if (enabled) "-sn" else "-hn"
             ConfigUtils.setBool("profile_notifications", enabled)
-            Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service $flag").submit()            
+            if (!SpacewarIpcClient.setProfileNotifications(enabled)) {
+                Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service $flag").submit()
+            }
         }
     }
     
