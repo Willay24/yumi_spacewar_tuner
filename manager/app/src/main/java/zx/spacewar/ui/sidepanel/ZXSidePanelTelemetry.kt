@@ -72,6 +72,7 @@ internal class ZXRealTelemetryCollector {
     fun unlockSysfsOnceWithRoot(pkgName: String) {
         if (sysfsPermissionsUnlocked) return
         sysfsPermissionsUnlocked = true
+        if (SpacewarIpcClient.ensureManagerPermissions()) return
         runCatching {
             // One-time chmod & appops grant when service starts with root so all subsequent reads use direct APIs/File IO
             Shell.cmd(
@@ -101,6 +102,7 @@ internal class ZXRealTelemetryCollector {
             }
         } catch (_: Exception) {
         }
+        SpacewarIpcClient.readSysfsFile(path)?.let { return it }
         if (allowSuFallback) {
             try {
                 val suFile = SuFile(path)
@@ -123,6 +125,7 @@ internal class ZXRealTelemetryCollector {
 
     private fun readFirstLineDirectOrSu(path: String, allowSuFallback: Boolean): String? {
         readFirstLineDirect(File(path))?.let { return it }
+        SpacewarIpcClient.readSysfsFile(path)?.lineSequence()?.firstOrNull()?.let { return it }
         if (allowSuFallback) {
             try {
                 val suFile = SuFile(path)
