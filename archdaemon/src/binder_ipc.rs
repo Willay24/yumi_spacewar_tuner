@@ -1766,9 +1766,9 @@ fn handle_rpc_delete_macro_file(path: &str) -> bool {
     }
 }
 
-const THERMAL_DECISION_LOG_PATH: &str = "/data/adb/.config/Spacewar/thermalcore/thermal-decisions.jsonl";
-const THERMAL_LEARNING_DAT_PATH: &str = "/data/adb/.config/Spacewar/thermalcore/learning.dat";
-const THERMAL_BANDIT_DAT_PATH: &str = "/data/adb/.config/Spacewar/thermalcore/bandit.dat";
+const THERMAL_DECISION_LOG_PATH: &str = "/data/adb/.config/Spacewar/debug/thermal-decisions.jsonl";
+const THERMAL_LEARNING_DAT_PATH: &str = "/data/adb/.config/Spacewar/debug/learning.dat";
+const THERMAL_BANDIT_DAT_PATH: &str = "/data/adb/.config/Spacewar/debug/bandit.dat";
 const FRAMERATEDATA_DIR: &str = "/data/adb/.config/Spacewar/frameratedata";
 
 fn self_exe_path() -> std::path::PathBuf {
