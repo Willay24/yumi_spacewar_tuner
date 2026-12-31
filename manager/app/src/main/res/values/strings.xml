@@ -1621,4 +1621,6 @@
     <string name="batmon_full">Full capacity</string>
     <string name="batmon_design">Design capacity</string>
     <string name="batmon_resistance">Internal resistance (raw)</string>
+    <string name="status_connecting_daemon">Connecting to daemon...</string>
+    <string name="status_daemon_unavailable">Daemon is unavailable</string>
 </resources>
