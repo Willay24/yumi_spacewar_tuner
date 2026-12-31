@@ -19,6 +19,13 @@ extras() {
 # Unlocked only after a successful Scan on the running kernel
 linked() { supported && [ "$(cat "$MOD/nt_scan" 2>/dev/null)" = "$(uname -r)" ]; }
 
+# One run at a time: the app and the daemon both call this script.
+# 9>&9 hands the descriptor to flock, which Android's mksh otherwise closes.
+case $1 in
+  apply|profile|boot)
+    exec 9>"$MOD/.touch.lock" && flock -x 9 9>&9 || exit 1 ;;
+esac
+
 # set_node NAME VALUE: write, then read back what the driver accepted
 set_node() { echo "$2" > "$NT/$1" && [ "$(cat "$NT/$1")" = "$2" ]; }
 # tune GLOVE CHARGER EDGE GAME DEADZONE SLOP RETAP
@@ -26,9 +33,10 @@ tune() {
   set_node glove_mode "${1:-0}" && set_node charger_mode "${2:-0}" &&
     set_node edge_mode "${3:-0}" || return 1
   extras || return 0
-  game=${4:-0}
-  [ $# -gt 0 ] && [ -f "$PERF" ] && game=1
-  set_node game_mode "$game" && set_node edge_deadzone "${5:-0}" &&
+  game=${4:-0} dz=${5:-0}
+  # in games: low latency, and no side guard over on-screen buttons
+  [ $# -gt 0 ] && [ -f "$PERF" ] && game=1 dz=0
+  set_node game_mode "$game" && set_node edge_deadzone "$dz" &&
     set_node tap_slop "${6:-0}" && set_node retap_ms "${7:-0}"
 }
 
@@ -44,13 +52,13 @@ case $1 in
     echo "$@" > "$CONF"
     exit 0 ;;
   profile)
-    # AZenith profile hook: only game_mode follows the profile, so edge_mode
-    # written by the system on rotation is left alone
+    # AZenith profile hook: game_mode and edge_deadzone follow the profile.
+    # edge_mode is left alone, the system may write it on rotation
     if [ "$2" = 1 ]; then : > "$PERF"; else rm -f "$PERF"; fi
-    linked && extras && read -r on g c e game rest < "$CONF" 2>/dev/null &&
+    linked && extras && read -r on g c e game dz rest < "$CONF" 2>/dev/null &&
       [ "$on" = 1 ] || exit 0
-    [ -f "$PERF" ] && game=1
-    set_node game_mode "${game:-0}"
+    [ -f "$PERF" ] && game=1 dz=0
+    set_node game_mode "${game:-0}" && set_node edge_deadzone "${dz:-0}"
     exit ;;
   boot)
     linked && read -r on g c e game dz slop retap < "$CONF" 2>/dev/null &&

@@ -218,7 +218,7 @@ private fun NothingTouchSection(rooted: Boolean) {
             AnimatedVisibility(open && usable) {
                 Column(Modifier.clip(RoundedCornerShape(4.dp, 4.dp, 20.dp, 20.dp)), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     if (Touch.extras) {
-                        choice("Side mistouch guard", "Ignores touches that start at the left or right edge", 5, listOf("Off" to 0, "Low" to 15, "Medium" to 30, "High" to 50))
+                        choice("Side mistouch guard", "Ignores touches from the left or right edge. Off in the performance profile", 5, listOf("Off" to 0, "Low" to 15, "Medium" to 30, "High" to 50))
                         choice("Tap stabiliser", "Holds small finger wobble. Not used in game mode", 6, listOf("Off" to 0, "Low" to 6, "Medium" to 12, "High" to 20))
                         choice("Ghost tap filter", "Drops an instant second tap on the same spot", 7, listOf("Off" to 0, "25 ms" to 25, "40 ms" to 40, "60 ms" to 60))
                     }
