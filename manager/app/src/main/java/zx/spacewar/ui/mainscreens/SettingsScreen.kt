@@ -69,6 +69,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.topjohnwu.superuser.Shell
+import zx.spacewar.ipc.SpacewarIpcClient
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import java.io.File
 import java.text.SimpleDateFormat
@@ -168,7 +169,11 @@ fun SettingsScreen(
     val loadingDialog = rememberLoadingDialog()
     val uninstallDialog = rememberConfirmDialog(
         onConfirm = {
-            Shell.cmd("sh /data/adb/modules/Spacewar/uninstall.sh").submit()
+            coroutineScope.launch(Dispatchers.IO) {
+                if (!SpacewarIpcClient.uninstallModule()) {
+                    Shell.cmd("sh /data/adb/modules/Spacewar/uninstall.sh").submit()
+                }
+            }
         },
         onDismiss = {}
     )
@@ -461,10 +466,12 @@ fun SettingsScreen(
                                                 onClick = {
                                                     if (!isRestarting) {
                                                         isRestarting = true
-                                                        Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --rerun").submit { result ->
-                                                            coroutineScope.launch {
+                                                        coroutineScope.launch(Dispatchers.IO) {
+                                                            val ok = SpacewarIpcClient.rerunDaemon() ||
+                                                                Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --rerun").exec().isSuccess
+                                                            withContext(Dispatchers.Main) {
                                                                 isRestarting = false
-                                                                if (result.isSuccess) {
+                                                                if (ok) {
                                                                     snackbarHostState.showSnackbar(restartToastText)
                                                                 }
                                                             }
