@@ -70,7 +70,7 @@ pub fn performance_profile() {
             "schedutil",
         )
     } else {
-        first_or(&[&c.custom_performance_cpu_gov], "performance")
+        first_or(&[&c.custom_performance_cpu_gov], "schedutil")
     };
     let io_scheduler = first_or(
         &[

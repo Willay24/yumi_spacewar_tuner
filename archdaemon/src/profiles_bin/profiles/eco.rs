@@ -59,7 +59,7 @@ pub fn eco_mode() {
 
     // 2. Resolve governor CPU / I/O scheduler / Mali GPU
     let c = cfg();
-    let cpu_gov = first_or(&[&c.custom_powersave_cpu_gov], "powersave");
+    let cpu_gov = first_or(&[&c.custom_powersave_cpu_gov], "schedutil");
     let io_scheduler = first_or(&[&c.custom_powersave_io], "none");
     let mali_gov = first_non_empty(&[
         &c.custom_powersave_mali_gov,
