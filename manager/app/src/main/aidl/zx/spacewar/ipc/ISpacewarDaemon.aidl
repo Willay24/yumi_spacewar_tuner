@@ -17,6 +17,7 @@
 package zx.spacewar.ipc;
 
 import zx.spacewar.ipc.ISpacewarCallback;
+import zx.spacewar.ipc.ISpacewarLineCallback;
 
 /**
  * Binder interface served by `archdaemon` (`spacewar.daemon`).
@@ -86,4 +87,13 @@ interface ISpacewarDaemon {
     String readFpsSessionFile(String fileBase, boolean isCsv);
     boolean deleteFpsSession(String fileBase);
     String installUpdateApk();
+
+    // Phase 3B diagnostics, wallpaper, bypass streaming, and sysfs read RPCs (TX +57..+63)
+    boolean collectLogs(String targetPath, String deviceName, String chipsetName, String appVersion, boolean saveToDownloads);
+    String getWallpaperSignature(String candidatesNewline);
+    boolean copyWallpaperToCache(String sourcePath, String destPath);
+    String runBypassRestore();
+    String listBypassPaths();
+    boolean runBypassCheck(String flagArg, String nodeArg, ISpacewarLineCallback cb);
+    String readSysfsFile(String path);
 }
