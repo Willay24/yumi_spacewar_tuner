@@ -1,57 +1,33 @@
-name: Upstream sync
+# Read-only check: nothing is committed, pushed or opened.
+# A red run means upstream has new commits; merge them on your own machine with
+#   bash .github/upstream/sync.sh
+name: Upstream check
 
 on:
   schedule:
     - cron: "0 3 * * 1" # Mondays 03:00 UTC
   workflow_dispatch:
 
-concurrency:
-  group: upstream-sync
-
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+  contents: read
 
 jobs:
-  sync:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6.0.2
         with:
-          ref: spacewar
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Merge upstream and open a pull request
+      - name: Look for new upstream commits
         env:
-          GH_TOKEN: ${{ github.token }}
           REPORT: ${{ runner.temp }}/report.md
-          GIT_AUTHOR_NAME: "github-actions[bot]"
-          GIT_AUTHOR_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
-          GIT_COMMITTER_NAME: "github-actions[bot]"
-          GIT_COMMITTER_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
         run: |
           rc=0
           bash .github/upstream/sync.sh || rc=$?
           if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
-          [ -f "$REPORT" ] || exit 0
-
-          branch="upstream-sync/$(cut -c1-8 .github/upstream/last-synced)"
-          if git ls-remote --exit-code origin "refs/heads/$branch" >/dev/null; then
-            echo "$branch already exists; leaving it alone"; exit 0
-          fi
+          if [ ! -f "$REPORT" ]; then echo "Up to date with upstream" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
-          git checkout -q -b "$branch"
-          git add -A
-          git commit -q -m "chore: sync upstream AZenith to $(cut -c1-8 .github/upstream/last-synced)"
-          git push -q origin "$branch"
-
-          draft=()
-          [ "$rc" = 0 ] || draft=(--draft)
-          head -c 60000 "$REPORT" > "$RUNNER_TEMP/body.md"
-          gh pr create --repo "$GITHUB_REPOSITORY" --base spacewar --head "$branch" \
-            --title "Sync upstream ($branch)$([ "$rc" = 0 ] || echo ' - has conflicts')" \
-            --body-file "$RUNNER_TEMP/body.md" "${draft[@]}"
-
-          # A clean merge gets a test build right away
-          [ "$rc" != 0 ] || gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+          echo "::error::Upstream has new commits. Run .github/upstream/sync.sh locally (see the run summary)."
+          exit 1
