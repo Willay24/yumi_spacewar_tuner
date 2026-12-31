@@ -29,6 +29,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import zx.spacewar.ipc.SpacewarIpcClient
 import zx.spacewar.ui.util.AppConfig
 import zx.spacewar.ui.util.RootUtils
 
@@ -49,14 +50,15 @@ class AppSettingsViewModel : ViewModel() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val mirrorFile = java.io.File(mirrorPath)
-                val content = if (mirrorFile.exists()) {
-                    mirrorFile.readText()
-                } else {
-                    val file = SuFile(configPath)
-                    if (file.exists()) {
-                        SuFileInputStream.open(file).bufferedReader().use { it.readText() }
-                    } else ""
-                }
+                val content = SpacewarIpcClient.readApplistJson()?.takeIf { it.isNotBlank() }
+                    ?: if (mirrorFile.exists()) {
+                        mirrorFile.readText()
+                    } else {
+                        val file = SuFile(configPath)
+                        if (file.exists()) {
+                            SuFileInputStream.open(file).bufferedReader().use { it.readText() }
+                        } else ""
+                    }
                 if (content.isNotEmpty()) {
                     val decoded = jsonHandler.decodeFromString<Map<String, AppConfig>>(content)
                     withContext(Dispatchers.Main) { fullConfig = decoded }
@@ -78,7 +80,9 @@ class AppSettingsViewModel : ViewModel() {
                     tmp.writeText(jsonString)
                     tmp.renameTo(mirrorFile)
                 }
-                RootUtils.writeRootFile(configPath, jsonString)
+                if (!SpacewarIpcClient.writeApplistJson(jsonString)) {
+                    RootUtils.writeRootFile(configPath, jsonString)
+                }
 
                 withContext(Dispatchers.Main) { fullConfig = newMap }
             } catch (e: Exception) {

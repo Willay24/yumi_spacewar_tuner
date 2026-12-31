@@ -18,25 +18,34 @@ package zx.spacewar.ui.util
 
 
 import android.content.Context
-import androidx.compose.runtime.Composable
 import com.topjohnwu.superuser.io.SuFile
 import zx.spacewar.R
+import zx.spacewar.ipc.SpacewarIpcClient
 
 
-fun getSELinuxStatus(context: Context): String = SuFile("/sys/fs/selinux/enforce").run {
-    when {
-        !exists() -> context.getString(R.string.selinux_disabled)
-        !isFile -> context.getString(R.string.status_unknown)
-        !canRead() -> context.getString(R.string.selinux_enforcing)
-        else -> {
-            val content = runCatching { 
-                newInputStream().bufferedReader().use { it.readLine()?.trim() } 
-            }.getOrNull()
+fun getSELinuxStatus(context: Context): String {
+    SpacewarIpcClient.getDaemonInfo()?.let { info ->
+        return when (info.selinuxEnforcing) {
+            1 -> context.getString(R.string.selinux_enforcing)
+            0 -> context.getString(R.string.selinux_permissive)
+            else -> context.getString(R.string.status_unknown)
+        }
+    }
+    return SuFile("/sys/fs/selinux/enforce").run {
+        when {
+            !exists() -> context.getString(R.string.selinux_disabled)
+            !isFile -> context.getString(R.string.status_unknown)
+            !canRead() -> context.getString(R.string.selinux_enforcing)
+            else -> {
+                val content = runCatching {
+                    newInputStream().bufferedReader().use { it.readLine()?.trim() }
+                }.getOrNull()
 
-            when (content) {
-                "1" -> context.getString(R.string.selinux_enforcing)
-                "0" -> context.getString(R.string.selinux_permissive)
-                else -> context.getString(R.string.status_unknown)
+                when (content) {
+                    "1" -> context.getString(R.string.selinux_enforcing)
+                    "0" -> context.getString(R.string.selinux_permissive)
+                    else -> context.getString(R.string.status_unknown)
+                }
             }
         }
     }

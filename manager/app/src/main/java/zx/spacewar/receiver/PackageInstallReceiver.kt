@@ -28,6 +28,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import zx.spacewar.ipc.SpacewarIpcClient
 import zx.spacewar.ui.util.AppConfig
 import zx.spacewar.ui.util.RootUtils
 import java.io.File
@@ -82,6 +83,12 @@ class PackageInstallReceiver : BroadcastReceiver() {
     }
 
     private fun autoAddGame(pkg: String) {
+        val defaultEntryJson = jsonHandler.encodeToString(AppConfig())
+        if (SpacewarIpcClient.upsertApplistEntry(pkg, defaultEntryJson)) {
+            Log.i(TAG, "Auto-added newly installed game via IPC: $pkg")
+            return
+        }
+
         val existingContent = runCatching {
             val rootFile = SuFile(CONFIG_PATH)
             if (rootFile.exists()) {

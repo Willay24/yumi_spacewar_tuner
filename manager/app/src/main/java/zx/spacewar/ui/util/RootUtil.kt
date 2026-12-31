@@ -243,8 +243,10 @@ object RootUtils {
     }
 
     fun getModuleVersionCode(): Int {
-        // Was `grep '^versionCode=' … | cut -d= -f2` through a shell. Read the
-        // file and take the line directly rather than spawning grep and cut.
+        SpacewarIpcClient.getDaemonInfo()?.let { info ->
+            if (info.moduleVersionCode >= 0) return info.moduleVersionCode
+        }
+        // Fallback when daemon is not reachable yet.
         val content = readRootFile("$MODULE_DIR/module.prop")
             ?: return -1
         val line = content.lineSequence()
@@ -450,13 +452,17 @@ object RootUtils {
     }
 
     fun isModuleInstalled(): Boolean {
+        SpacewarIpcClient.getDaemonInfo()?.let { return it.moduleInstalled }
         return SuFile(MODULE_DIR).exists()
     }
 
     fun getServiceStatusRes(): Pair<Int, String> {
-        // Filter `pidof sys.spacewar-service` by `/proc/$p/cmdline` in one shell call so
-        // child workers (`--thermal-run`, `--profiles-run`) or short-lived CLI invocations
-        // never produce a false-positive "Alive" status or double PID when archdaemon dies.
+        SpacewarIpcClient.getDaemonInfo()?.let { info ->
+            if (info.pid > 0) {
+                return R.string.status_alive to info.pid.toString()
+            }
+        }
+        // Fallback when daemon IPC is unavailable.
         val result = Shell.cmd(
             "for p in \$(pidof sys.spacewar-service 2>/dev/null); do " +
                 "cmd=\$(tr '\\0' ' ' < \"/proc/\$p/cmdline\" 2>/dev/null); " +
@@ -479,10 +485,12 @@ object RootUtils {
     }
 
     fun isUpdateApkAvailable(): Boolean {
+        SpacewarIpcClient.getDaemonInfo()?.let { return it.updateApkAvailable }
         return SuFile("/data/adb/modules/Spacewar/Spacewar.apk").exists()
     }
 
     fun isModuleUpdatePendingReboot(): Boolean {
+        SpacewarIpcClient.getDaemonInfo()?.let { return it.moduleUpdatePendingReboot }
         return SuFile("/data/adb/modules/Spacewar/update").exists()
     }
 
@@ -499,6 +507,7 @@ object RootUtils {
      * the daemon's background broadcast, so it is re-asserted here as well.
      */
     fun ensurePackageVisibility() {
+        if (SpacewarIpcClient.ensureManagerPermissions()) return
         val cmds = mutableListOf(
             "appops set zx.spacewar SYSTEM_ALERT_WINDOW allow",
             "pm grant zx.spacewar android.permission.QUERY_ALL_PACKAGES",
