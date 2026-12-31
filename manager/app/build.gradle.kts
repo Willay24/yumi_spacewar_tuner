@@ -122,6 +122,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.com.github.topjohnwu.libsu.core)
     implementation(platform(libs.androidx.compose.bom))
 
     implementation(libs.androidx.compose.material3)
