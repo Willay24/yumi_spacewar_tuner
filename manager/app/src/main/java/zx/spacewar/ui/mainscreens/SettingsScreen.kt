@@ -68,7 +68,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
-import com.topjohnwu.superuser.Shell
 import zx.spacewar.ipc.SpacewarIpcClient
 import dev.jeziellago.compose.markdowntext.MarkdownText
 import java.io.File
@@ -170,9 +169,7 @@ fun SettingsScreen(
     val uninstallDialog = rememberConfirmDialog(
         onConfirm = {
             coroutineScope.launch(Dispatchers.IO) {
-                if (!SpacewarIpcClient.uninstallModule()) {
-                    Shell.cmd("sh /data/adb/modules/Spacewar/uninstall.sh").submit()
-                }
+                SpacewarIpcClient.uninstallModule()
             }
         },
         onDismiss = {}
@@ -467,8 +464,7 @@ fun SettingsScreen(
                                                     if (!isRestarting) {
                                                         isRestarting = true
                                                         coroutineScope.launch(Dispatchers.IO) {
-                                                            val ok = SpacewarIpcClient.rerunDaemon() ||
-                                                                Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --rerun").exec().isSuccess
+                                                            val ok = SpacewarIpcClient.rerunDaemon()
                                                             withContext(Dispatchers.Main) {
                                                                 isRestarting = false
                                                                 if (ok) {

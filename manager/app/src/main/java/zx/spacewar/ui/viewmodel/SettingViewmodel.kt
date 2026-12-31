@@ -19,7 +19,6 @@ package zx.spacewar.ui.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -120,11 +119,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     fun setProfileNotifications(enabled: Boolean) {
         _uiState.value = _uiState.value.copy(profileNotifications = enabled)
         viewModelScope.launch(Dispatchers.IO) {
-            val flag = if (enabled) "-sn" else "-hn"
             ConfigUtils.setBool("profile_notifications", enabled)
-            if (!SpacewarIpcClient.setProfileNotifications(enabled)) {
-                Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service $flag").submit()
-            }
+            SpacewarIpcClient.setProfileNotifications(enabled)
         }
     }
     

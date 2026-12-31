@@ -26,8 +26,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.topjohnwu.superuser.Shell
-import com.topjohnwu.superuser.io.SuFile
 import org.json.JSONObject
 import zx.spacewar.ipc.SpacewarIpcClient
 import zx.spacewar.ui.util.RootUtils
@@ -411,29 +409,14 @@ class TweakViewModel : ViewModel() {
 
     private fun loadMaliGovernorsInternal() {
         val ipcCaps = fetchIpcCaps()
-        val hasMali = ipcCaps?.optBoolean("hasMaliGpu", false) ?: run {
-            val checkResult = Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --check-mali-path").exec()
-            checkResult.out.joinToString("").trim() == "true"
-        }
+        val hasMali = ipcCaps?.optBoolean("hasMaliGpu", false) ?: false
 
         if (hasMali) {
             isMaliGpuAvailable = true
 
-            val ipcMaliGovs = ipcCaps?.let { jsonArrayToList(it.optJSONArray("maliGovernors")) }
-            val govs = if (!ipcMaliGovs.isNullOrEmpty()) {
-                ipcMaliGovs.filterNot { it.startsWith("apu", ignoreCase = true) }
-            } else {
-                val maliGovs = try {
-                    SuFile("/sys/class/devfreq").listFiles()
-                        ?.firstOrNull { it.name.endsWith(".mali") }
-                        ?.let { RootUtils.readRootFile("${it.absolutePath}/available_governors") }
-                } catch (e: Exception) {
-                    null
-                }
-                if (!maliGovs.isNullOrEmpty()) {
-                    parseNodeTokens(maliGovs).filterNot { it.startsWith("apu", ignoreCase = true) }
-                } else emptyList()
-            }
+            val govs = ipcCaps?.let { jsonArrayToList(it.optJSONArray("maliGovernors")) }
+                ?.filterNot { it.startsWith("apu", ignoreCase = true) }
+                ?: emptyList()
 
             if (govs.isNotEmpty()) {
                 val cfg = ConfigUtils.load()
@@ -486,9 +469,7 @@ class TweakViewModel : ViewModel() {
             ConfigUtils.set("custom_default_cpu_gov", selectedGov)
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "2") {
-                if (!SpacewarIpcClient.setGovernor(selectedGov)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-governor $selectedGov").exec()
-                }
+                SpacewarIpcClient.setGovernor(selectedGov)
             }
         }
     }
@@ -500,9 +481,7 @@ class TweakViewModel : ViewModel() {
             ConfigUtils.set("custom_powersave_cpu_gov", selectedGov)
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "3") {
-                if (!SpacewarIpcClient.setGovernor(selectedGov)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-governor $selectedGov").exec()
-                }
+                SpacewarIpcClient.setGovernor(selectedGov)
             }
         }
     }
@@ -514,9 +493,7 @@ class TweakViewModel : ViewModel() {
             ConfigUtils.set("custom_performance_cpu_gov", selectedGov)
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "1") {
-                if (!SpacewarIpcClient.setGovernor(selectedGov)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-governor $selectedGov").exec()
-                }
+                SpacewarIpcClient.setGovernor(selectedGov)
             }
         }
     }
@@ -537,9 +514,7 @@ class TweakViewModel : ViewModel() {
             ConfigUtils.set("custom_default_io", selectedIO)
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "2") {
-                if (!SpacewarIpcClient.setIoScheduler(selectedIO)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-io-scheduler $selectedIO").exec()
-                }
+                SpacewarIpcClient.setIoScheduler(selectedIO)
             }
         }
     }
@@ -551,9 +526,7 @@ class TweakViewModel : ViewModel() {
             ConfigUtils.set("custom_performance_io", selectedIO)
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "1") {
-                if (!SpacewarIpcClient.setIoScheduler(selectedIO)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-io-scheduler $selectedIO").exec()
-                }
+                SpacewarIpcClient.setIoScheduler(selectedIO)
             }
         }
     }
@@ -565,9 +538,7 @@ class TweakViewModel : ViewModel() {
             ConfigUtils.set("custom_powersave_io", selectedIO)
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "3") {
-                if (!SpacewarIpcClient.setIoScheduler(selectedIO)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-io-scheduler $selectedIO").exec()
-                }
+                SpacewarIpcClient.setIoScheduler(selectedIO)
             }
         }
     }
@@ -580,9 +551,7 @@ class TweakViewModel : ViewModel() {
 
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "2") {
-                if (!SpacewarIpcClient.setMaliGovernor(selectedGov)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-mali-governor $selectedGov").exec()
-                }
+                SpacewarIpcClient.setMaliGovernor(selectedGov)
             }
         }
     }
@@ -594,9 +563,7 @@ class TweakViewModel : ViewModel() {
             ConfigUtils.set("custom_performance_mali_gov", selectedGov)
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "1") {
-                if (!SpacewarIpcClient.setMaliGovernor(selectedGov)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-mali-governor $selectedGov").exec()
-                }
+                SpacewarIpcClient.setMaliGovernor(selectedGov)
             }
         }
     }
@@ -608,9 +575,7 @@ class TweakViewModel : ViewModel() {
             ConfigUtils.set("custom_powersave_mali_gov", selectedGov)
             val currentProfile = RootUtils.getCurrentProfileValue()
             if (currentProfile == "3") {
-                if (!SpacewarIpcClient.setMaliGovernor(selectedGov)) {
-                    Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-mali-governor $selectedGov").exec()
-                }
+                SpacewarIpcClient.setMaliGovernor(selectedGov)
             }
         }
     }
@@ -654,17 +619,14 @@ class TweakViewModel : ViewModel() {
         thermalState = checked
         viewModelScope.launch(Dispatchers.IO) {
             ConfigUtils.setMany(mapOf("thermalcore" to checked.toString()))
-            if (!SpacewarIpcClient.setThermalCore(checked)) {
-                Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-thermalcore ${if (checked) "1" else "0"}").exec()
-            }
+            SpacewarIpcClient.setThermalCore(checked)
         }
     }
 
     fun executeSetRenderer(reason: String, context: Context) {
         isRendererLoading = true
         viewModelScope.launch(Dispatchers.IO) {
-            val ok = SpacewarIpcClient.setRenderer(reason) ||
-                Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --set-render $reason").exec().isSuccess
+            val ok = SpacewarIpcClient.setRenderer(reason)
             if (ok) {
                 ConfigUtils.set("renderer", reason)
             }

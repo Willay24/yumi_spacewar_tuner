@@ -17,8 +17,6 @@
 package zx.spacewar.ui.util
 
 
-import com.topjohnwu.superuser.Shell
-import com.topjohnwu.superuser.io.SuFile
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineScope
@@ -58,10 +56,13 @@ object RootUtils {
      * call site used to take on failure.
      */
     internal fun readRootFile(path: String): String? {
+        if (path.startsWith("/sys/") || path.startsWith("/proc/")) {
+            SpacewarIpcClient.readSysfsFile(path)?.trim()?.let { return it }
+        }
         return try {
-            val file = SuFile(path)
+            val file = File(path)
             if (!file.exists()) return null
-            file.newInputStream().bufferedReader().use { it.readText().trim() }
+            file.readText().trim()
         } catch (e: Exception) {
             null
         }
@@ -131,25 +132,21 @@ object RootUtils {
      */
     internal fun writeRootFile(path: String, content: String) {
         try {
-            val file = SuFile(path)
-            val dir = SuFile(path.substringBeforeLast('/', ""))
-            if (!dir.exists()) dir.mkdirs()
-            val tmp = SuFile(dir, file.name + ".tmp_" + System.nanoTime())
-            tmp.newOutputStream().use { it.write(content.toByteArray()) }
+            val file = File(path)
+            file.parentFile?.mkdirs()
+            val tmp = File(file.parentFile, file.name + ".tmp_" + System.nanoTime())
+            tmp.writeText(content)
             tmp.renameTo(file)
         } catch (e: Exception) {
             // no-op
         }
     }
 
-    /**
-     * Create an empty file through the root shell, replacing `touch <path>`.
-     */
     internal fun touchRootFile(path: String) {
         try {
-            val file = SuFile(path)
+            val file = File(path)
             if (!file.exists()) {
-                SuFile(path.substringBeforeLast('/', "")).mkdirs()
+                file.parentFile?.mkdirs()
                 file.createNewFile()
             }
         } catch (e: Exception) {
@@ -157,83 +154,24 @@ object RootUtils {
         }
     }
 
-    /**
-     * Whether a path exists through the root shell, replacing `test -e <path>`.
-     */
     internal fun rootFileExists(path: String): Boolean {
         return try {
-            SuFile(path).exists()
+            File(path).exists()
         } catch (e: Exception) {
             false
         }
     }
 
-    /**
-     * Delete a path through the root shell, replacing `rm -f <path>`. Missing is
-     * not an error, matching `rm -f`.
-     */
     internal fun deleteRootFile(path: String) {
         try {
-            SuFile(path).delete()
+            File(path).delete()
         } catch (e: Exception) {
             // no-op
         }
     }
 
-    private val appDataRepairDone = java.util.concurrent.atomic.AtomicBoolean(false)
-
-    /**
-     * The module daemons run as root before the APK is installed, and
-     * used to create /data/data/zx.spacewar as root in that window. On
-     * Android 11 (MIUI) installd does not fix the ownership of a
-     * pre-existing data dir, so the app starts with a root-owned home:
-     * cacheDir is unwritable, libsu cannot create its temp fifo, and
-     * the process dies on every launch. Detect that once (owner uid
-     * differs from ours) and hand the dir back to the app via root.
-     * No-op on healthy installs where the owner is already our uid.
-     */
-    private fun repairAppDataDirIfNeeded() {
-        if (!appDataRepairDone.compareAndSet(false, true)) return
-        try {
-            val myUid = android.os.Process.myUid()
-            val out = Shell.cmd("ls -ldn /data/data/zx.spacewar").exec().out.firstOrNull()
-                ?: return
-            val ownerUid = out.trim().split(Regex("\\s+")).getOrNull(2)?.toIntOrNull()
-                ?: return
-            if (ownerUid == myUid) return
-            Shell.cmd(
-                "chown -R $myUid:$myUid /data/data/zx.spacewar",
-                "chmod 700 /data/data/zx.spacewar",
-                "mkdir -p /data/data/zx.spacewar/cache /data/data/zx.spacewar/code_cache /data/data/zx.spacewar/files /data/data/zx.spacewar/shared_prefs",
-                "chown -R $myUid:$myUid /data/data/zx.spacewar/cache /data/data/zx.spacewar/code_cache /data/data/zx.spacewar/files /data/data/zx.spacewar/shared_prefs",
-            ).exec()
-        } catch (e: Exception) {
-            // Best effort: the guarded caller below still runs.
-        }
-    }
-
     private fun syncProfileState() {
-        try {
-            repairAppDataDirIfNeeded()
-            val apiDir = SuFile(API_DIR_PATH)
-            if (!apiDir.exists()) {
-                apiDir.mkdirs()
-            }
-
-            val daemonFile = SuFile(DAEMON_PROFILE_PATH)
-            if (daemonFile.exists()) {
-                val content = daemonFile.newInputStream().bufferedReader().use { it.readText() }
-                // The mirror is written into the very directory FileObserver watches, so an
-                // unconditional write re-fires the observer that called us -- ~20 root shells a
-                // second, forever. Only write when the value actually moved.
-                if (content == readMirror()) return
-                writeRootFile(PROFILE_PATH, content)
-            }
-        } catch (e: Exception) {
-            // A broken data dir must never take the process down: the
-            // libsu temp-fifo creation throws FileNotFoundException
-            // (Cannot open fifo) when cacheDir is unwritable.
-        }
+        SpacewarIpcClient.ensureConnected()
     }
 
     private fun readMirror(): String? = try {
@@ -412,116 +350,43 @@ object RootUtils {
 
     fun getCurrentProfileRes(): Int = profileCodeToRes(getCurrentProfileValue())
 
-    private val rootLock = Any()
-
-    // Right after boot su may not be ready yet. libsu then caches a non-root shell,
-    // so drop it and try again a few times before reporting "not granted".
-    // Call off the main thread.
-    fun requestRootAccess(attempts: Int = 4): Boolean = synchronized(rootLock) {
-        repeat(attempts) { n ->
-            runCatching {
-                val cached = Shell.getCachedShell()
-                if (cached != null && !cached.isRoot) cached.close()
-                if (Shell.getShell().isRoot) return@synchronized true
-            }
-            if (n < attempts - 1) android.os.SystemClock.sleep(1000L * (n + 1))
-        }
-        false
+    fun requestRootAccess(): Boolean {
+        SpacewarIpcClient.ensureConnected()
+        return SpacewarIpcClient.daemonConnected.value || SpacewarIpcClient.getDaemonInfo() != null
     }
 
     fun observeServiceStatusRes(): Flow<Pair<Int, String>> = serviceStatusEvents
 
-    fun isRootGranted(): Boolean = requestRootAccess(attempts = 1)
+    fun isRootGranted(): Boolean {
+        return SpacewarIpcClient.daemonConnected.value || SpacewarIpcClient.getDaemonInfo() != null
+    }
 
     fun getRootManager(): String {
-        return try {
-            val suVer = Shell.cmd("su -v").exec().out.firstOrNull() ?: ""
-            when {
-                suVer.contains("KernelSU", ignoreCase = true) -> "KernelSU"
-                suVer.contains("MAGISK", ignoreCase = true) -> "Magisk"
-                suVer.contains("APatch", ignoreCase = true) -> "APatch"
-                SuFile("/data/adb/ksu").exists() -> "KernelSU"
-                SuFile("/data/adb/magisk").exists() -> "Magisk"
-                SuFile("/data/adb/ap").exists() -> "APatch"
-                suVer.isNotBlank() -> suVer.substringAfter(':').ifBlank { suVer }
-                else -> "Superuser"
-            }
-        } catch (_: Exception) {
-            "Superuser"
-        }
+        return SpacewarIpcClient.getDaemonInfo()?.rootManager?.takeIf { it.isNotBlank() } ?: "Superuser"
     }
 
     fun isModuleInstalled(): Boolean {
-        SpacewarIpcClient.getDaemonInfo()?.let { return it.moduleInstalled }
-        return SuFile(MODULE_DIR).exists()
+        return SpacewarIpcClient.getDaemonInfo()?.moduleInstalled ?: false
     }
 
     fun getServiceStatusRes(): Pair<Int, String> {
-        SpacewarIpcClient.getDaemonInfo()?.let { info ->
-            if (info.pid > 0) {
-                return R.string.status_alive to info.pid.toString()
-            }
-        }
-        // Fallback when daemon IPC is unavailable.
-        val result = Shell.cmd(
-            "for p in \$(pidof sys.spacewar-service 2>/dev/null); do " +
-                "cmd=\$(tr '\\0' ' ' < \"/proc/\$p/cmdline\" 2>/dev/null); " +
-                "case \" \$cmd \" in " +
-                "*\" --thermal-run \"*|*\" --profiles-run \"*) ;; " +
-                "*\" --run \"*|*\" -r \"*) echo \"\$p\"; break ;; " +
-                "esac; " +
-                "done"
-        ).exec()
-        val pid = if (result.isSuccess) {
-            result.out.firstOrNull()?.trim()?.takeIf { it.all(Char::isDigit) && it.isNotEmpty() }.orEmpty()
-        } else {
-            ""
-        }
-        return if (pid.isNotEmpty()) {
-            R.string.status_alive to pid
+        val info = SpacewarIpcClient.getDaemonInfo()
+        return if (info != null && info.pid > 0) {
+            R.string.status_alive to info.pid.toString()
         } else {
             R.string.status_suspended to ""
         }
     }
 
     fun isUpdateApkAvailable(): Boolean {
-        SpacewarIpcClient.getDaemonInfo()?.let { return it.updateApkAvailable }
-        return SuFile("/data/adb/modules/Spacewar/Spacewar.apk").exists()
+        return SpacewarIpcClient.getDaemonInfo()?.updateApkAvailable ?: false
     }
 
     fun isModuleUpdatePendingReboot(): Boolean {
-        SpacewarIpcClient.getDaemonInfo()?.let { return it.moduleUpdatePendingReboot }
-        return SuFile("/data/adb/modules/Spacewar/update").exists()
+        return SpacewarIpcClient.getDaemonInfo()?.moduleUpdatePendingReboot ?: false
     }
 
-    /**
-     * Re-asserts the app-ops the manager cannot take for granted after a boot.
-     *
-     * MIUI/HyperOS and other Chinese forks gate package visibility behind a vendor
-     * app-op, and `pm grant` alone leaves the list showing only this app. The
-     * app-ops are a parallel route, not a follow-up to the grant, so every
-     * spelling is issued regardless of what the grant returned.
-     *
-     * The same forks can reset SYSTEM_ALERT_WINDOW, and without that app-op Game
-     * Space can neither attach its overlay nor start its foreground service from
-     * the daemon's background broadcast, so it is re-asserted here as well.
-     */
     fun ensurePackageVisibility() {
-        if (SpacewarIpcClient.ensureManagerPermissions()) return
-        val cmds = mutableListOf(
-            "appops set zx.spacewar SYSTEM_ALERT_WINDOW allow",
-            "pm grant zx.spacewar android.permission.QUERY_ALL_PACKAGES",
-            "pm grant zx.spacewar com.android.permission.GET_INSTALLED_APPS",
-            "appops set zx.spacewar android:query_all_packages allow",
-            "appops set zx.spacewar query_all_packages allow",
-            "appops set zx.spacewar android:get_installed_apps allow",
-            "appops set zx.spacewar GET_INSTALLED_APPS allow",
-            "appops set zx.spacewar 10022 allow"
-        )
-        try {
-            Shell.cmd(cmds.joinToString("\n") { "$it 2>/dev/null" }).exec()
-        } catch (e: Exception) {
-            // no-op
-        }
+        SpacewarIpcClient.ensureManagerPermissions()
     }
 }

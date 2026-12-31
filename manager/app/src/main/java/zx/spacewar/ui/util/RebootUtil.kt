@@ -18,7 +18,6 @@ package zx.spacewar.ui.util
 
 import android.app.NotificationManager
 import android.content.Context
-import com.topjohnwu.superuser.Shell
 import zx.spacewar.ipc.SpacewarIpcClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -216,9 +215,7 @@ object RebootManager {
 
     fun rebootNow() {
         ioScope.launch {
-            if (!SpacewarIpcClient.reboot(0)) {
-                Shell.cmd("svc power reboot || reboot").submit()
-            }
+            SpacewarIpcClient.reboot(0)
         }
     }
 

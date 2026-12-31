@@ -84,11 +84,6 @@
         </service>
 
         <service
-            android:name=".ui.gamespace.ZXFloatingAppRootService"
-            android:exported="false"
-            tools:ignore="Instantiatable" />
-
-        <service
             android:name=".tile.GlyphTileService"
             android:exported="true"
             android:icon="@drawable/ic_tile_glyph"
