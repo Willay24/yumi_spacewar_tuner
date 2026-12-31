@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_update:
-        description: "Publish as module update (GitHub Release + update.json)"
+        description: "Push module update to KernelSU (no release page)"
         type: boolean
         default: false
       send_telegram:
@@ -21,6 +21,7 @@ on:
     paths:
       - ".github/workflows/build.yml"
       - ".github/scripts/**"
+      - ".github/upstream/**"
       - "manager/**"
       - "archconfig/**"
       - "archdaemon/**"
@@ -41,6 +42,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
+
+      - name: Check Spacewar wiring
+        run: bash .github/upstream/check.sh
 
       - name: Run ShellCheck on mainfiles/*.sh
         run: |
@@ -351,7 +355,7 @@ jobs:
 
   package:
     name: Package Flashable Zip
-    needs: [build-rust, build-sysdaemon, build-manager]
+    needs: [lint-shellcheck, build-rust, build-sysdaemon, build-manager]
     runs-on: ubuntu-latest
     permissions:
       contents: write

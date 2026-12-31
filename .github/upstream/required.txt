@@ -1,0 +1,15 @@
+# Your fork's wiring. The build fails if one of these disappears.
+# Format:  file | text that must be in it
+# Add a line here whenever you add a Spacewar-only feature.
+manager/app/src/main/AndroidManifest.xml | .service.BatteryMonitorService
+manager/app/src/main/AndroidManifest.xml | .tile.GlyphTileService
+manager/app/build.gradle.kts | libs.com.github.topjohnwu.libsu.core
+manager/app/src/main/java/zx/spacewar/MainActivity.kt | BatteryMonitorScreen(
+manager/app/src/main/java/zx/spacewar/ui/mainscreens/HomeScreen.kt | SpacewarSections(
+mainfiles/service.sh | scripts/touch.sh boot
+mainfiles/service.sh | scripts/oem_fix.sh boot
+mainfiles/customize.sh | 'scripts/*'
+mainfiles/module.prop | id=Spacewar
+mainfiles/module.prop | updateJson=https://raw.githubusercontent.com/Willay24/yumi_spacewar_tuner/spacewar/update.json
+archdaemon/src/thermalcore_bin/mod.rs | mod qcom_cpucap;
+archdaemon/src/thermalcore_bin/monitor.rs | QcomCpuCap
