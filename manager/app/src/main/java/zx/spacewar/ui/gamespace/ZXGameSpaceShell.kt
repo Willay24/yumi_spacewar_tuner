@@ -180,12 +180,7 @@ fun ZXGameSpaceShell(
                     allApps = userApps,
                     onApplyProfile = { id ->
                         scope.launch(Dispatchers.IO) {
-                            val modeInt = id.toIntOrNull()
-                            if (modeInt == null || !SpacewarIpcClient.setProfile(modeInt)) {
-                                com.topjohnwu.superuser.Shell.cmd(
-                                    "/data/adb/modules/Spacewar/system/bin/sys.spacewar-service -p $id"
-                                ).submit()
-                            }
+                            id.toIntOrNull()?.let { SpacewarIpcClient.setProfile(it) }
                         }
                     },
                     onLaunch = { app -> GameLauncher.launchAsync(scope, context, app.packageName, app.label) },

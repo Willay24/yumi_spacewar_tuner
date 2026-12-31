@@ -88,7 +88,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.topjohnwu.superuser.Shell
 import zx.spacewar.ipc.SpacewarIpcClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -417,8 +416,7 @@ internal fun SettingsGeneralPane(
                     summary = stringResource(R.string.restart_service_desc),
                     onClick = {
                         coroutineScope.launch(Dispatchers.IO) {
-                            val ok = SpacewarIpcClient.rerunDaemon() ||
-                                Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service --rerun").exec().isSuccess
+                            val ok = SpacewarIpcClient.rerunDaemon()
                             withContext(Dispatchers.Main) {
                                 statusFeedback = if (ok) {
                                     context.getString(R.string.toast_restarting_service)

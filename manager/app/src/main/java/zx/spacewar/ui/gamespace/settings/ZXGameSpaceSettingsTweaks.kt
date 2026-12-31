@@ -155,8 +155,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.fox2code.androidansi.ktx.parseAsAnsiAnnotatedString
-import com.topjohnwu.superuser.CallbackList
-import com.topjohnwu.superuser.Shell
 import zx.spacewar.ipc.SpacewarIpcClient
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -907,9 +905,6 @@ private fun TweaksMainSubPane(
                             ?.lines()
                             ?.lastOrNull { it.trim().startsWith("{") }
                             ?.trim()
-                            ?: Shell.cmd(
-                                "tail -n 1 '/data/adb/.config/Spacewar/debug/thermal-decisions.jsonl' 2>/dev/null"
-                            ).exec().out.firstOrNull()?.trim()
                         if (line.isNullOrEmpty() || !line.startsWith("{")) return@withContext null
                         runCatching {
                             val obj = org.json.JSONObject(line)
@@ -1141,8 +1136,7 @@ private fun BypassChargingSubPane(
     fun refreshNodes() {
         isLoadingNodes = true
         scope.launch(Dispatchers.IO) {
-            val output = SpacewarIpcClient.listBypassPaths()?.lines()
-                ?: Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service -bpl").exec().out
+            val output = SpacewarIpcClient.listBypassPaths()?.lines() ?: emptyList()
             val parsedList = output
                 .map { it.replace("\\u001B\\[[;\\d]*m".toRegex(), "") }
                 .filter { it.contains("FOUND") && !it.contains("NOT FOUND") }
@@ -1236,15 +1230,6 @@ private fun BypassChargingSubPane(
         )
 
         scope.launch(Dispatchers.IO) {
-            val callbackList = object : CallbackList<String>() {
-                override fun onAddElement(line: String) {
-                    scope.launch(Dispatchers.Main.immediate) {
-                        diagnosticLogs.add(line)
-                        telemetry = reduceTelemetry(telemetry, line)
-                    }
-                }
-            }
-
             fun finishDiag() {
                 isRunningDiagnostic = false
                 refreshNodes()
@@ -1279,10 +1264,7 @@ private fun BypassChargingSubPane(
                 }
             )
             if (!startedIpc) {
-                val binaryPath = "/data/adb/modules/Spacewar/system/bin/sys.spacewar-service"
-                Shell.cmd("$binaryPath -cbc 2>&1").to(callbackList).submit {
-                    finishDiag()
-                }
+                finishDiag()
             }
         }
     }
@@ -1572,19 +1554,7 @@ private fun BypassChargingSubPane(
                                 }
                             )
                             if (!startedNodeIpc) {
-                                val nodeCallback = object : CallbackList<String>() {
-                                    override fun onAddElement(line: String) {
-                                        scope.launch(Dispatchers.Main.immediate) {
-                                            diagnosticLogs.add(line)
-                                            telemetry = reduceTelemetry(telemetry, line)
-                                        }
-                                    }
-                                }
-                                Shell.cmd("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service -tb $bypassPath 2>&1")
-                                    .to(nodeCallback)
-                                    .submit { res ->
-                                        finishNodeTest(res.out.any { it.contains("[SUCCESS]") })
-                                    }
+                                finishNodeTest(false)
                             }
                         },
                         shape = blockBottomShape
@@ -2348,9 +2318,7 @@ private fun DisplayColorSubPane(
         rgbJob?.cancel()
         rgbJob = applyScope.launch(Dispatchers.IO) {
             delay(80)
-            if (!SpacewarIpcClient.setColorScheme(true, r / 1000f, g / 1000f, b / 1000f, satVal / 1000f)) {
-                Shell.cmd("service call SurfaceFlinger 1015 i32 1 f ${r / 1000f} f 0 f 0 f 0 f 0 f ${g / 1000f} f 0 f 0 f 0 f 0 f ${b / 1000f} f 0 f 0 f 0 f 0 f 1").submit()
-            }
+            SpacewarIpcClient.setColorScheme(true, r / 1000f, g / 1000f, b / 1000f, satVal / 1000f)
         }
     }
 
@@ -2358,9 +2326,7 @@ private fun DisplayColorSubPane(
         satJob?.cancel()
         satJob = applyScope.launch(Dispatchers.IO) {
             delay(80)
-            if (!SpacewarIpcClient.setColorScheme(true, redVal / 1000f, greenVal / 1000f, blueVal / 1000f, s / 1000f)) {
-                Shell.cmd("service call SurfaceFlinger 1022 f ${s / 1000f}").submit()
-            }
+            SpacewarIpcClient.setColorScheme(true, redVal / 1000f, greenVal / 1000f, blueVal / 1000f, s / 1000f)
         }
     }
 
