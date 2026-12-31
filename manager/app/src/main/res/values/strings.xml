@@ -1623,4 +1623,5 @@
     <string name="batmon_resistance">Internal resistance (raw)</string>
     <string name="status_connecting_daemon">Connecting to daemon...</string>
     <string name="status_daemon_unavailable">Daemon is unavailable</string>
+    <string name="str_unavailable_walt">Locked: this kernel has no WALT support</string>
 </resources>

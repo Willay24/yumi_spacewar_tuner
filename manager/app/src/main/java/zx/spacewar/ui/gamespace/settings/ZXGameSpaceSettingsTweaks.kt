@@ -2018,6 +2018,7 @@ private fun PreferencedTweaksSubPane(
     var isFullModeEnabled by remember { mutableStateOf(false) }
     var schedTunes by remember { mutableStateOf(false) }
     var waltTunes by remember { mutableStateOf(false) }
+    var hasWalt by remember { mutableStateOf(false) }
     var sflState by remember { mutableStateOf(false) }
     var jitState by remember { mutableStateOf(false) }
     var disableTrace by remember { mutableStateOf(false) }
@@ -2033,6 +2034,7 @@ private fun PreferencedTweaksSubPane(
             val cfg = ConfigUtils.load()
             schedTunes = cfg.schedtunes
             waltTunes = cfg.walttunes
+            hasWalt = zx.spacewar.ui.util.WaltSupport.available
             sflState = cfg.sfl
             jitState = cfg.justintime
             disableTrace = cfg.disableTrace
@@ -2077,9 +2079,9 @@ private fun PreferencedTweaksSubPane(
         SettingsSwitchCard(
             icon = Icons.Rounded.Timeline,
             title = stringResource(R.string.walt_tunes),
-            summary = if (isSnapdragon) stringResource(R.string.walt_tunes_desc) else stringResource(R.string.str_unavailable_snapdragon),
-            checked = waltTunes,
-            enabled = isSnapdragon,
+            summary = if (!isSnapdragon) stringResource(R.string.str_unavailable_snapdragon) else if (!hasWalt) stringResource(R.string.str_unavailable_walt) else stringResource(R.string.walt_tunes_desc),
+            checked = waltTunes && hasWalt,
+            enabled = isSnapdragon && hasWalt,
             onCheckedChange = { isChecked ->
                 waltTunes = isChecked
                 ConfigUtils.setBool("walttunes", isChecked)

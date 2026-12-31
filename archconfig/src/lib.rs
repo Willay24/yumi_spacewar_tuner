@@ -156,7 +156,7 @@ impl Default for SpacewarConfig {
             app_priority: true,
             dnd: false,
             fstrim: false,
-            thermalcore: true,
+            thermalcore: false,
 
             // Preferences
             schedtunes: false,

@@ -7,6 +7,8 @@ import android.os.BatteryManager
 import android.os.SystemClock
 import java.io.File
 
+private const val DESIGN_UAH = 4_500_000L
+
 /** One point in time. [fresh] marks a service (re)start: the gap before it is unknown. */
 data class BatterySample(
     val time: Long, val elapsed: Long, val uptime: Long,
@@ -22,12 +24,21 @@ data class BatteryReport(
     val onUah: Long = 0, val offUah: Long = 0, val onCountedMs: Long = 0, val offCountedMs: Long = 0,
 ) {
     val consumed get() = onDrop + offDrop
-    val activeRate get() = rate(onDrop, onMs)
-    val idleRate get() = rate(offDrop, offMs)
+    val activeRate get() = rate(onUah, onCountedMs, onDrop, onMs)
+    val idleRate get() = rate(offUah, offCountedMs, offDrop, offMs)
     val activeMa get() = milliAmps(onUah, onCountedMs)
     val idleMa get() = milliAmps(offUah, offCountedMs)
     private fun milliAmps(uah: Long, ms: Long) = if (ms < 300_000) null else uah * 3_600f / ms
-    private fun rate(drop: Int, ms: Long) = if (ms < 60_000) null else drop * 3_600_000f / ms
+    /**
+     * %/h from the charge counter. Without it, fall back to whole percent steps,
+     * which need a long window: one step in 2 minutes would read as 30 %/h.
+     */
+    private fun rate(uah: Long, countedMs: Long, drop: Int, ms: Long): Float? = when {
+        countedMs >= 600_000 && countedMs >= ms / 2 ->
+            uah.coerceAtLeast(0) * 100f / DESIGN_UAH * 3_600_000f / countedMs
+        ms >= 1_800_000 -> drop * 3_600_000f / ms
+        else -> null
+    }
 }
 
 object BatteryLog {
@@ -52,11 +63,9 @@ object BatteryLog {
         )
     }
 
-    private const val DESIGN_UAH = 4_500_000L
-
     /**
-     * This kernel divides the gauge's charge_counter by 100, so its unit is not the
-     * usual microamp-hours. Pick the scale that agrees with the level, or give up (0).
+     * Older builds of this kernel divide the gauge's charge_counter by 100, so its
+     * unit may not be the usual microamp-hours. Pick the scale that agrees with the level, or give up (0).
      */
     private fun chargeUah(context: Context, level: Int): Long {
         val raw = context.getSystemService(BatteryManager::class.java)

@@ -83,6 +83,7 @@ import zx.spacewar.ui.util.DebugUtils
 import zx.spacewar.ui.util.ConfigUtils
 import zx.spacewar.ui.util.RebootManager
 import zx.spacewar.ui.util.getChipsetVendor
+import zx.spacewar.ui.util.WaltSupport
 
 
 /**
@@ -130,6 +131,7 @@ fun PreferenceTweakScreen(navController: NavController) {
     var jitstate by remember { mutableStateOf<Boolean?>(null) }
     var malischedstate by remember { mutableStateOf<Boolean?>(null) }
     var waltTunes by remember { mutableStateOf<Boolean?>(null) }
+    var hasWalt by remember { mutableStateOf(false) }
     var DTraces by remember { mutableStateOf<Boolean?>(null) }
     var dlogcat by remember { mutableStateOf<Boolean?>(null) }
 
@@ -142,6 +144,7 @@ fun PreferenceTweakScreen(navController: NavController) {
         val (loadedVendor, cfg) = withContext(Dispatchers.IO) {
             getChipsetVendor(context) to ConfigUtils.load()
         }
+        hasWalt = withContext(Dispatchers.IO) { WaltSupport.available }
         socType = loadedVendor
         schedTunes = cfg.schedtunes
         sflstate = cfg.sfl
@@ -235,14 +238,14 @@ fun PreferenceTweakScreen(navController: NavController) {
                                 }
                             }
                             add {
-                                Box(modifier = Modifier.alpha(if (isSnapdragon) 1f else 0.4f)) {
+                                Box(modifier = Modifier.alpha(if (isSnapdragon && hasWalt) 1f else 0.4f)) {
                                     JumpRow(activeId = jumpPulse, entryId = "prefs.walt_tunes") {
                                         ExpressiveSwitchItem(
                                                                                 icon = Icons.Rounded.Timeline,
                                                                                 title = stringResource(R.string.walt_tunes),
-                                                                                summary = if (isSnapdragon) stringResource(R.string.walt_tunes_desc) else stringResource(R.string.str_unavailable_snapdragon),
-                                                                                checked = waltTunes!!,
-                                                                                enabled = isSnapdragon,
+                                                                                summary = if (!isSnapdragon) stringResource(R.string.str_unavailable_snapdragon) else if (!hasWalt) stringResource(R.string.str_unavailable_walt) else stringResource(R.string.walt_tunes_desc),
+                                                                                checked = waltTunes!! && hasWalt,
+                                                                                enabled = isSnapdragon && hasWalt,
                                                                                 onCheckedChange = { isChecked ->
                                                                                     waltTunes = isChecked
                                                                                     ConfigUtils.setBool("walttunes", isChecked)

@@ -179,9 +179,12 @@ fn apply_schedtunes() {
 
 #[allow(clippy::too_many_arguments)]
 fn setwalt(policy_path: &str, params: &WaltParams) {
-    let walt = format!("{}/walt", policy_path);
-    let walt_path = std::path::Path::new(&walt);
-    if !walt_path.is_dir() {
+    // 5.10+ uses policy*/walt, 5.4 QGKI WALT keeps its tunables under schedutil
+    let mut walt = format!("{}/walt", policy_path);
+    if !std::path::Path::new(&walt).is_dir() {
+        walt = format!("{}/schedutil", policy_path);
+    }
+    if !std::path::Path::new(&format!("{}/hispeed_load", walt)).exists() {
         log_verbose(&format!("Skipped: {} (WALT NA)", policy_path));
         return;
     }
@@ -249,7 +252,19 @@ struct WaltParams {
     wt_sp: i64,
 }
 
+fn has_walt() -> bool {
+    let exists = |p: &str| std::path::Path::new(p).exists();
+    exists("/proc/sys/kernel/sched_window_stats_policy")
+        || exists("/proc/sys/walt")
+        || exists("/sys/devices/system/cpu/cpufreq/policy0/walt")
+        || exists("/sys/devices/system/cpu/cpufreq/policy0/schedutil/hispeed_load")
+}
+
 fn apply_walt() {
+    if !has_walt() {
+        log_info("Kernel has no WALT, skipping WALT tuning");
+        return;
+    }
     log_info("Applying WALT governor tuning");
 
     let params = WaltParams {
