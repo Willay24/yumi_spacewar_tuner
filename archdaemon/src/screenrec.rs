@@ -14,8 +14,8 @@
 
 //! Embedded video + internal audio screen recorder controller.
 //!
-//! Embeds `libazenith_screenrec.so` and `azenith_screenrec.dex` directly inside
-//! `archdaemon`, extracts them to `/data/local/tmp/azenith_screenrec/` for
+//! Embeds `libspacewar_screenrec.so` and `spacewar_screenrec.dex` directly inside
+//! `archdaemon`, extracts them to `/data/local/tmp/spacewar_screenrec/` for
 //! UID 2000 (`shell`) execution only while a recording runs (removed again
 //! when the session ends, so `/data/local/tmp` stays clean between
 //! recordings), and handles `API/screenrec_cmd` via inotify with zero `su`
@@ -30,13 +30,13 @@ use std::process::{Child, Command, Stdio};
 use std::sync::{LazyLock, Mutex, OnceLock};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-pub const SCREENREC_CMD_PATH: &str = "/data/adb/.config/AZenith/API/screenrec_cmd";
-pub const SCREENREC_STATE_PATH: &str = "/data/adb/.config/AZenith/API/screenrec_state";
-const SCREENREC_LOG_PATH: &str = "/data/adb/.config/AZenith/API/screenrec.log";
+pub const SCREENREC_CMD_PATH: &str = "/data/adb/.config/Spacewar/API/screenrec_cmd";
+pub const SCREENREC_STATE_PATH: &str = "/data/adb/.config/Spacewar/API/screenrec_state";
+const SCREENREC_LOG_PATH: &str = "/data/adb/.config/Spacewar/API/screenrec.log";
 
-const RUNTIME_DIR: &str = "/data/local/tmp/azenith_screenrec";
-const RUNTIME_SO: &str = "/data/local/tmp/azenith_screenrec/libazenith_screenrec.so";
-const RUNTIME_DEX: &str = "/data/local/tmp/azenith_screenrec/azenith_screenrec.dex";
+const RUNTIME_DIR: &str = "/data/local/tmp/spacewar_screenrec";
+const RUNTIME_SO: &str = "/data/local/tmp/spacewar_screenrec/libspacewar_screenrec.so";
+const RUNTIME_DEX: &str = "/data/local/tmp/spacewar_screenrec/spacewar_screenrec.dex";
 
 const SHELL_UID: u32 = 2000;
 const SHELL_GID: u32 = 2000;
@@ -47,10 +47,10 @@ const APP_PROCESS_BIN: &str = "/system/bin/app_process64";
 const APP_PROCESS_BIN: &str = "/system/bin/app_process32";
 
 #[cfg(target_pointer_width = "64")]
-const SCREENREC_SO_BYTES: &[u8] = include_bytes!("../screenrec/out/libazenith_screenrec_arm64.so");
+const SCREENREC_SO_BYTES: &[u8] = include_bytes!("../screenrec/out/libspacewar_screenrec_arm64.so");
 #[cfg(target_pointer_width = "32")]
-const SCREENREC_SO_BYTES: &[u8] = include_bytes!("../screenrec/out/libazenith_screenrec_arm32.so");
-const SCREENREC_DEX_BYTES: &[u8] = include_bytes!("../screenrec/out/azenith_screenrec.dex");
+const SCREENREC_SO_BYTES: &[u8] = include_bytes!("../screenrec/out/libspacewar_screenrec_arm32.so");
+const SCREENREC_DEX_BYTES: &[u8] = include_bytes!("../screenrec/out/spacewar_screenrec.dex");
 
 struct ActiveSession {
     child: Child,
@@ -212,7 +212,7 @@ fn kill_orphaned_screenrec() {
         };
         if cmdline
             .split(|&b| b == 0)
-            .any(|arg| arg == b"zx.azenith.screenrec.ScreenRecMain")
+            .any(|arg| arg == b"zx.spacewar.screenrec.ScreenRecMain")
         {
             unsafe {
                 libc::kill(pid, libc::SIGTERM);
@@ -367,7 +367,7 @@ fn start_locked(
         cmd.env(k, v);
     }
     cmd.arg("/system/bin")
-        .arg("zx.azenith.screenrec.ScreenRecMain")
+        .arg("zx.spacewar.screenrec.ScreenRecMain")
         .arg(RUNTIME_SO)
         .arg(&out_path)
         .arg(width.to_string())

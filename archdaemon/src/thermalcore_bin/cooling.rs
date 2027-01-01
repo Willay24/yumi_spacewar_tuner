@@ -217,7 +217,7 @@ mod tests {
     #[test]
     fn release_immediate_clears_binary_cooling_device_without_ewma() {
         let dir = std::env::temp_dir().join(format!(
-            "azenith-cooling-release-{}",
+            "spacewar-cooling-release-{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);

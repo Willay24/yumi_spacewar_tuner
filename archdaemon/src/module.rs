@@ -40,7 +40,7 @@ fn line_starts_with(lines: &[String], prefix: &str) -> bool {
 }
 
 fn module_update_or_remove_pending() -> bool {
-    let base = std::path::Path::new("/data/adb/modules/AZenith");
+    let base = std::path::Path::new("/data/adb/modules/Spacewar");
     base.join("update").exists() || base.join("remove").exists()
 }
 
@@ -54,7 +54,7 @@ pub fn is_kanged() {
 
     let lines = read_module_prop_lines();
 
-    if !line_starts_with(&lines, "name=AZenith火") {
+    if !line_starts_with(&lines, "name=Spacewar火") {
         doorprize();
     }
     if !line_starts_with(&lines, "author=ArchHaven Developers") {
@@ -65,8 +65,8 @@ pub fn is_kanged() {
 fn doorprize() -> ! {
     log_fatal!("integrity", "module modified by 3rd party path={}", MODULE_PROP);
     notify("Daemon Error", "Trying to rename me?", true, 0, None);
-    set("sys.azenith.service", "");
-    set("sys.azenith.state", "stopped");
+    set("sys.spacewar.service", "");
+    set("sys.spacewar.state", "stopped");
     std::process::exit(1);
 }
 
@@ -94,9 +94,9 @@ pub fn check_module_version() {
 
     if !line_starts_with(&lines, &expected) {
         log_fatal!("integrity", "version mismatch expected={} path={}", daemon_version, MODULE_PROP);
-        notify("Daemon Error", "AZenith version mismatch, please reinstall!", true, 0, None);
-        set("sys.azenith.service", "");
-        set("sys.azenith.state", "stopped");
+        notify("Daemon Error", "Spacewar version mismatch, please reinstall!", true, 0, None);
+        set("sys.spacewar.service", "");
+        set("sys.spacewar.state", "stopped");
         std::process::exit(1);
     }
 }

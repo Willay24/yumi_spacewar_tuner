@@ -58,8 +58,8 @@ pub fn main_daemon() -> c_int {
     unsafe {
         if libc::daemon(0, 0) != 0 {
             log_fatal!("daemon", "daemonize failed errno={}", std::io::Error::last_os_error());
-            set("sys.azenith.service", "");
-            set("sys.azenith.state", "stopped");
+            set("sys.spacewar.service", "");
+            set("sys.spacewar.state", "stopped");
             return 1;
         }
     }
@@ -68,8 +68,8 @@ pub fn main_daemon() -> c_int {
     // Take ownership of LOCK_FILE again before starting any threads or helpers.
     if !crate::io::reacquire_running_state_lock() {
         log_fatal!("daemon", "failed to reacquire daemon lock after daemonize");
-        set("sys.azenith.service", "");
-        set("sys.azenith.state", "stopped");
+        set("sys.spacewar.service", "");
+        set("sys.spacewar.state", "stopped");
         return 1;
     }
 
@@ -124,11 +124,11 @@ pub fn main_daemon() -> c_int {
 
     // Initiate PID
     log_info!("daemon", "daemon started pid={}", std::process::id());
-    set("sys.azenith.state", "running");
-    notify("Initializing...", "Starting AZenith service...", false, 0, None);
+    set("sys.spacewar.state", "running");
+    notify("Initializing...", "Starting Spacewar service...", false, 0, None);
     setspid();
 
-    // Migrate legacy persist.sys.azenith* props and files to config.json once,
+    // Migrate legacy persist.sys.spacewar* props and files to config.json once,
     // then load initial config into ctx.config.
     validateprop();
     load_initial_config_files(&mut ctx);
@@ -177,7 +177,7 @@ pub fn main_daemon() -> c_int {
     runthermalcore();
     run_profiler(0, &ctx); // PERFCOMMON
     update_module_description(std::process::id() as i32);
-    fileops::remove_file_best_effort("/dev/.azenithSingleInstance");
+    fileops::remove_file_best_effort("/dev/.spacewarSingleInstance");
 
     /* Main Daemon Loop */
     loop {
@@ -238,9 +238,9 @@ pub fn main_daemon() -> c_int {
         if crate::core::binder_companion_died() {
             log_fatal!("daemon", "binder companion lock released, stopping daemon");
             recorder.finalize(&mut ctx, crate::recorder::StopReason::DaemonStop);
-            notify("Daemon Error", "Binder companion daemon crashed. Stopping AZenith.", false, 0, None);
-            set("sys.azenith.service", "");
-            set("sys.azenith.state", "stopped");
+            notify("Daemon Error", "Binder companion daemon crashed. Stopping Spacewar.", false, 0, None);
+            set("sys.spacewar.service", "");
+            set("sys.spacewar.state", "stopped");
             break;
         }
 
@@ -253,8 +253,8 @@ pub fn main_daemon() -> c_int {
             log_info!("daemon", "shutdown signal received, finalizing recorder");
             recorder.finalize(&mut ctx, crate::recorder::StopReason::DaemonStop);
             crate::screenrec::shutdown();
-            set("sys.azenith.service", "");
-            set("sys.azenith.state", "stopped");
+            set("sys.spacewar.service", "");
+            set("sys.spacewar.state", "stopped");
             break;
         }
 

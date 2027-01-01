@@ -1,9 +1,9 @@
 # Third Party Notices
 
-This project, AZenith, incorporates code and functionality from the following open source projects.
+This project, Spacewar, incorporates code and functionality from the following open source projects.
 
-## AZenith (Apache License 2.0)
-AZenith is licensed under the Apache License, Version 2.0.
+## Spacewar (Apache License 2.0)
+Spacewar is licensed under the Apache License, Version 2.0.
 
 Copyright (C) 2025-2026 Zexshia
 
@@ -119,8 +119,8 @@ SOFTWARE.
 
 All PlayStation 3 and PlayStation 4 system audio assets are copyright © Sony Interactive Entertainment Inc. All rights reserved.
 
-These audio files are **not** covered by AZenith's Apache License 2.0 and remain the exclusive property of Sony Interactive Entertainment Inc. AZenith is an independent, non-commercial project and is not affiliated with, sponsored by, or endorsed by Sony Interactive Entertainment. If you are a rights holder and request removal of these assets, please open an issue or contact the maintainer.
+These audio files are **not** covered by Spacewar's Apache License 2.0 and remain the exclusive property of Sony Interactive Entertainment Inc. Spacewar is an independent, non-commercial project and is not affiliated with, sponsored by, or endorsed by Sony Interactive Entertainment. If you are a rights holder and request removal of these assets, please open an issue or contact the maintainer.
 
 ---
 
-This file must be included with all distributions of AZenith.
+This file must be included with all distributions of Spacewar.

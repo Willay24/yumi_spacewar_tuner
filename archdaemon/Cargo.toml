@@ -1,8 +1,8 @@
 [package]
-name = "azenith-service"
+name = "spacewar-service"
 version = "1.0.0"
 edition = "2024"
-description = "AZenith Core Daemon"
+description = "Spacewar Core Daemon"
 authors = ["Zexshia"]
 
 [dependencies]
@@ -26,7 +26,7 @@ panic = "abort"
 strip = true
 
 [[bin]]
-name = "azenith-service"
+name = "spacewar-service"
 path = "src/main.rs"
 
 [[bin]]

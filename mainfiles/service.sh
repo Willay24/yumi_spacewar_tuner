@@ -17,8 +17,8 @@
 #
 
 readonly MODDIR="${0%/*}"
-readonly BIN_MON="$MODDIR/system/bin/sys.azenith-appmonitoring"
-readonly BIN_SVC="$MODDIR/system/bin/sys.azenith-service"
+readonly BIN_MON="$MODDIR/system/bin/sys.spacewar-appmonitoring"
+readonly BIN_SVC="$MODDIR/system/bin/sys.spacewar-service"
 
 # Wait boot to complete
 until [ "$(getprop sys.boot_completed)" = "1" ]; do 
@@ -29,13 +29,13 @@ done
 echo "BOOTCOUNT=0" > "$MODDIR/count.sh"
 
 # Clear Old Logs and reboot flag (skip when restarted via --rerun so crash logs & pending reboot stay intact)
-if [ "${AZENITH_KEEP_LOGS:-0}" != "1" ]; then
+if [ "${SPACEWAR_KEEP_LOGS:-0}" != "1" ]; then
     "$BIN_SVC" --clearlogs
     rm -f "$MODDIR/reboot"
 fi
 
 # Create/update Cleanup Script atomically
-CLEANUP_DEST="/data/adb/service.d/.azenith_cleanup.sh"
+CLEANUP_DEST="/data/adb/service.d/.spacewar_cleanup.sh"
 if [ -f "$MODDIR/cleanup.sh" ]; then
     if [ ! -f "$CLEANUP_DEST" ] || ! cmp -s "$MODDIR/cleanup.sh" "$CLEANUP_DEST" 2>/dev/null; then
         mkdir -p /data/adb/service.d
@@ -45,11 +45,11 @@ if [ -f "$MODDIR/cleanup.sh" ]; then
     fi
 fi
 
-# Refresh AZenith daemon state
-STATE=$(getprop sys.azenith.state)
-{ [ -z "$STATE" ] || { [ "$STATE" = "running" ] && [ -z "$(/system/bin/toybox pidof sys.azenith-service)" ]; }; } && {
-    setprop sys.azenith.state stopped
-    setprop sys.azenith.service ""
+# Refresh Spacewar daemon state
+STATE=$(getprop sys.spacewar.state)
+{ [ -z "$STATE" ] || { [ "$STATE" = "running" ] && [ -z "$(/system/bin/toybox pidof sys.spacewar-service)" ]; }; } && {
+    setprop sys.spacewar.state stopped
+    setprop sys.spacewar.service ""
 }
 
 # Expose public read access on CPU/GPU telemetry sysfs nodes and API mirror so the app reads via File IO without shell polling
@@ -58,5 +58,5 @@ STATE=$(getprop sys.azenith.state)
 # Exec Binder Companion Daemon
 "$BIN_MON"
 
-# Run AZenith service
+# Run Spacewar service
 sleep 1 && exec "$BIN_SVC" --run

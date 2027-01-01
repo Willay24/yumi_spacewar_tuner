@@ -18,11 +18,11 @@
 
 cleanup_modules() {
 
-    resetprop | awk -F'[][]' '/persist\.sys\.azenith/ {print $2}' | while read -r prop; do
+    resetprop | awk -F'[][]' '/persist\.sys\.spacewar/ {print $2}' | while read -r prop; do
         resetprop -p --delete "$prop"
     done
 
-    for prop in sys.azenith.state sys.azenith.service sys.azenith.litemode; do
+    for prop in sys.spacewar.state sys.spacewar.service sys.spacewar.litemode; do
         resetprop --delete "$prop" 2>/dev/null
     done
 
@@ -39,26 +39,26 @@ cleanup_modules() {
 
     # Wait for PackageManager before uninstalling
     until [ "$(getprop sys.boot_completed)" = "1" ]; do sleep 2; done
-    pm uninstall zx.azenith >/dev/null 2>&1
+    pm uninstall zx.spacewar >/dev/null 2>&1
 
     rm -rf \
-        "/data/adb/.config/AZenith" \
-        "/data/AZenith" \
-        "/data/data/zx.azenith" \
-        "/data/local/tmp/azenith_screenrec" \
-        "/data/local/tmp/azenith_gamelist"
+        "/data/adb/.config/Spacewar" \
+        "/data/Spacewar" \
+        "/data/data/zx.spacewar" \
+        "/data/local/tmp/spacewar_screenrec" \
+        "/data/local/tmp/spacewar_gamelist"
 
     for dir in "/data/adb/ap/bin" "/data/adb/ksu/bin"; do
         rm -rf "$dir/zx"
-        [ -d "$dir" ] && find "$dir" -name "sys.azenith-*" -exec rm -f {} +
+        [ -d "$dir" ] && find "$dir" -name "sys.spacewar-*" -exec rm -f {} +
     done
 }
 
-if [ -f /data/adb/modules/AZenith/disable ]; then
-    [ -f /data/adb/modules/AZenith/module.prop.orig ] && \
-        cp -f /data/adb/modules/AZenith/module.prop.orig /data/adb/modules/AZenith/module.prop
-    rm -f /data/adb/service.d/.azenith_cleanup.sh
-elif [ ! -d /data/adb/modules/AZenith ]; then
+if [ -f /data/adb/modules/Spacewar/disable ]; then
+    [ -f /data/adb/modules/Spacewar/module.prop.orig ] && \
+        cp -f /data/adb/modules/Spacewar/module.prop.orig /data/adb/modules/Spacewar/module.prop
+    rm -f /data/adb/service.d/.spacewar_cleanup.sh
+elif [ ! -d /data/adb/modules/Spacewar ]; then
     cleanup_modules
-    rm -f /data/adb/service.d/.azenith_cleanup.sh
+    rm -f /data/adb/service.d/.spacewar_cleanup.sh
 fi

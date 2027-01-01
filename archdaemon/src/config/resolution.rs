@@ -319,7 +319,7 @@ fn capture_game_snapshot(pkg: &str, cap: GameCapability) -> GameSnapshot {
     let mut snap = GameSnapshot::default();
 
     // Capture any pre-existing device_config game_overlay entry so we never
-    // wipe a value AZenith did not create.
+    // wipe a value Spacewar did not create.
     let dc_res = cmd_service_capture("device_config", &["get", "game_overlay", pkg]);
     if dc_res.exit_code == 0 {
         let v = dc_res.output.trim();
@@ -466,7 +466,7 @@ fn restore_from_snapshot(pkg: &str, snap: Option<&GameSnapshot>, cap: GameCapabi
         cmd.push_str(&format!(" {pkg}"));
         let _ = run_res_cmd(&cmd);
     } else {
-        // AZenith created the mode-2 override where none existed previously.
+        // Spacewar created the mode-2 override where none existed previously.
         let _ = run_res_cmd(&format!("cmd game reset --mode 2 --user {user_id} {pkg}"));
     }
 

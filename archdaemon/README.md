@@ -1,21 +1,21 @@
-# AZenith Service Documentation (`archdaemon`)
+# Spacewar Service Documentation (`archdaemon`)
 
 Complete service documentation for `archdaemon`, the Core Daemon of
-AZenith for Magisk/KernelSU modules on Android.
+Spacewar for Magisk/KernelSU modules on Android.
 
 This document describes the **Cargo (Rust) crate** under `archdaemon/` —
-its binaries (`azenith-service` and standalone `preload`), build setup,
+its binaries (`spacewar-service` and standalone `preload`), build setup,
 module integration, JSON configuration, runtime files, profile engine,
 Standby Charge controller, in-process preloader, and FPS telemetry
 recorder.
 
 > Companion project notes: this repo also ships `sysdaemon` (app monitor
 > + pure-Binder/eBPF FPS supervisor and game-session owner), `thermalcore_bin`
-> (thermal control loop submodule inside `azenith-service`, formerly the
+> (thermal control loop submodule inside `spacewar-service`, formerly the
 > standalone `thermalcore` crate), `profiles_bin` (profile & utility
-> submodule inside `azenith-service`, formerly `binprofiles`),
+> submodule inside `spacewar-service`, formerly `binprofiles`),
 > `archconfig` (shared JSON config crate), and the `manager` app (Manager
-> UI, AZenith Space, and Sidepanel). Those are referenced where relevant
+> UI, Spacewar Space, and Sidepanel). Those are referenced where relevant
 > but are not part of this crate.
 
 ---
@@ -23,42 +23,42 @@ recorder.
 ## 1. Overview
 
 `archdaemon` builds the main daemon binary
-(`/data/adb/modules/AZenith/system/bin/sys.azenith-service`) launched by
+(`/data/adb/modules/Spacewar/system/bin/sys.spacewar-service`) launched by
 the module's `service.sh`. It runs as root, daemonizes, observes the
 foreground application and system state through the files published by
 `sysdaemon`, and orchestrates performance profiles, per-app overrides,
 Standby Charge, in-process game preloading, notifications, and FPS
 telemetry recording for packages listed in
-`gamelist/azenithApplist.json`.
+`gamelist/spacewarApplist.json`.
 
 Actual CPU/GPU/I/O sysfs profile writes and utility commands are
 handled by the in-binary `profiles_bin` submodule. The thermal control
 loop likewise lives in-binary as `thermalcore_bin`, reached by multicall
-name (`sys.azenith-rianixiathermalcore`, `thermal-collector`) or spawned
+name (`sys.spacewar-rianixiathermalcore`, `thermal-collector`) or spawned
 detached via `--thermal-run`. Game-session ownership (which pid is the
 active game) sits in `sysdaemon`; this daemon only consumes the
-resulting `API/gameinfo` session. The `azenith-service` binary also embeds
+resulting `API/gameinfo` session. The `spacewar-service` binary also embeds
 the `vmtouch`-compatible `preload` engine both as a `preload` subcommand
-and as a multicall shim (`sys.azenith-preloadbin` / `preloadbin` / `vmtouch`).
+and as a multicall shim (`sys.spacewar-preloadbin` / `preloadbin` / `vmtouch`).
 
 Both daemons expose pure-Rust rsbinder services: `archdaemon` serves
-`azenith.daemon` (`zx.azenith.ipc.IAZenithDaemon`) and subscribes to
-`sysdaemon`'s `azenith.sysdaemon` telemetry stream; see §5.1.
+`spacewar.daemon` (`zx.spacewar.ipc.ISpacewarDaemon`) and subscribes to
+`sysdaemon`'s `spacewar.sysdaemon` telemetry stream; see §5.1.
 
-Persistent configuration lives in `/data/adb/.config/AZenith/config.json`
+Persistent configuration lives in `/data/adb/.config/Spacewar/config.json`
 (managed via the shared `archconfig` crate and mirrored to
-`/data/data/zx.azenith/API/config.json`). Live runtime state uses
-non-persistent `sys.azenith.*` properties (`state`, `service`,
+`/data/data/zx.spacewar/API/config.json`). Live runtime state uses
+non-persistent `sys.spacewar.*` properties (`state`, `service`,
 `litemode`). Thermalcore configuration is hardcoded in
 `src/thermalcore_bin/constants.rs` (no `persist.sys.rynx.*` props).
 
 | Capability | Detail |
 |---|---|
-| **Binaries** | `azenith-service` (`sys.azenith-service`) + standalone `preload` |
+| **Binaries** | `spacewar-service` (`sys.spacewar-service`) + standalone `preload` |
 | **Profile modes** | `0` common/init, `1` performance, `2` balanced, `3` eco |
-| **Config store** | `/data/adb/.config/AZenith/config.json` (`archconfig`, schema v1) |
-| **Binder IPC** | `azenith.daemon` (`zx.azenith.ipc.IAZenithDaemon`) service + one-way subscription to `azenith.sysdaemon` telemetry |
-| **Logcat tag** | `AZenith` / `AZenith_Profiles` |
+| **Config store** | `/data/adb/.config/Spacewar/config.json` (`archconfig`, schema v1) |
+| **Binder IPC** | `spacewar.daemon` (`zx.spacewar.ipc.ISpacewarDaemon`) service + one-way subscription to `spacewar.sysdaemon` telemetry |
+| **Logcat tag** | `Spacewar` / `Spacewar_Profiles` |
 | **Target** | `aarch64-linux-android`, `armv7-linux-androideabi` (Android 10+) |
 | **Root required** | Yes (`getuid() == 0`) for daemon/CLI; rootless for `preload` |
 | **Build tool** | `cargo ndk` (Rust edition 2024) |
@@ -69,7 +69,7 @@ non-persistent `sys.azenith.*` properties (`state`, `service`,
 
 ```
 archdaemon/
-├── Cargo.toml              # crate manifest: azenith-service 1.0.0, edition 2024
+├── Cargo.toml              # crate manifest: spacewar-service 1.0.0, edition 2024
 ├── Cargo.lock
 ├── README.md
 └── src/
@@ -80,7 +80,7 @@ archdaemon/
     ├── daemon.rs           # main_daemon() startup, binder_companion_lock_watcher, poll() loop
     ├── startup.rs          # integrity checks, companion wait, props->JSON migration
     ├── ipc.rs              # raw libc inotify watchers + debounced event handling
-    ├── binder_ipc.rs       # azenith.daemon rsbinder service + sysdaemon subscriber
+    ├── binder_ipc.rs       # spacewar.daemon rsbinder service + sysdaemon subscriber
     ├── monitor.rs          # system_status parser, lock-free gamelist cache + applist mirror
     ├── profile.rs          # profile dispatch, manual mode, prelaunch, per-app overrides
     ├── bypass/             # Standby Charge (78 nodes, dynamic target/floor, -cbc/-tb)
@@ -107,8 +107,8 @@ archdaemon/
 | `daemon` | `main_daemon()`, `binder_companion_lock_watcher` thread, deadline-driven `nix::poll` main loop, companion-death/signal shutdown (recorder finalize, screenrec stop, module.prop restore) |
 | `startup` | `verify_system_integrity`, `wait_for_binder_companion`, `load_initial_config_files`, `validateprop` (`migrate_props_to_json_once`) |
 | `ipc` | Raw `libc` inotify watchers on config/gamelist/module dirs and the six `API/` files (`current_profile`, `current_modes`, `system_status`, `gameinfo`, `record_cmd`, `screenrec_cmd`); 100 ms/250 ms debounced reloads |
-| `binder_ipc` | Exposes `azenith.daemon` (`IAZenithDaemon`): setProfile, setAutoMode, sendRecordCmd, sendScreenRecCmd, reloadConfig, reloadApplist, callback snapshot/changes; one-way subscriber to `azenith.sysdaemon` with death-recipient reconnect; root/`zx.azenith` UID auth |
-| `monitor` | `system_status` parsing, `get_visible_package`, lock-free `azenithApplist.json` reload + applist mirror |
+| `binder_ipc` | Exposes `spacewar.daemon` (`ISpacewarDaemon`): setProfile, setAutoMode, sendRecordCmd, sendScreenRecCmd, reloadConfig, reloadApplist, callback snapshot/changes; one-way subscriber to `spacewar.sysdaemon` with death-recipient reconnect; root/`zx.spacewar` UID auth |
+| `monitor` | `system_status` parsing, `get_visible_package`, lock-free `spacewarApplist.json` reload + applist mirror |
 | `profile` | `run_profiler` (exec-self `--profiles-run` into `profiles_bin`), Auto/Manual mode, Prelaunch, per-app overrides & restore |
 | `config::rendering` | Smart renderer override (`debug.hwui.renderer`, `profiles_bin` utility `setrender`) |
 | `config::refresh_rate` | Dynamic refresh rate read (`API/system_status`) and apply (`profiles_bin` utility `setrefreshrates`) |
@@ -117,13 +117,13 @@ archdaemon/
 | `bypass` | 78-node `BYPASS_LIST`, dynamic Standby Charge (20% floor, 2% hysteresis), write-ahead `pending_restore`, `-cbc`/`-tb` diagnostics |
 | `preload` | 11-module native `vmtouch` v1.4.1 implementation (`cli`, `walker`, `fileops`, `stats`, `filters`, `dedup`, `pages`, `range`, `size`, `report`, `GamePreload`) |
 | `recorder` | 1 Hz zero-fork telemetry sampler, `current_frametime` delta/histogram (`low1`/`low01`/`jank`), CSV + JSON v3 writer, retention |
-| `screenrec` | Embedded `libazenith_screenrec_*.so` + dex extracted to `/data/local/tmp/azenith_screenrec/`, spawned via `app_process`, driven by `API/screenrec_cmd`, writes `API/screenrec_state`, media-scans output via `/system/bin/content` |
+| `screenrec` | Embedded `libspacewar_screenrec_*.so` + dex extracted to `/data/local/tmp/spacewar_screenrec/`, spawned via `app_process`, driven by `API/screenrec_cmd`, writes `API/screenrec_state`, media-scans output via `/system/bin/content` |
 | `touchrec` | Evdev touchscreen recorder and uinput player (`--touchrec record\|play`) |
-| `gamelist` | Embedded `app_process` dex scanner that builds `gamelist/azenithApplist.json` from installed game-category apps (`--generate-game-list`) |
+| `gamelist` | Embedded `app_process` dex scanner that builds `gamelist/spacewarApplist.json` from installed game-category apps (`--generate-game-list`) |
 | `label` | Direct APK label resolver (`AndroidManifest.xml` + `resources.arsc`) for notifications/sidepanel |
 | `cli` | Handlers for `--config-get`, `--config-set`, `--prelaunch`, `--profile`, `--log`, `--verboselog`, `--clearlogs`, `--rerun`, `--setup-access`, `--set-brightness`, `--add-rules`, etc. |
 | `module` | `is_kanged`, `check_module_version` (`version::FULL_VERSION`), `runthermalcore`, module description updates |
-| `log` | File (`AZenith.log`, `AZenithVerbose.log`, `AZenithPR.log`, 512 KB keep 2) + logcat (`AZenith`/`AZenith_Profiles`) |
+| `log` | File (`Spacewar.log`, `SpacewarVerbose.log`, `SpacewarPR.log`, 512 KB keep 2) + logcat (`Spacewar`/`Spacewar_Profiles`) |
 | `sysprop` / `android_ffi` | Bionic `__system_property_get/set/foreach` + `dlsym` `__system_property_read_callback`, `liblog`, syscalls |
 | `profiles_bin` | CPU/GPU/I/O/chipset profile application and zx utility flags (exec-self `--profiles-run` isolation) |
 | `thermalcore_bin` | Thermal control loop + dataset collector + simulator; multicall names and `--thermal-run` child spawn, `/proc` argv pid scan |
@@ -171,8 +171,8 @@ strip = true
 ```
 
 Outputs:
-* `target/<triple>/release/azenith-service` — packaged as
-  `/data/adb/modules/AZenith/system/bin/sys.azenith-service`.
+* `target/<triple>/release/spacewar-service` — packaged as
+  `/data/adb/modules/Spacewar/system/bin/sys.spacewar-service`.
 * `target/<triple>/release/preload` — standalone host/Termux-buildable
   `vmtouch`-compatible CLI binary (uses only `std + libc`).
 
@@ -180,8 +180,8 @@ Outputs:
 
 `archconfig` (workspace path `../archconfig`), `libc`, `nix` (`poll`,
 `fs`, `time`), `glob`, `serde_json`, `serde`, `inotify`, `postcard`,
-`signal-hook`, and `rsbinder` (archdaemon-side `azenith.daemon` service,
-subscription to `azenith.sysdaemon`, and binder-first calls: notification
+`signal-hook`, and `rsbinder` (archdaemon-side `spacewar.daemon` service,
+subscription to `spacewar.sysdaemon`, and binder-first calls: notification
 DND, package grants, AppOps, deviceidle whitelist, AMS force-stop,
 `am broadcast`; codes resolved by the in-binary VDEX resolver in
 `codes.rs`/`dex.rs` copied from sysdaemon, with the weak
@@ -192,13 +192,13 @@ Pure Rust, zero C build phase.
 
 ## 4. Module integration
 
-1. Install `azenith-service` to
-   `/data/adb/modules/AZenith/system/bin/sys.azenith-service` (`chmod 755`).
-2. `service.sh` launches `sys.azenith-service --run` as root; the daemon
+1. Install `spacewar-service` to
+   `/data/adb/modules/Spacewar/system/bin/sys.spacewar-service` (`chmod 755`).
+2. `service.sh` launches `sys.spacewar-service --run` as root; the daemon
    backgrounds itself via `libc::daemon(0, 0)`.
 3. At startup, `check_module_version()` compares `version::FULL_VERSION`
    against `module.prop`'s `version=` line. On mismatch it logs fatal,
-   notifies the user, sets `sys.azenith.state=stopped`, and exits `1`.
+   notifies the user, sets `sys.spacewar.state=stopped`, and exits `1`.
 
 ---
 
@@ -221,15 +221,15 @@ When launched with `-r` / `--run`:
    `binder_companion_lock_watcher` thread (wakes `poll()` via pipe if
    `sysdaemon` exits).
 6. `read_system_status` + `reload_gamelist_cache` (primes game cache and
-   mirrors `azenithApplist.json` to app API).
-7. Sets `sys.azenith.state=running`.
+   mirrors `spacewarApplist.json` to app API).
+7. Sets `sys.spacewar.state=running`.
 8. `validateprop()` (`migrate_props_to_json_once()`) and
    `load_initial_config_files()`.
 9. `setup_inotify_watchers()`, `binder_ipc::start()` (publishes
-   `azenith.daemon` and subscribes to `azenith.sysdaemon`), `checkstate()`,
+   `spacewar.daemon` and subscribes to `spacewar.sysdaemon`), `checkstate()`,
    `is_kanged()`, `check_module_version()`, `runthermalcore()`,
    `run_profiler(0)` (initial phase), `update_module_description()`, and
-   removes `/dev/.azenithSingleInstance`. (`gameinfo` is written by
+   removes `/dev/.spacewarSingleInstance`. (`gameinfo` is written by
    sysdaemon, not here.)
 10. Enters the main `nix::poll` loop on
     `[inotify_fd, binder_companion_lock_pipe_read]` with dynamic
@@ -245,22 +245,22 @@ When launched with `-r` / `--run`:
 
 ### 5.1 Binder IPC (`src/binder_ipc.rs`)
 
-- **Service**: publishes `azenith.daemon` (`zx.azenith.ipc.IAZenithDaemon`,
+- **Service**: publishes `spacewar.daemon` (`zx.spacewar.ipc.ISpacewarDaemon`,
   protocol v1) on the default Binder context. Transactions: get protocol
   version, register/unregister callback, `setProfile` (also posts profile
   notifications and syncs `lite_mode` on manual Performance), `setAutoMode`,
   `sendRecordCmd`, `sendScreenRecCmd`, `reloadConfig`, `reloadApplist`.
 - **Broadcasts (`src/shell.rs`)**: `am_broadcast` sends
   `FLAG_RECEIVER_FOREGROUND` (`0x01000000`) without
-  `FLAG_INCLUDE_STOPPED_PACKAGES` (`0x20`), so force-stopping `zx.azenith`
+  `FLAG_INCLUDE_STOPPED_PACKAGES` (`0x20`), so force-stopping `zx.spacewar`
   is respected instead of waking `ZenithReceiver`.
-- **Callbacks**: pushes one-way `IAZenithCallback` events (snapshot, profile
+- **Callbacks**: pushes one-way `ISpacewarCallback` events (snapshot, profile
   changed, auto-mode changed, record state changed, screenrec state
   changed) via a dedicated non-blocking dispatcher thread.
 - **Auth**: every transaction checks `calling_uid` is root or the
-  `zx.azenith` app UID.
-- **Sysdaemon subscription**: connects to `azenith.sysdaemon`, registers a
-  one-way `IAZenithSysCallback` (`wantFpsStream=false`), and mirrors
+  `zx.spacewar` app UID.
+- **Sysdaemon subscription**: connects to `spacewar.sysdaemon`, registers a
+  one-way `ISpacewarSysCallback` (`wantFpsStream=false`), and mirrors
   snapshot/gameinfo/system_status/rr_modes events into the local cache.
   A death recipient triggers automatic reconnect with backoff if
   `sysdaemon` restarts.
@@ -269,14 +269,14 @@ When launched with `-r` / `--run`:
 
 ## 6. CLI (`src/main.rs`, `src/cli.rs`, `src/preload/cli.rs`)
 
-Usage: `sys.azenith-service [options]`
+Usage: `sys.spacewar-service [options]`
 
 ### Rootless / multicall commands
 
 | Invocation | Effect |
 |---|---|
 | `preload [OPTIONS] <PATHS...>` | Run built-in `vmtouch` v1.4.1 page-cache tool (`Subcommand` mode) |
-| `sys.azenith-preloadbin` / `preloadbin` / `vmtouch` | Multicall `argv[0]` shim (`StrictCompat` mode) |
+| `sys.spacewar-preloadbin` / `preloadbin` / `vmtouch` | Multicall `argv[0]` shim (`StrictCompat` mode) |
 
 Supported `preload` options: `-t` (touch), `-e` (evict), `-l` (mlock),
 `-L` (mlockall), `-d` (daemon), `-w` (wait), `-P <pidfile>`, `-m <size>`,
@@ -292,16 +292,16 @@ hardlinks), `-i <pat>` (ignore), `-I <pat>` (include), `-b <file>`
 | `-h`, `--help` | Print usage |
 | `-r`, `--run` | Start the daemon |
 | `-V`, `--version` | Print `version::FULL_VERSION` |
-| `-c`, `--clearlogs` | Delete `debug/AZenith*.*` and `sysmon.*`, clear notifications |
+| `-c`, `--clearlogs` | Delete `debug/Spacewar*.*` and `sysmon.*`, clear notifications |
 | `-hn`, `--hidenotifications` / `-sn`, `--shownotifications` | Hide or re-post current profile notification |
 | `-bpl`, `--bypasspathlist` | Print all 78 Standby Charge nodes and existence status |
 | `-rp`, `--restorepending` | Replay `bypasschgconfig/pending_restore` |
 | `-rr`, `--rerun` | Daemonize and run `restartservice` in-process (no sub-binary) |
 | `-sa`, `--setup-access` | Mirror config/applist, remove stale transient app API mirrors, `chmod` telemetry nodes, grant app permissions/whitelist, repair root-owned `shared_prefs` owner |
-| `-actv`, `--appactivity` | Launch `zx.azenith/.MainActivity` |
+| `-actv`, `--appactivity` | Launch `zx.spacewar/.MainActivity` |
 | `--config-get <KEY>` | Read a key from `config.json` (migrates legacy props first if needed) |
 | `--config-set <KEY> <VAL>` | Atomically update a key in `config.json` |
-| `--generate-game-list` | Generate `gamelist/azenithApplist.json` from installed game-category apps via the embedded dump dex (first install only; skipped when an applist already exists) |
+| `--generate-game-list` | Generate `gamelist/spacewarApplist.json` from installed game-category apps via the embedded dump dex (first install only; skipped when an applist already exists) |
 | `-aR`, `--add-rules <PKG> <RULE>` | Add a per-package FPS rule to `debug/fps_rules` (currently `noUprobe`) |
 | `-sb`, `--set-brightness <0.01..1.0>` | Set display brightness now via `cmd display set-brightness` |
 | `-tr`, `--touchrec <record\|play> ...` | Evdev touch recording / uinput playback (`play` accepts speed `0.25–4.0` and loop count) |
@@ -316,8 +316,8 @@ hardlinks), `-i <pat>` (ignore), `-I <pat>` (include), `-b <file>`
 |---|---|
 | `-p`, `--profile <1\|2\|3>` | Apply performance / balanced / eco manually (blocked in Auto mode; `0` rejected) |
 | `-pl`, `--prelaunch <PKG>` | Pre-apply profile/renderer/resolution before game launch (waits ≤ 2500 ms for daemon ack) |
-| `-l`, `--log <TAG> <LVL> <MSG...>` | Write external log (level 0–4, tag `AZenith_Profiles`) |
-| `-vl`, `--verboselog <TAG> <LVL> <MSG...>` | Write verbose log to `AZenithVerbose.log` |
+| `-l`, `--log <TAG> <LVL> <MSG...>` | Write external log (level 0–4, tag `Spacewar_Profiles`) |
+| `-vl`, `--verboselog <TAG> <LVL> <MSG...>` | Write verbose log to `SpacewarVerbose.log` |
 | `-cbc`, `--checkbypasschg` | Full Standby Charge diagnostic scan |
 | `-tb`, `--testbypass [--path=]<NODE>` | Single-node 10 s Standby Charge test |
 
@@ -325,10 +325,10 @@ hardlinks), `-i <pat>` (ignore), `-I <pat>` (include), `-b <file>`
 
 ## 7. Runtime paths (`src/core.rs`)
 
-Config base: `/data/adb/.config/AZenith` (`<cfg>`).
-App mirror base: `/data/data/zx.azenith/API` (`<app>`). Only `config.json`
-and `gamelist/azenithApplist.json` are mirrored there; transient IPC state
-is served over `azenith.daemon`/`azenith.sysdaemon` Binder instead, and
+Config base: `/data/adb/.config/Spacewar` (`<cfg>`).
+App mirror base: `/data/data/zx.spacewar/API` (`<app>`). Only `config.json`
+and `gamelist/spacewarApplist.json` are mirrored there; transient IPC state
+is served over `spacewar.daemon`/`spacewar.sysdaemon` Binder instead, and
 stale legacy mirrors are deleted by `--setup-access` (`cli.rs:565-577`).
 
 | Path | Purpose |
@@ -342,17 +342,17 @@ stale legacy mirrors are deleted by `--setup-access` (`cli.rs:565-577`).
 | `<cfg>/API/screenrec_cmd`, `<cfg>/API/screenrec_state`, `screenrec.log` | Screen recorder command input, state output, child log |
 | `<cfg>/API/current_fps`, `<cfg>/API/current_frametime` | FPS & frametime streams published by `sysdaemon` |
 | `<cfg>/API/system_status` | Focus/system state published by `sysdaemon` (`background_apps` is no longer published or read) |
-| `<cfg>/gamelist/azenithApplist.json` | Per-game config JSON (mirrored to `<app>/azenithApplist.json`) |
+| `<cfg>/gamelist/spacewarApplist.json` | Per-game config JSON (mirrored to `<app>/spacewarApplist.json`) |
 | `<cfg>/daemon_state` | Saved renderer, refresh rate, DND, mode, and standby target |
 | `<cfg>/prelaunch` | Atomic prelaunch trigger file (unlinked by daemon as ack) |
 | `<cfg>/binder_companion.lock` | Companion `sysdaemon` POSIX instance lock (legacy `java.lock` removed at sysdaemon seed) |
 | `<cfg>/bypasschgconfig/pending_restore`, `last_check` | Write-ahead test restore guard & last `-cbc` scan verdicts |
 | `<cfg>/frameratedata/<pkg>_<yyyyMMdd_HHmmss>.{csv,json}` | Recorded telemetry sessions |
-| `<cfg>/debug/AZenith.log`, `AZenithVerbose.log`, `<cfg>/preload/AZenithPR.log` | Logs (512 KB, keep 2) |
-| `/data/adb/modules/AZenith/{module.prop,update,remove}` | Module metadata & update/uninstall triggers |
-| `/dev/.azenithSingleInstance` | Boot sentinel removed once daemon startup finishes |
+| `<cfg>/debug/Spacewar.log`, `SpacewarVerbose.log`, `<cfg>/preload/SpacewarPR.log` | Logs (512 KB, keep 2) |
+| `/data/adb/modules/Spacewar/{module.prop,update,remove}` | Module metadata & update/uninstall triggers |
+| `/dev/.spacewarSingleInstance` | Boot sentinel removed once daemon startup finishes |
 
-Inotify watches `<cfg>/`, `<cfg>/gamelist/`, and `/data/adb/modules/AZenith/`
+Inotify watches `<cfg>/`, `<cfg>/gamelist/`, and `/data/adb/modules/Spacewar/`
 as directories, plus individual file watches on `API/current_profile`,
 `API/current_modes`, `API/system_status`, `API/gameinfo`,
 `API/record_cmd`, and `API/screenrec_cmd` (deliberately avoiding an
@@ -373,15 +373,15 @@ daemon).
 * **Features**: `app_preload`, `preload_budget`, `clear_bg`, `app_priority`, `dnd`, `fstrim`, `thermalcore` (enabled by default on fresh configs)
 * **Preferences**: `schedtunes`, `walttunes`, `justintime`, `disable_trace`, `kill_logd`, `disable_thermal`, `use_fpsgo`, `fpsged`
 * **Standby Charge**: `standby_chg` (alias `bypass_chg`), `standby_path` (alias `bypass_path`, default `"NEED_SETUP"`)
-* **Per-game (`azenithApplist.json`)**: `perf_lite_mode`, `dnd_on_gaming`, `app_priority`, `game_preload`, `refresh_rate`, `renderer`, `resolution_downscale`, `resolution_fps`, `bypass_charging`
+* **Per-game (`spacewarApplist.json`)**: `perf_lite_mode`, `dnd_on_gaming`, `app_priority`, `game_preload`, `refresh_rate`, `renderer`, `resolution_downscale`, `resolution_fps`, `bypass_charging`
 
 ### 8.2 Runtime system properties
 
 | Property | Meaning |
 |---|---|
-| `sys.azenith.state` | `running` / `stopped` |
-| `sys.azenith.service` | Daemon PID or empty |
-| `sys.azenith.litemode` | `0` / `1` (read by `profiles_bin`) |
+| `sys.spacewar.state` | `running` / `stopped` |
+| `sys.spacewar.service` | Daemon PID or empty |
+| `sys.spacewar.litemode` | `0` / `1` (read by `profiles_bin`) |
 | `debug.hwui.renderer`, `ro.build.version.sdk` | Read-only system queries |
 
 Thermalcore configuration (data path, sensor path, actuator auto-detect,
@@ -392,7 +392,7 @@ cleanup/uninstall scripts remove them when present.
 ### 8.2.1 Thermalcore decision log & simulator
 
 * **Decision log**: `<DEFAULT_DATA_PATH>/thermal-decisions.jsonl`
-  (`/data/adb/.config/AZenith/debug/thermal-decisions.jsonl`). One JSONL
+  (`/data/adb/.config/Spacewar/debug/thermal-decisions.jsonl`). One JSONL
   line per controller tick, flushed per line; when the active file reaches
   `DECISION_LOG_MAX_BYTES` (4 MiB) it rotates to `thermal-decisions.jsonl.1`
   (active + one backup). Fields: `t_mono_ms`, `t_wall_s`,
@@ -407,7 +407,7 @@ cleanup/uninstall scripts remove them when present.
   ready), `bandit_arm`,
   `bandit_context`, `bandit_active`, `bandit_shielded`, `bandit_arm_pulls`,
   `bandit_arm_mean_reward`, `blended_intensity`, `actuator_mode`,
-  `azenith_profile`.
+  `spacewar_profile`.
   Temperatures are deci-degrees C (360 = 36.0°C); timestamps are monotonic
   milliseconds and epoch seconds. Logging failures disable only the logger
   and never block control. ThermalCore runs alongside the stock vendor
@@ -490,10 +490,10 @@ At startup, `validateprop()` calls `migrate_props_to_json_once()`:
 
 1. If `config.json` does not exist yet, walks bionic properties via
    `__system_property_foreach` (2-arg callback) + `dlsym`-resolved
-   `__system_property_read_callback`, migrates legacy `persist.sys.azenith*`
-   / `persist.sys.azenithconf.*` props and legacy files into `config.json`,
-   and copies runtime state into `sys.azenith.{state,service,litemode}`.
-2. Deletes all legacy `persist.sys.azenith*` and `persist.sys.rianixia.*`
+   `__system_property_read_callback`, migrates legacy `persist.sys.spacewar*`
+   / `persist.sys.spacewarconf.*` props and legacy files into `config.json`,
+   and copies runtime state into `sys.spacewar.{state,service,litemode}`.
+2. Deletes all legacy `persist.sys.spacewar*` and `persist.sys.rianixia.*`
    properties via `resetprop -p --delete`.
 
 ---
@@ -576,9 +576,9 @@ Auto-stops on `GameClosed`, `PkgChanged`, or `DaemonStop`.
 
 ### 10.1 Screen recorder & touch recorder (`src/screenrec.rs`, `src/touchrec.rs`)
 
-* **Screen recorder**: embedded `libazenith_screenrec_arm{64,32}.so` +
-  `azenith_screenrec.dex` are extracted lazily to
-  `/data/local/tmp/azenith_screenrec/` and launched via embedded
+* **Screen recorder**: embedded `libspacewar_screenrec_arm{64,32}.so` +
+  `spacewar_screenrec.dex` are extracted lazily to
+  `/data/local/tmp/spacewar_screenrec/` and launched via embedded
   `app_process64`/`app_process32`. `API/screenrec_cmd` accepts
   `start <width> <height> <bitrate> <fps> [audio_mode] <outPath>` and
   `stop` (250 ms debounce); state is written to `API/screenrec_state`
@@ -602,7 +602,7 @@ Auto-stops on `GameClosed`, `PkgChanged`, or `DaemonStop`.
 Transsion battery/charger sysfs paths.
 
 * **Dynamic Standby (`handle_dynamic_bypass`)**: active whenever a
-  tracked AZenith app is running (`gamestart.is_some()`) and the screen
+  tracked Spacewar app is running (`gamestart.is_some()`) and the screen
   is effectively on (respecting the 10 s screen-off grace), independent
   of the active performance profile (respects temporary session overrides,
   per-app `bypass_charging` overrides, and falls back to global
@@ -635,9 +635,9 @@ Transsion battery/charger sysfs paths.
 
 ## 12. Logging
 
-* Tag: `AZenith` (and `AZenith_Profiles` for external profile logs).
-* Files: `debug/AZenith.log`, `debug/AZenithVerbose.log`,
-  `preload/AZenithPR.log` (512 KB rotation, keep 2).
+* Tag: `Spacewar` (and `Spacewar_Profiles` for external profile logs).
+* Files: `debug/Spacewar.log`, `debug/SpacewarVerbose.log`,
+  `preload/SpacewarPR.log` (512 KB rotation, keep 2).
 * Levels: `debug` / `info` / `warn` / `error` / `fatal` via `log_*!`
   macros; `debug_mode` cached from `archconfig` (5 s TTL).
 
@@ -647,7 +647,7 @@ Transsion battery/charger sysfs paths.
 
 * Developed by @Zexshia and @rianixia (Telegram).
 * Credits: @Kombat, @Kaminarich, @Rem01Gaming.
-* Based on the legacy Encore Tweaks Daemon / AZenith C daemon.
+* Based on the legacy Encore Tweaks Daemon / Spacewar C daemon.
 * Licensed under the **Apache License, Version 2.0** — see headers in `src/`.
 
 ---
@@ -657,7 +657,7 @@ Transsion battery/charger sysfs paths.
 | Document | Purpose |
 |---|---|
 | `../README.md` | Project overview & installation |
-| `../sysdaemon/README.md` | App monitor + FPS supervisor (`sys.azenith-appmonitoring`) |
+| `../sysdaemon/README.md` | App monitor + FPS supervisor (`sys.spacewar-appmonitoring`) |
 | `../DAEMONWORKFLOWS.md` | Cross-daemon interaction & IPC flows |
 | `../.github/workflows/build.yml` | CI build (Cargo NDK for all Rust binaries) |
 | `../.github/scripts/verify.sh` | Build-time version injection |

@@ -684,7 +684,7 @@ fn create_uinput_touchscreen(max_x: i32, max_y: i32) -> Option<RawFd> {
         }
 
         let mut uidev: UinputUserDev = mem::zeroed();
-        let name = b"azenith-touch-virtual";
+        let name = b"spacewar-touch-virtual";
         uidev.name[..name.len()].copy_from_slice(name);
         uidev.id = InputId {
             bustype: BUS_VIRTUAL,

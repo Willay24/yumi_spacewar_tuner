@@ -2,7 +2,7 @@
 name = "archconfig"
 version = "1.0.0"
 edition = "2024"
-description = "AZenith shared JSON configuration"
+description = "Spacewar shared JSON configuration"
 authors = ["Zexshia"]
 
 [dependencies]

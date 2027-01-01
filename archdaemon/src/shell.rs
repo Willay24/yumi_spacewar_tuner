@@ -156,7 +156,7 @@ pub fn capture_tool(program: &str, args: &[&str]) -> Option<String> {
 /// (`SHELL_COMMAND_TRANSACTION` on `activity`), falling back to spawning `am`.
 pub fn am_broadcast(action: &str, component: &str, extras: &[&str]) -> bool {
     // Use FLAG_RECEIVER_FOREGROUND (0x01000000) without FLAG_INCLUDE_STOPPED_PACKAGES (0x20)
-    // so force-stopping zx.azenith is respected instead of immediately respawning the app.
+    // so force-stopping zx.spacewar is respected instead of immediately respawning the app.
     let mut args: Vec<&str> = vec![
         "broadcast", "-a", action, "-n", component, "-f", "0x01000000",
     ];

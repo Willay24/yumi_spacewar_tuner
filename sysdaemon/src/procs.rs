@@ -21,7 +21,7 @@ use std::sync::atomic::{AtomicI32, Ordering};
 use crate::log::{info, warn};
 use crate::state::is_app;
 
-const SIDEPANEL_APP_PKG: &str = "zx.azenith";
+const SIDEPANEL_APP_PKG: &str = "zx.spacewar";
 const SIDEPANEL_PROTECTED_ADJ: i32 = -800;
 static CACHED_APP_PID: AtomicI32 = AtomicI32::new(0);
 
@@ -95,7 +95,7 @@ pub(crate) fn scan_apps() -> Vec<AppProc> {
     out
 }
 
-/// Kill any lingering libsu RootService process for the manager (`zx.azenith:root:*`,
+/// Kill any lingering libsu RootService process for the manager (`zx.spacewar:root:*`,
 /// running as uid 0). Called when a game session ends and `gameinfo` clears to NULL.
 pub(crate) fn kill_sidepanel_root_procs() {
     let Ok(rd) = fs::read_dir("/proc") else { return; };
@@ -105,7 +105,7 @@ pub(crate) fn kill_sidepanel_root_procs() {
         if md.uid() != 0 { continue; }
         let Some(name) = process_name(pid) else { continue };
         let trimmed = name.trim();
-        if trimmed.starts_with("zx.azenith:root:") {
+        if trimmed.starts_with("zx.spacewar:root:") {
             let rc = unsafe { libc::kill(pid, libc::SIGKILL) };
             if rc == 0 {
                 info!("killed lingering sidepanel root process: {trimmed} pid={pid}");
@@ -114,7 +114,7 @@ pub(crate) fn kill_sidepanel_root_procs() {
     }
 }
 
-/// Find the main `zx.azenith` app process PID, using a cached PID fast-path.
+/// Find the main `zx.spacewar` app process PID, using a cached PID fast-path.
 fn find_sidepanel_app_pid() -> Option<i32> {
     let cached = CACHED_APP_PID.load(Ordering::Relaxed);
     if cached > 0 && process_name(cached).as_deref().map(str::trim) == Some(SIDEPANEL_APP_PKG) {
@@ -134,7 +134,7 @@ fn find_sidepanel_app_pid() -> Option<i32> {
     None
 }
 
-/// Protect (`protect = true`) or release (`protect = false`) the `zx.azenith`
+/// Protect (`protect = true`) or release (`protect = false`) the `zx.spacewar`
 /// process from LMKD by adjusting `/proc/<pid>/oom_score_adj`.
 pub(crate) fn protect_sidepanel_oom(protect: bool) {
     if protect {
@@ -163,8 +163,8 @@ pub(crate) fn broadcast_show_sidepanel(pkg: &str) -> bool {
     let status = Command::new("/system/bin/am")
         .args([
             "broadcast",
-            "-a", "zx.azenith.ACTION_SHOW_SIDEPANEL",
-            "-n", "zx.azenith/zx.azenith.receiver.ZenithReceiver",
+            "-a", "zx.spacewar.ACTION_SHOW_SIDEPANEL",
+            "-n", "zx.spacewar/zx.spacewar.receiver.ZenithReceiver",
             "--es", "sidepanel_package", pkg,
             "--es", "sidepanel_pkg", pkg,
         ])

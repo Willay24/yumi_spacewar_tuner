@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="mainfiles/module.banner.jpg" alt="AZenith Banner" width="100%">
+  <img src="mainfiles/module.banner.jpg" alt="Spacewar Banner" width="100%">
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 
 ## Overview
 
-**AZenith** is an All-In-One (AIO) Universal Performance module for
+**Spacewar** is an All-In-One (AIO) Universal Performance module for
 Android — built to work across devices and ROMs, and designed to
 respect your preferences: nothing is forced, every tweak is opt-in and
 stays fully under your control.
@@ -28,7 +28,7 @@ ThermalCore, Standby Charge, FPS Recorder, Screen Recorder, Touch Macro)
 and **sysdaemon** (pure-binder app monitor + multi-source FPS client).
 Together they auto-switch performance profiles when a game runs, tune
 kernel scheduling, record real frametime stats, and put an in-game
-AZenith Space & Sidepanel overlay on screen — over direct Rust Binder
+Spacewar Space & Sidepanel overlay on screen — over direct Rust Binder
 IPC without shell-forking in the hot path.
 
 ---
@@ -110,7 +110,7 @@ falling back to the global values otherwise:
 
 ### Profiles
 
-AZenith switches profile automatically depending on what you need —
+Spacewar switches profile automatically depending on what you need —
 gaming in foreground → Performance, battery saver on → ECO,
 everything else → Balanced (with a 10 s screen-off grace and 30 s
 foreground-away grace before dropping back).
@@ -121,7 +121,7 @@ you want.
 
 ### Custom Governor
 
-AZenith lets you set a custom CPU governor **per profile** — pick
+Spacewar lets you set a custom CPU governor **per profile** — pick
 your own governor for Performance, Balanced and ECO instead of the
 stock defaults:
 
@@ -150,7 +150,7 @@ Replaces legacy Bypass Charging for supported devices:
 
 ### Preference Tweaks
 
-AZenith ships extra add-on tweaks you can enable or disable whenever
+Spacewar ships extra add-on tweaks you can enable or disable whenever
 you like — flip each one on/off from the tweaks screen and it applies
 immediately:
 
@@ -176,10 +176,10 @@ Magisk):
 
 ## For Developers (ROM Integration)
 
-**ROM-Integrated AZenith**: system-level service for custom ROMs —
-single `vendor.azenith-service` binary, AIDL interface, init rc,
+**ROM-Integrated Spacewar**: system-level service for custom ROMs —
+single `vendor.spacewar-service` binary, AIDL interface, init rc,
 sepolicy. See the
-[RomIntegratedAZenith](https://github.com/Liliya2727/RomIntegratedAZenith)
+[RomIntegratedSpacewar](https://github.com/Liliya2727/RomIntegratedAZenith)
 repository.
 
 ---

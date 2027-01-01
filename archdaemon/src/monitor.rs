@@ -176,7 +176,7 @@ pub fn reload_gamelist_cache_at(ctx: &mut crate::core::DaemonContext, path: &str
     drop(cache);
     drop(_mutex);
 
-    if path == GAMELIST && std::path::Path::new("/data/data/zx.azenith/API").exists() {
+    if path == GAMELIST && std::path::Path::new("/data/data/zx.spacewar/API").exists() {
         let tmp = format!("{}.tmp", crate::core::GAMELIST_APP);
         if fs::write(&tmp, &content).is_ok() {
             use std::os::unix::fs::PermissionsExt;
@@ -201,7 +201,7 @@ mod tests {
     fn tmp_file(tag: &str, content: &str) -> std::path::PathBuf {
         let n = SEQ.fetch_add(1, Ordering::Relaxed);
         let p = std::env::temp_dir().join(format!(
-            "azenith_test_{}_{}_{}",
+            "spacewar_test_{}_{}_{}",
             std::process::id(),
             tag,
             n

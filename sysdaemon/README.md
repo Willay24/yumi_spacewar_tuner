@@ -1,7 +1,7 @@
-# AZenith System Monitor Documentation (`sysdaemon`)
+# Spacewar System Monitor Documentation (`sysdaemon`)
 
 Complete service documentation for `sysdaemon`, the app-monitor and FPS
-supervisor daemon of AZenith for Magisk/KernelSU modules on Android.
+supervisor daemon of Spacewar for Magisk/KernelSU modules on Android.
 
 This document describes the **Cargo (Rust) service binary** under
 `sysdaemon/` — its pure-Binder observation architecture, native VDEX/DEX
@@ -14,7 +14,7 @@ self-tests.
 > here), `thermalcore_bin` submodule inside archdaemon (formerly the
 > standalone `thermalcore` crate), `profiles_bin` submodule inside
 > archdaemon (formerly `binprofiles`), `archconfig` (shared JSON config
-> crate), and the `manager` app (Manager UI, AZenith Space, and
+> crate), and the `manager` app (Manager UI, Spacewar Space, and
 > Sidepanel). Those are referenced where relevant but are not part of
 > this crate.
 
@@ -23,26 +23,26 @@ self-tests.
 ## 1. Overview
 
 `sysdaemon` is a single, self-contained daemon binary
-(`/data/adb/modules/AZenith/system/bin/sys.azenith-appmonitoring`)
+(`/data/adb/modules/Spacewar/system/bin/sys.spacewar-appmonitoring`)
 launched by the module's `service.sh`. It runs as root, daemonizes,
 resolves Android framework Binder transaction codes natively from
 `boot-framework.vdex` / `framework.jar` (zero JVM / `app_process`),
 registers an `IProcessObserver` with ActivityManager, polls
 `IPowerManager` / `INotificationManager` / `IBatteryPropertiesRegistrar`
 / `IDisplayManager` over Binder, reads task recents and focused root task
-info, exposes live telemetry over the `azenith.sysdaemon` Binder service
-(`zx.azenith.ipc.IAZenithSysDaemon`), and atomically publishes
+info, exposes live telemetry over the `spacewar.sysdaemon` Binder service
+(`zx.spacewar.ipc.ISpacewarSysDaemon`), and atomically publishes
 `API/system_status` (focused app first line + system state),
 `API/gameinfo` (the single active game session pid, see §5.4),
 `rr_modes.json`, `API/current_fps`, and `API/current_frametime`.
 Transient state is served over Binder rather than mirrored to
-`/data/data/zx.azenith/API/`. `background_apps` is no longer published:
+`/data/data/zx.spacewar/API/`. `background_apps` is no longer published:
 nothing consumes it since the session moved here.
 An idle daemon does not touch the disk.
 
 It is primarily **observation only**: it applies no CPU governors and kills
 no background apps. The one direct control action it exposes is a
-`TX_SET_REFRESH_RATE` transaction on `azenith.sysdaemon` (SurfaceFlinger
+`TX_SET_REFRESH_RATE` transaction on `spacewar.sysdaemon` (SurfaceFlinger
 transaction `1035`, matching mode ID from `rr_modes.json` with ±2 Hz
 fallback) for low-latency refresh-rate switches from manager/sidepanel
 clients. `archdaemon` and the manager app consume the published files or
@@ -59,7 +59,7 @@ FPS Recorder (`low1` / `low01` / `jank`).
 | **Focus tracking** | `IProcessObserver` + 1 s `getFocusedRootTaskInfo` (`getFocusedStackInfo` on API < 31) |
 | **Recents** | `IActivityTaskManager.getTasks` / `IActivityManager.getRecentTasks` every 2 s |
 | **FPS sources** | `binder` (64-bit eBPF) → `tracefs` fallback → `uprobe` (64-bit) → `surfaceflinger` → `windowmanager` (pure Binder, no `app_process`) |
-| **Binder service** | `azenith.sysdaemon` (`zx.azenith.ipc.IAZenithSysDaemon`) with one-way `IAZenithSysCallback` stream + `TX_SET_REFRESH_RATE` (SF `1035`) |
+| **Binder service** | `spacewar.sysdaemon` (`zx.spacewar.ipc.ISpacewarSysDaemon`) with one-way `ISpacewarSysCallback` stream + `TX_SET_REFRESH_RATE` (SF `1035`) |
 | **Logcat tag** | `daemon` (mirrored from `sysmon.log`) |
 | **Target** | `aarch64-linux-android`, `armv7-linux-androideabi` (Android 10+) |
 | **Root required** | Yes (`getuid() == 0`), single instance via `binder_companion.lock` |
@@ -70,7 +70,7 @@ FPS Recorder (`low1` / `low01` / `jank`).
 
 ```
 sysdaemon/
-├── Cargo.toml              # crate manifest: azenith-appmonitoring 1.0.0, edition 2024
+├── Cargo.toml              # crate manifest: spacewar-appmonitoring 1.0.0, edition 2024
 ├── Cargo.lock
 ├── LICENSE                 # GNU GPL v3.0
 ├── README.md
@@ -84,7 +84,7 @@ sysdaemon/
     ├── dex.rs              # native mmap VDEX/DEX/CDEX & framework.jar ZIP field resolver
     ├── codes.rs            # transaction-code registry + FNV-1a hashed cache
     ├── rbinder.rs          # rsbinder transport wrapper (service cache, transact, dump_service)
-    ├── binder_ipc.rs       # azenith.sysdaemon rsbinder service + one-way callback dispatcher
+    ├── binder_ipc.rs       # spacewar.sysdaemon rsbinder service + one-way callback dispatcher
     ├── observer.rs         # IProcessObserver -> mpsc channel -> worker + AMS death recipient
     ├── procs.rs            # /proc process table scanner (pid, pkg, uid, oom_score_adj, main)
     ├── focused.rs          # 1 s focused root-task poll + taskId extractor + --focused test
@@ -106,7 +106,7 @@ sysdaemon/
 | `dex` | Zero-JVM read-only `mmap` parser for `/system/framework/boot-framework.vdex` (DEX/CDEX) and `framework.jar` (Stored DEX) |
 | `codes` | Resolves 18 base + 2 conditional `TRANSACTION_*` codes via `dex::resolve_queries`; caches under `debug/codes.<sdk>.<inc>` |
 | `rbinder` | Pure-Rust `rsbinder` transport: process state + thread pool, service lookup cache, `transact()` (exception-header consuming), `parcel_words()` (10 MiB cap), `dump_service()` via temp file. No `libbinder_ndk` link |
-| `binder_ipc` | Publishes `azenith.sysdaemon` (`IAZenithSysDaemon`: protocol version, register/unregister callback, `setWantFpsStream`) with root/`zx.azenith` UID auth; pushes one-way `IAZenithSysCallback` snapshot/gameInfo/fps/systemStatus/rrModes events via non-blocking dispatcher; retries service registration 10 × 2 s |
+| `binder_ipc` | Publishes `spacewar.sysdaemon` (`ISpacewarSysDaemon`: protocol version, register/unregister callback, `setWantFpsStream`) with root/`zx.spacewar` UID auth; pushes one-way `ISpacewarSysCallback` snapshot/gameInfo/fps/systemStatus/rrModes events via non-blocking dispatcher; retries service registration 10 × 2 s |
 | `observer` | `IProcessObserver` callbacks → `mpsc` channel → worker thread; on AMS death retries reconnect/re-register every 1 s for up to 60 s |
 | `procs` | `/proc` process table scan (`pid`, `pkg`, `uid`, `oom_score_adj`, `main`), `:suffix` stripping |
 | `focused` | 1 s `getFocusedRootTaskInfo` / `getFocusedStackInfo` correction poll + `focused_task_id()` for `windowmanager` FPS |
@@ -154,9 +154,9 @@ panic = 'abort'
 strip = true
 ```
 
-Output: `target/<triple>/release/azenith-appmonitoring` — packaged by
+Output: `target/<triple>/release/spacewar-appmonitoring` — packaged by
 `.github/scripts/compile_zip.sh` as
-`/data/adb/modules/AZenith/system/bin/sys.azenith-appmonitoring`.
+`/data/adb/modules/Spacewar/system/bin/sys.spacewar-appmonitoring`.
 
 ### 3.4 Dependencies
 
@@ -196,7 +196,7 @@ sources. Pure Rust, no C build phase. No shell forks anywhere in the daemon.
     500 ms status poller, dumps `rr_modes.json`), `state::seed()` (`/proc`
     initial scan; latches the game session if seeded focus is a gamelist
     package and writes `gameinfo`/`system_status`), `binder_ipc::start()`
-    (publishes `azenith.sysdaemon` and starts the callback dispatcher),
+    (publishes `spacewar.sysdaemon` and starts the callback dispatcher),
     `focused::start()` (1 s poll).
 12. Monitors `archdaemon`'s `API/.lock` (`fcntl` lock) and exits cleanly
     when `archdaemon` releases its lock; otherwise joins the `rsbinder`
@@ -253,7 +253,7 @@ once at seed.
 
 Dumped once at startup via `rbinder::dump_service("SurfaceFlinger")` to
 `<cfg>/rr_modes.json` (no app mirror; delivered to clients over
-`azenith.sysdaemon` callbacks). On API ≤ 30 the framework
+`spacewar.sysdaemon` callbacks). On API ≤ 30 the framework
 SF dump enumerates no modes (only `activeConfig` + vendor HWC debug
 info); rates are then recovered from the `DisplayInfo` parcel's
 `supportedModes` (whitelist scan, gated on containing the active rate),
@@ -264,7 +264,7 @@ so the manager's picker still gets the real list.
 `sysdaemon` owns the active game session, modelled on Encore's
 single-`active_game_pid` design:
 
-- **Latch**: when a package listed in `gamelist/azenithApplist.json`
+- **Latch**: when a package listed in `gamelist/spacewarApplist.json`
   comes to the foreground (including newly spawned games detected via
   focused root task info), its pid becomes the session pid and is
   written to `API/gameinfo` (`<pkg> <pid> <uid>` + `Time:` line; no app
@@ -369,9 +369,9 @@ mode) or retries the same source (pinned mode).
 
 ## 8. Runtime paths
 
-Config base: `/data/adb/.config/AZenith` (`<cfg>`).
+Config base: `/data/adb/.config/Spacewar` (`<cfg>`).
 No app-side mirrors are written for transient state; clients read it over
-`azenith.sysdaemon` Binder or the root files below.
+`spacewar.sysdaemon` Binder or the root files below.
 
 | Path | Purpose |
 |---|---|
@@ -430,8 +430,8 @@ by shelling out to `getprop`):
 | Document | Purpose |
 |---|---|
 | `../README.md` | Project overview & installation |
-| `../archdaemon/README.md` | Core daemon (`sys.azenith-service`) |
-| `../archdaemon/README.md` (`thermalcore_bin`) | Thermal control loop multicall (`sys.azenith-rianixiathermalcore`) |
+| `../archdaemon/README.md` | Core daemon (`sys.spacewar-service`) |
+| `../archdaemon/README.md` (`thermalcore_bin`) | Thermal control loop multicall (`sys.spacewar-rianixiathermalcore`) |
 | `../DAEMONWORKFLOWS.md` | Cross-daemon interaction & IPC flows |
 | `../.github/workflows/build.yml` | CI build (Cargo NDK for all Rust binaries) |
 | `../.github/scripts/verify.sh` | Build-time version injection |

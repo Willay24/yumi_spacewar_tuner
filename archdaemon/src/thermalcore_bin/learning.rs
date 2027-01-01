@@ -352,7 +352,7 @@ mod tests {
             .map(|d| d.as_nanos())
             .unwrap_or(0);
         std::env::temp_dir().join(
-            format!("azenith-learning-{}-{}-{}", label, std::process::id(), nanos)
+            format!("spacewar-learning-{}-{}-{}", label, std::process::id(), nanos)
         )
     }
 

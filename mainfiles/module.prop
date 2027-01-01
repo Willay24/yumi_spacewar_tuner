@@ -1,8 +1,8 @@
-id=AZenith
-name=AZenith火
+id=Spacewar
+name=Spacewar火
 version=
 versionCode=
 author=ArchHaven Developers
-description=One, Two, Three! AZenith has arrived!
+description=One, Two, Three! Spacewar has arrived!
 updateJson=https://raw.githubusercontent.com/Liliya2727/AZenith/main/update.json
 banner=module.banner.jpg

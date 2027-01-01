@@ -13,7 +13,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 
-//! `sysdaemon` Binder service (`azenith.sysdaemon` / `zx.azenith.ipc.IAZenithSysDaemon`).
+//! `sysdaemon` Binder service (`spacewar.sysdaemon` / `zx.spacewar.ipc.ISpacewarSysDaemon`).
 //!
 //! Owns live telemetry & monitoring state:
 //!   - `gameInfo` (`pkg`, `pid`, `uid`)
@@ -21,8 +21,8 @@
 //!   - `systemStatusRaw`
 //!   - `rrModesJson`
 //!
-//! Enforces strict `calling_uid` authorization (root uid 0 or `zx.azenith` uid)
-//! on every transaction and pushes updates to registered `oneway IAZenithSysCallback`
+//! Enforces strict `calling_uid` authorization (root uid 0 or `zx.spacewar` uid)
+//! on every transaction and pushes updates to registered `oneway ISpacewarSysCallback`
 //! clients (both Manager app and `archdaemon`) over a non-blocking dispatcher thread.
 
 use std::fs;
@@ -40,22 +40,22 @@ use rsbinder::{
 
 use crate::log::{debug, info, warn};
 
-pub(crate) const SERVICE_NAME: &str = "azenith.sysdaemon";
+pub(crate) const SERVICE_NAME: &str = "spacewar.sysdaemon";
 pub(crate) const PROTOCOL_VERSION: i32 = 1;
-const SYS_DESCRIPTOR: &str = "zx.azenith.ipc.IAZenithSysDaemon";
-const APP_DATA_DIR: &str = "/data/data/zx.azenith";
-const RR_MODES_PATH: &str = "/data/adb/.config/AZenith/rr_modes.json";
-const CURRENT_RR_PATH: &str = "/data/adb/.config/AZenith/current_rr.txt";
+const SYS_DESCRIPTOR: &str = "zx.spacewar.ipc.ISpacewarSysDaemon";
+const APP_DATA_DIR: &str = "/data/data/zx.spacewar";
+const RR_MODES_PATH: &str = "/data/adb/.config/Spacewar/rr_modes.json";
+const CURRENT_RR_PATH: &str = "/data/adb/.config/Spacewar/current_rr.txt";
 const SF_TX_SET_ACTIVE_CONFIG: TransactionCode = 1035;
 
-// IAZenithSysDaemon transaction codes.
+// ISpacewarSysDaemon transaction codes.
 const TX_GET_PROTOCOL_VERSION: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const TX_REGISTER_CALLBACK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 const TX_UNREGISTER_CALLBACK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 2;
 const TX_SET_WANT_FPS_STREAM: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 3;
 const TX_SET_REFRESH_RATE: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 4;
 
-// IAZenithSysCallback oneway transaction codes.
+// ISpacewarSysCallback oneway transaction codes.
 const CB_ON_SNAPSHOT: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const CB_ON_GAME_INFO_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 const CB_ON_FPS_UPDATED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 2;
@@ -246,7 +246,7 @@ fn seed_snapshot_from_disk() -> SysSnapshot {
             snap.rr_modes_json = trimmed.to_string();
         }
     }
-    if let Ok(raw) = fs::read_to_string("/data/adb/.config/AZenith/API/gameinfo") {
+    if let Ok(raw) = fs::read_to_string("/data/adb/.config/Spacewar/API/gameinfo") {
         if let Some(first) = raw.lines().next() {
             let mut it = first.split_whitespace();
             if let Some(pkg) = it.next() {
@@ -539,7 +539,7 @@ fn run_dispatcher(rx: mpsc::Receiver<DispatchEvent>) {
     }
 }
 
-/// Start the `azenith.sysdaemon` Binder service and dispatcher thread.
+/// Start the `spacewar.sysdaemon` Binder service and dispatcher thread.
 pub(crate) fn start() {
     if STARTED.swap(true, Ordering::SeqCst) {
         return;

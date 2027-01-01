@@ -203,7 +203,7 @@ mod tests {
     #[test]
     fn node_still_latched_detects_stuck_on_val() {
         let dir = std::env::temp_dir();
-        let path = dir.join(format!("azenith_latch_test_{}", std::process::id()));
+        let path = dir.join(format!("spacewar_latch_test_{}", std::process::id()));
         let path_str = path.to_str().unwrap();
 
         std::fs::write(&path, "1\n").unwrap();

@@ -12,7 +12,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
-// AZenith app monitor daemon — pure binder, no shell fork, no profile logic.
+// Spacewar app monitor daemon — pure binder, no shell fork, no profile logic.
 //
 // Companion to the service daemon: observes apps over binder only.
 // It only observes and publishes:
@@ -124,13 +124,13 @@ core::arch::global_asm!(
 );
 
 /// Configuration directory of the module.
-pub(crate) const CFG_DIR: &str = "/data/adb/.config/AZenith";
+pub(crate) const CFG_DIR: &str = "/data/adb/.config/Spacewar";
 /// Focused app (first line) + system status, published under API/ for
 /// archdaemon and the manager app.
-pub(crate) const STATUS_FILE: &str = "/data/adb/.config/AZenith/API/system_status";
+pub(crate) const STATUS_FILE: &str = "/data/adb/.config/Spacewar/API/system_status";
 /// Instance lock, shared with archdaemon's liveness probe/watcher.
-pub(crate) const LOCK_FILE: &str = "/data/adb/.config/AZenith/binder_companion.lock";
-const ARCHDAEMON_LOCK_FILE: &str = "/data/adb/.config/AZenith/.lock";
+pub(crate) const LOCK_FILE: &str = "/data/adb/.config/Spacewar/binder_companion.lock";
+const ARCHDAEMON_LOCK_FILE: &str = "/data/adb/.config/Spacewar/.lock";
 const ARCHDAEMON_WAIT_MAX_MS: u64 = 30_000;
 const ARCHDAEMON_POLL_MS: u64 = 250;
 
@@ -319,7 +319,7 @@ fn main() {
     // The rsbinder thread pool was started by rbinder::init() above.
     init_status(); // display callback + screen/saver/zen/battery
     seed();        // process table + initial system_status/gameinfo
-    binder_ipc::start(); // expose azenith.sysdaemon over rsbinder
+    binder_ipc::start(); // expose spacewar.sysdaemon over rsbinder
     focused::start(); // correct a foreground callback missed by AMS
     info!("ready, waiting for callbacks from AMS");
     let _ = rsbinder::ProcessState::join_thread_pool();

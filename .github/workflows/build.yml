@@ -1,4 +1,4 @@
-name: AZenith
+name: Spacewar
 
 on:
   pull_request:
@@ -45,7 +45,7 @@ jobs:
         include:
           - name: Daemon
             dir: archdaemon
-            bin: azenith-service
+            bin: spacewar-service
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -102,15 +102,15 @@ jobs:
         run: |
           cargo ndk -t arm64-v8a -t armeabi-v7a build --release
           mkdir -p out target/dex-build
-          cp target/aarch64-linux-android/release/libazenith_screenrec.so out/libazenith_screenrec_arm64.so
-          cp target/armv7-linux-androideabi/release/libazenith_screenrec.so out/libazenith_screenrec_arm32.so
+          cp target/aarch64-linux-android/release/libspacewar_screenrec.so out/libspacewar_screenrec_arm64.so
+          cp target/armv7-linux-androideabi/release/libspacewar_screenrec.so out/libspacewar_screenrec_arm32.so
           ANDROID_JAR=$(ls -1 "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)
           D8_JAR=$(ls -1 "$ANDROID_HOME"/build-tools/*/lib/d8.jar | sort -V | tail -n 1)
           javac --release 11 -cp "$ANDROID_JAR" -d target/dex-build \
-            java/zx/azenith/screenrec/ScreenRecMain.java
+            java/zx/spacewar/screenrec/ScreenRecMain.java
           java -cp "$D8_JAR" com.android.tools.r8.D8 --min-api 26 --output target/dex-build \
-            target/dex-build/zx/azenith/screenrec/*.class
-          cp target/dex-build/classes.dex out/azenith_screenrec.dex
+            target/dex-build/zx/spacewar/screenrec/*.class
+          cp target/dex-build/classes.dex out/spacewar_screenrec.dex
           ls -lh out/
 
       - name: Build gamelist dex
@@ -120,10 +120,10 @@ jobs:
           ANDROID_JAR=$(ls -1 "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)
           D8_JAR=$(ls -1 "$ANDROID_HOME"/build-tools/*/lib/d8.jar | sort -V | tail -n 1)
           javac --release 11 -cp "$ANDROID_JAR" -d archdaemon/gamelist/target/dex-build \
-            archdaemon/gamelist/java/zx/azenith/gamelist/GameListMain.java
+            archdaemon/gamelist/java/zx/spacewar/gamelist/GameListMain.java
           java -cp "$D8_JAR" com.android.tools.r8.D8 --min-api 26 --output archdaemon/gamelist/target/dex-build \
-            archdaemon/gamelist/target/dex-build/zx/azenith/gamelist/*.class
-          cp archdaemon/gamelist/target/dex-build/classes.dex archdaemon/gamelist/out/azenith_gamelist.dex
+            archdaemon/gamelist/target/dex-build/zx/spacewar/gamelist/*.class
+          cp archdaemon/gamelist/target/dex-build/classes.dex archdaemon/gamelist/out/spacewar_gamelist.dex
           ls -lh archdaemon/gamelist/out/
 
       - name: Compile ${{ matrix.name }}
@@ -151,7 +151,7 @@ jobs:
           if-no-files-found: error
 
   build-sysdaemon:
-    name: Build AZenith Binder Monitor
+    name: Build Spacewar Binder Monitor
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -203,7 +203,7 @@ jobs:
             cargo install cargo-ndk
           fi
 
-      - name: Compile AZenith Binder Monitor
+      - name: Compile Spacewar Binder Monitor
         working-directory: ./sysdaemon
         run: |
           if [ "$V_TYPE" == "experimental" ]; then
@@ -213,17 +213,17 @@ jobs:
               cargo ndk -t arm64-v8a -t armeabi-v7a build --release
             LLVM_STRIP="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip"
             "$LLVM_STRIP" --strip-all --remove-section=.comment \
-              "target/aarch64-linux-android/release/azenith-appmonitoring" \
-              "target/armv7-linux-androideabi/release/azenith-appmonitoring"
+              "target/aarch64-linux-android/release/spacewar-appmonitoring" \
+              "target/armv7-linux-androideabi/release/spacewar-appmonitoring"
           fi
 
-      - name: Upload AZenith Binder Monitor Artifact
+      - name: Upload Spacewar Binder Monitor Artifact
         uses: actions/upload-artifact@v7.0.1
         with:
           name: rust-sysdaemon
           path: |
-            sysdaemon/target/aarch64-linux-android/${{ env.RUST_PROFILE }}/azenith-appmonitoring
-            sysdaemon/target/armv7-linux-androideabi/${{ env.RUST_PROFILE }}/azenith-appmonitoring
+            sysdaemon/target/aarch64-linux-android/${{ env.RUST_PROFILE }}/spacewar-appmonitoring
+            sysdaemon/target/armv7-linux-androideabi/${{ env.RUST_PROFILE }}/spacewar-appmonitoring
           retention-days: 1
           if-no-files-found: error
 
@@ -268,7 +268,7 @@ jobs:
       - name: Decode keystore
         env:
           KEYSTORE: ${{ secrets.KEYSTORE }}
-        run: echo "$KEYSTORE" | base64 -d > manager/app/azenith.jks
+        run: echo "$KEYSTORE" | base64 -d > manager/app/spacewar.jks
 
       - name: Build Manager APK
         working-directory: ./manager
@@ -285,7 +285,7 @@ jobs:
 
       - name: Cleanup Temporary Keystore
         if: always()
-        run: rm -f manager/app/azenith.jks
+        run: rm -f manager/app/spacewar.jks
 
       - name: Rename and Verify Manager APK
         run: |
@@ -299,7 +299,7 @@ jobs:
           VERSION_CODE=$(git rev-list HEAD --count)
           SHORT_SHA=$(git rev-parse --short HEAD)
           APK_DIR=$(dirname "$APK_PATH")
-          RENAMED_APK="${APK_DIR}/AZenith-${VERSION}-${VERSION_CODE}-${SHORT_SHA}-${VERSION_TYPE}.apk"
+          RENAMED_APK="${APK_DIR}/Spacewar-${VERSION}-${VERSION_CODE}-${SHORT_SHA}-${VERSION_TYPE}.apk"
           mv "$APK_PATH" "$RENAMED_APK"
           BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$RENAMED_APK"
@@ -309,7 +309,7 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: azenith-apk
+          name: spacewar-apk
           path: manager/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
 
@@ -375,7 +375,7 @@ jobs:
       - name: Download Manager APK
         uses: actions/download-artifact@v4
         with:
-          name: azenith-apk
+          name: spacewar-apk
           path: manager/app/build/outputs/apk/${{ env.APK_SUBDIR }}
 
       - name: Restore Executable Permissions
@@ -393,7 +393,7 @@ jobs:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
           COMMIT_URL: ${{ github.event.head_commit.url }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TITLE: AZenith
+          TITLE: Spacewar
         run: |
           if [ -n "$CHAT_ID" ] && [ -n "$BOT_TOKEN" ]; then
             export VERSION=$(git rev-list --count HEAD)

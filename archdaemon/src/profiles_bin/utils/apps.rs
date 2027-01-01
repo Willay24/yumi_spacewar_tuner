@@ -20,7 +20,7 @@ use std::path::Path;
 use std::process::Command;
 
 const PROTECTED_EXACT: &[&str] = &[
-    "zx.azenith",
+    "zx.spacewar",
     "android",
     "system",
     "com.android.systemui",

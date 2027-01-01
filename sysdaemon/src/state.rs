@@ -354,10 +354,10 @@ pub(crate) fn write_atomic(path: &str, data: &str) -> bool {
     true
 }
 
-const GAMEINFO_PATH: &str = "/data/adb/.config/AZenith/API/gameinfo";
-const APP_API_DIR: &str = "/data/data/zx.azenith/API";
-const APP_GAMEINFO_PATH: &str = "/data/data/zx.azenith/API/gameinfo";
-const GAMELIST_PATH: &str = "/data/adb/.config/AZenith/gamelist/azenithApplist.json";
+const GAMEINFO_PATH: &str = "/data/adb/.config/Spacewar/API/gameinfo";
+const APP_API_DIR: &str = "/data/data/zx.spacewar/API";
+const APP_GAMEINFO_PATH: &str = "/data/data/zx.spacewar/API/gameinfo";
+const GAMELIST_PATH: &str = "/data/adb/.config/Spacewar/gamelist/spacewarApplist.json";
 /// How long a session package may stay out of the foreground before the
 /// drop_foreground timeout clears it (mirrors archdaemon's former limit).
 const SESSION_AWAY_TIMEOUT: Duration = Duration::from_secs(30);
@@ -426,7 +426,7 @@ pub(crate) fn active_session_pkg() -> Option<String> {
     st().session.as_ref().map(|(pkg, _, _)| pkg.clone())
 }
 
-/// Re-assert LMKD protection on `zx.azenith` while a game session is active
+/// Re-assert LMKD protection on `zx.spacewar` while a game session is active
 /// (ActivityManager may reset `oom_score_adj` on process state transitions).
 pub(crate) fn maintain_sidepanel_oom() {
     if active_session_pkg().is_some() && crate::fps::is_sidepanel_enabled() {
@@ -1125,8 +1125,8 @@ pub(crate) fn seed() {
     // Legacy outputs from before the system_status rename: no reader
     // remains for either file, delete them so they cannot be mistaken
     // for current state.
-    let _ = fs::remove_file("/data/adb/.config/AZenith/app_status");
-    let _ = fs::remove_file("/data/adb/.config/AZenith/background_apps");
+    let _ = fs::remove_file("/data/adb/.config/Spacewar/app_status");
+    let _ = fs::remove_file("/data/adb/.config/Spacewar/background_apps");
     flush_session_gameinfo();
     publish("startup");
 }

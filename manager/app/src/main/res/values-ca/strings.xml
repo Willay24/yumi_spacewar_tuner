@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Sobre AZenith</string>
+    <string name="about_spacewar">Sobre Spacewar</string>
     <string name="about_source_code">Veure el codi font a %1$s&lt;br/&gt;Uniu-vos al nostre canal %2$s</string>
     <string name="accent_color">Color d\'accent</string>
     <string name="all_checks_finished">Totes les comprovacions finalitzades</string>
-    <string name="all_set">Tot a punt, ja podeu utilitzar AZenith</string>
+    <string name="all_set">Tot a punt, ja podeu utilitzar Spacewar</string>
     <string name="allow_verbose_log">Registre detallat del dimoni</string>
     <string name="android_version">Versió d\'Android</string>
-    <string name="app_name">AZenith</string>
+    <string name="app_name">Spacewar</string>
     <string name="app_name_settings">Nom de l\'aplicació</string>
     <string name="app_priority">Prioritat de l\'aplicació</string>
     <string name="app_priority_control">Control de prioritat de l\'aplicació</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Configuració de l\'aplicació</string>
     <string name="appearance">Aparença</string>
     <string name="applist_title">Llista d\'aplicacions</string>
-    <string name="azenith_version">Versió d\'AZenith</string>
+    <string name="spacewar_version">Versió d\'Spacewar</string>
     <string name="balanced_io_scheduler">Planificador d\'E/S equilibrat</string>
     <string name="balanced_io_scheduler_desc">Planificador utilitzat pel perfil equilibrat</string>
     <string name="balanced_mali_gov">Governador de GPU Mali equilibrat</string>
     <string name="balanced_mali_gov_desc">Governador de GPU utilitzat pel perfil equilibrat</string>
     <string name="banner">Bàner</string>
     <string name="bcharging">Alimentació de derivació</string>
-    <string name="bcharging_desc">Configura la funció d\'alimentació de derivació d\'AZenith</string>
+    <string name="bcharging_desc">Configura la funció d\'alimentació de derivació d\'Spacewar</string>
     <string name="bypass_not_supported">El dispositiu actual no admet aquesta funció</string>
     <string name="cd_app_icon">Icona de l\'aplicació</string>
     <string name="cd_back">Tornar</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Es requereix reinici</string>
     <string name="dialog_restore_confirm">Restaurar</string>
     <string name="dialog_restore_fail_title">Error en la restauració</string>
-    <string name="dialog_start_hw_test_content">AZenith realitzarà una prova de caiguda de tensió al node de la bateria interna. El diagnòstic és segur i dura uns segons.</string>
+    <string name="dialog_start_hw_test_content">Spacewar realitzarà una prova de caiguda de tensió al node de la bateria interna. El diagnòstic és segur i dura uns segons.</string>
     <string name="dialog_start_hw_test_title">Iniciar prova de maquinari?</string>
     <string name="dialog_switch_node_content">Voleu forçar el canvi de l\'objectiu de configuració de derivació a [%1$s]?</string>
     <string name="dialog_switch_node_title">Canviar el node de control?</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Combina els filtres per reduir la llista d\'aplicacions</string>
     <string name="filter_sheet_count">Es mostren %1$d aplicacions</string>
     <string name="filter_group_type">Tipus d\'aplicació</string>
-    <string name="filter_group_service">Servei AZenith</string>
+    <string name="filter_group_service">Servei Spacewar</string>
     <string name="filter_group_system">Aplicacions del sistema</string>
     <string name="filter_system_show">Tots</string>
     <string name="filter_system_only">Només</string>
@@ -128,13 +128,13 @@
 
     <string name="game_preload">Precàrrega de jocs</string>
     <string name="game_preload_desc">Precarrega les llibreries d\'execució en iniciar el joc</string>
-    <string name="gamespace_boot_link">Enllaçant amb el dimoni d\'AZenith</string>
+    <string name="gamespace_boot_link">Enllaçant amb el dimoni d\'Spacewar</string>
     <string name="gamespace_boot_ready">Llest</string>
     <string name="gamespace_boot_scan">Escanejant la biblioteca de jocs</string>
     <string name="gamespace_boot_tune">Aplicant el perfil de rendiment</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for AZenith</string>
-    <string name="gamespace_enable">Mostra AZenith Space al llançador</string>
-    <string name="gamespace_enable_desc">Afegeix una drecera d\'AZenith Space al llançador</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar</string>
+    <string name="gamespace_enable">Mostra Spacewar Space al llançador</string>
+    <string name="gamespace_enable_desc">Afegeix una drecera d\'Spacewar Space al llançador</string>
     <string name="gamespace_enter">Entra a l\'Espai de jocs</string>
     <string name="gamespace_enter_desc">Passa a l\'entorn ara mateix</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -167,10 +167,10 @@
     <string name="label_recommended">Recomanat</string>
     <string name="label_system">Sistema</string>
     <string name="learn_more">Saber-ne més</string>
-    <string name="learn_more_desc">Documentació, codi font, registre de canvis i explicació del funcionament intern d\'AZenith per entendre com es implementen les funcions i com personalitzar-les de manera segura</string>
+    <string name="learn_more_desc">Documentació, codi font, registre de canvis i explicació del funcionament intern d\'Spacewar per entendre com es implementen les funcions i com personalitzar-les de manera segura</string>
     <string name="lets_go">Començar</string>
     <string name="master_switch">Interruptor principal</string>
-    <string name="master_switch_desc">Permet que AZenith configuri aquesta app</string>
+    <string name="master_switch_desc">Permet que Spacewar configuri aquesta app</string>
     <string name="max_val">Màxim (%1$d)</string>
     <string name="memory_killer">Neteja de memòria</string>
     <string name="memory_killer_desc">Allibera memòria RAM en iniciar el joc</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">Ajustos</string>
     <string name="next">Següent</string>
     <string name="no">No</string>
-    <string name="notif_ch_profiles">Perfils d\'AZenith</string>
-    <string name="notif_ch_system">Sistema d\'AZenith</string>
+    <string name="notif_ch_profiles">Perfils d\'Spacewar</string>
+    <string name="notif_ch_system">Sistema d\'Spacewar</string>
     <string name="off_label">Desactivat</string>
     <string name="on_label">Activat</string>
     <string name="perf_lite_mode">Mode de rendiment lleuger</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">Mode d\'aplicació</string>
     <string name="selinux_permissive">Mode permissiu</string>
     <string name="selinux_status">Estat de SELinux</string>
-    <string name="setting_up">Configurant AZenith…</string>
+    <string name="setting_up">Configurant Spacewar…</string>
     <string name="settings">Configuració</string>
     <string name="sfl_latency">Latència de SurfaceFlinger</string>
     <string name="sfl_latency_desc">Optimitza els paràmetres de SurfaceFlinger per reduir la latència de visualització i millorar la resposta tàctil</string>
@@ -302,14 +302,14 @@
     <string name="str_author">Autor</string>
     <string name="str_auto_mode">Mode automàtic</string>
     <string name="str_available_nodes">Nodes objectiu disponibles (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">AZenith està a punt!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar està a punt!</string>
     <string name="str_backup_configuration">Còpia de seguretat de la configuració</string>
     <string name="str_backup_content_detected_select">S\'ha detectat contingut de còpia de seguretat, seleccioneu els elements a restaurar:</string>
     <string name="str_backup_restore">Còpia de seguretat i restauració</string>
     <string name="str_banner_updated">Imatge actualitzada</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Data de compilació</string>
-    <string name="str_by_using_per_app_refresh_rate">En activar la freqüència de refresc per a aquesta aplicació, la freqüència de refresc de la pantalla serà gestionada completament per AZenith</string>
+    <string name="str_by_using_per_app_refresh_rate">En activar la freqüència de refresc per a aquesta aplicació, la freqüència de refresc de la pantalla serà gestionada completament per Spacewar</string>
     <string name="str_changelog">Registre de canvis</string>
     <string name="str_channel">Canal</string>
     <string name="str_check_environment">Comprovar entorn d\'execució</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Iniciar aplicació</string>
     <string name="str_launch_compatibility_check">Iniciar comprovació de compatibilitat</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Ajustem uns quants paràmetres bàsics</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Concediu permisos de root a AZenith</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Concediu permisos de root a Spacewar</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Carregar fitxer de còpia de seguretat desat</string>
     <string name="str_logs_diagnostics">Registres i diagnòstic</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">Vista prèvia</string>
     <string name="str_restore_configuration">Restaurar configuració</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">S\'han denegat els permisos de root; AZenith necessita permisos de root per funcionar</string>
+    <string name="str_root_access_denied">S\'han denegat els permisos de root; Spacewar necessita permisos de root per funcionar</string>
     <string name="str_root_access_granted">Permisos de root obtinguts, tot a punt!</string>
     <string name="str_run_diagnostics_above_or_check">Executeu el diagnòstic anterior, o comproveu si el nucli inclou nodes d\'alimentació de derivació</string>
     <string name="str_safely_test">Comprovar la compatibilitat del dispositiu de manera segura</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">Benvingut a</string>
     <string name="str_you_re_all_set">Configuració completada</string>
     <string name="support_us">Dona\'ns suport</string>
-    <string name="support_us_desc">Ajuda al desenvolupament perquè AZenith continuï millorant</string>
+    <string name="support_us_desc">Ajuda al desenvolupament perquè Spacewar continuï millorant</string>
     <string name="tap_haptic_feedback">Resposta hàptica</string>
     <string name="theme">Tema</string>
     <string name="theme_desc">Personalitzar tema i color d\'accent</string>
@@ -405,20 +405,20 @@
     <string name="toast_log_gather_fail">Error en recollir registres</string>
     <string name="toast_log_save_fail">Error en desar registres</string>
     <string name="toast_log_save_success">Registres desats correctament!</string>
-    <string name="toast_log_saved">Registre desat a /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Registre desat a /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Reiniciant servei</string>
     <string name="toast_settings_reset">Configuració restablerta</string>
     <string name="toast_update_success">Actualització instal·lada correctament!</string>
     <string name="trim_filesystem">Optimització Trim del sistema de fitxers</string>
     <string name="trim_filesystem_desc">Recupera blocs de memòria flash inactius de la partició del sistema per millorar el rendiment de lectura/escriptura d\'E/S</string>
     <string name="uninstall">Desinstal·lar</string>
-    <string name="uninstall_confirm_content">Desinstal·lar el mòdul eliminarà tots els fitxers relacionats amb AZenith; cal reiniciar el dispositiu per fer efectiu. Voleu continuar?</string>
+    <string name="uninstall_confirm_content">Desinstal·lar el mòdul eliminarà tots els fitxers relacionats amb Spacewar; cal reiniciar el dispositiu per fer efectiu. Voleu continuar?</string>
     <string name="unknown_app">Aplicació desconeguda</string>
     <string name="unknown_package">Paquet desconegut</string>
     <string name="version_format">Versió %1$s</string>
     <string name="walt_tunes">Ajust del governador WALT</string>
     <string name="walt_tunes_desc">Optimitza els paràmetres del governador WALT per millorar la velocitat de resposta de la planificació de la CPU</string>
-    <string name="welcome_azenith">Benvingut a AZenith</string>
+    <string name="welcome_spacewar">Benvingut a Spacewar</string>
     <string name="yes">Sí</string>
     <string name="str_use_scroll_animation">Utilitza l\'animació de desplaçament</string>
     <string name="str_use_scroll_animation_summary">Habilita l\'animació de lliscament entre pàgines</string>
@@ -426,7 +426,7 @@
     <string name="disable_tweak_desc">Pausa els ajustos de perfil, el governador de CPU i les anul·lacions del planificador d\'E/S</string>
     <string name="gov_settings">Configuració del governador</string>
     <string name="gov_settingsdesc">Configura el governador i els planificadors</string>
-    <string name="gov_settingsdesc2">Configura els governadors de CPU i GPU i els planificadors d\'E/S aplicats a cada perfil d\'AZenith.</string>
+    <string name="gov_settingsdesc2">Configura els governadors de CPU i GPU i els planificadors d\'E/S aplicats a cada perfil d\'Spacewar.</string>
     <string name="presets">Valors predefinits</string>
     <string name="str_bypass_need_setup">El camí de càrrega directa encara no s\'ha configurat. Completa primer la configuració mitjançant la Comprovació de compatibilitat.</string>
     <string name="reboot_required_content">Aquesta opció requereix reiniciar per aplicar-se. Vols continuar?</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">Personalització</string>
     <string name="personalization_desc">Color d\'accent, imatge de banner i efectes d\'interfície</string>
     <string name="show_notifications">Mostra les notificacions del perfil actual</string>
-    <string name="dialog_exit_confirm_title">Tancar AZenith?</string>
+    <string name="dialog_exit_confirm_title">Tancar Spacewar?</string>
     <string name="dialog_exit_confirm_content">Esteu segur que voleu sortir de l\'aplicació?</string>
     <string name="dialog_exit_confirm_button">Sortida</string>
     <string name="spec_material_you">Material tu</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">Seleccionat</string>
     <string name="str_unavailable_snapdragon">Aquesta opció només està disponible per a dispositius Snapdragon.</string>
     <string name="str_unavailable_mediatek">Aquesta opció només està disponible per als dispositius MediaTek.</string>
-    <string name="send_logs_title">Envia registres d\'AZenith</string>
+    <string name="send_logs_title">Envia registres d\'Spacewar</string>
     <string name="str_unknown_soc">Desconegut (%1$s)</string>
     <string name="color_preset_vivid">Vivo</string>
     <string name="color_preset_warm">càlid</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">Totes les biblioteques de tercers que utilitza aquesta aplicació</string>
     <string name="str_libraries_used">Biblioteques de codi obert</string>
     <string name="str_licenses">Llicències</string>
-    <string name="str_project_license_desc">AZenith és un programari gratuït i de codi obert, publicat sota la llicència Apache 2.0.</string>
+    <string name="str_project_license_desc">Spacewar és un programari gratuït i de codi obert, publicat sota la llicència Apache 2.0.</string>
     <string name="str_update_channel">Actualitza el canal</string>
     <string name="str_view_full_license">Veure la llicència completa</string>
     <string name="str_view_on_github">Veure a GitHub</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Incompleta (recuperada)</string>
     <string name="gamespace_active_profiles">Perfils actius</string>
     <string name="gamespace_all_apps">Totes les apps</string>
-    <string name="gamespace_boost_desc">Inicia directament amb el governador d\'AZenith, thermalcore i planificació FPSGO</string>
-    <string name="gamespace_boost_title">Impuls de jocs AZenith</string>
-    <string name="gamespace_engine_store">Motor AZenith</string>
-    <string name="launch_azenith_space">Obre AZenith Space</string>
-    <string name="launch_azenith_space_desc">Obre AZenith Space per gaudir d\'un centre de jocs estil consola, perfils ràpids i controls per a comandament.</string>
+    <string name="gamespace_boost_desc">Inicia directament amb el governador d\'Spacewar, thermalcore i planificació FPSGO</string>
+    <string name="gamespace_boost_title">Impuls de jocs Spacewar</string>
+    <string name="gamespace_engine_store">Motor Spacewar</string>
+    <string name="launch_spacewar_space">Obre Spacewar Space</string>
+    <string name="launch_spacewar_space_desc">Obre Spacewar Space per gaudir d\'un centre de jocs estil consola, perfils ràpids i controls per a comandament.</string>
     <string name="gamespace_hint_select">Selecciona</string>
     <string name="gamespace_hint_play">Juga</string>
     <string name="gamespace_hint_open">Obre</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">Ajustos</string>
     <string name="gamespace_hint_wallpaper">Fons</string>
     <string name="gamespace_perf_thermal">Rendiment i tèrmica</string>
-    <string name="gamespace_perf_thermal_desc">Fes que AZenith ajusti FPSGO, la GPU i els límits tèrmics per tu.</string>
+    <string name="gamespace_perf_thermal_desc">Fes que Spacewar ajusti FPSGO, la GPU i els límits tèrmics per tu.</string>
     <string name="gamespace_play_game">Juga</string>
     <string name="gamespace_spotlight">Destacats</string>
     <string name="gamespace_tab_games">Jocs</string>
@@ -636,12 +636,12 @@
     <string name="gamespace_tuned">Activat</string>
     <string name="gamespace_untuned">Desactivat</string>
     <string name="gamespace_exit_title">Vols sortir de Game Space?</string>
-    <string name="gamespace_exit_desc">Tanca la interfície de Game Space i torna a AZenith, o tanca també AZenith.</string>
-    <string name="zx_gamespace_name">AZenith Space</string>
+    <string name="gamespace_exit_desc">Tanca la interfície de Game Space i torna a Spacewar, o tanca també Spacewar.</string>
+    <string name="zx_gamespace_name">Spacewar Space</string>
     <string name="gamespace_exit_shell">Surt de Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Torna a la vista d\'app estàndard</string>
-    <string name="gamespace_exit_app">Surt d\'AZenith</string>
-    <string name="gamespace_exit_app_subtitle">Tanca AZenith completament</string>
+    <string name="gamespace_exit_app">Surt d\'Spacewar</string>
+    <string name="gamespace_exit_app_subtitle">Tanca Spacewar completament</string>
     <string name="gamespace_info_module">Estat del mòdul</string>
     <string name="gamespace_info_pid">PID del servei</string>
     <string name="gamespace_info_battery">Bateria</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">Tanca la biblioteca</string>
     <string name="gamespace_library_loading">Carregant apps…</string>
     <string name="gamespace_library_no_enabled">Encara no hi ha apps activades</string>
-    <string name="gamespace_library_no_enabled_desc">Activa l\'ajust de rendiment d\'AZenith per a qualsevol app per veure-la aquí.</string>
+    <string name="gamespace_library_no_enabled_desc">Activa l\'ajust de rendiment d\'Spacewar per a qualsevol app per veure-la aquí.</string>
     <string name="gamespace_library_clear_filter">Mostra totes les apps</string>
     <string name="gamespace_library_browse_all">Explora totes les apps</string>
     <string name="gamespace_search_hint">Escriu per cercar apps a Game Space</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">Gestiona pistes, afegeix fitxers d\'àudio (OGG, MP3, FLAC) o canvia la música activa</string>
     <string name="bgm_add_track">Afegeix música</string>
     <string name="bgm_reset_playlist">Restableix per defecte</string>
-    <string name="bgm_default_track_name">Tema d\'AZenith</string>
+    <string name="bgm_default_track_name">Tema d\'Spacewar</string>
     <string name="bgm_delete_track">Elimina la pista</string>
     <string name="bgm_playing">Reproduint</string>
     <string name="bgm_stopped">En pausa</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">Més informació</string>
     <string name="thermalcore_vendor_handoff_title">Cessió del control tèrmic</string>
     <string name="thermalcore_vendor_handoff_info">Activar ThermalCore atura de manera segura els dimonis tèrmics del fabricant que entrin en conflicte i canvia la política de zones tèrmiques a user_space mantenint llegibles els sensors thermal_zone. Desactivar-lo restaura les polítiques del nucli i reinicia els serveis tèrmics del fabricant; es recomana reiniciar si s\'havien suspès propietats tèrmiques del fabricant.</string>
-    <string name="uninstall_desc">Elimina el mòdul AZenith i els seus fitxers d\'aquest dispositiu</string>
+    <string name="uninstall_desc">Elimina el mòdul Spacewar i els seus fitxers d\'aquest dispositiu</string>
     <string name="pers_corner_rounded">Arrodonida</string>
     <string name="pers_corner_smooth">Suau</string>
     <string name="pers_corner_soft">Tova</string>
@@ -902,8 +902,8 @@
     <string name="gamespace_settings_auto_mode_desc">Mantén el dimoni en mode actiu en lloc de pausar-lo amb la pantalla apagada</string>
     <string name="gamespace_settings_haptic_desc">Resposta tàctil en tocar elements interactius i commutadors</string>
     <string name="gamespace_settings_toast_desc">Mostra avisos breus en canviar de perfil o d\'estat</string>
-    <string name="gamespace_settings_verbose_log_desc">Escriu diagnòstics de depuració ampliats a /data/adb/.config/AZenith</string>
-    <string name="gamespace_settings_show_icon_desc">Mostra la icona d\'AZenith a la pantalla d\'inici</string>
+    <string name="gamespace_settings_verbose_log_desc">Escriu diagnòstics de depuració ampliats a /data/adb/.config/Spacewar</string>
+    <string name="gamespace_settings_show_icon_desc">Mostra la icona d\'Spacewar a la pantalla d\'inici</string>
     <string name="gamespace_restart_failed">Ha fallat el reinici</string>
     <string name="gamespace_saving">Desant…</string>
     <string name="gamespace_saved">Desat</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Configuració de l\'app</string>
     <string name="gamespace_app_configuration_desc">Anul·lacions de rendiment, pantalla i renderització per app</string>
     <string name="gamespace_reset_overrides">Restableix anul·lacions</string>
-    <string name="gamespace_azenith_service">Servei AZenith</string>
+    <string name="gamespace_spacewar_service">Servei Spacewar</string>
     <string name="gamespace_active_profile_hooks">Ganxos de perfil actius</string>
     <string name="cd_crosshair_dot">Capa de punt central</string>
     <string name="cd_crosshair_cross">Capa de línies en creu</string>
@@ -1273,7 +1273,7 @@
     <string name="screenrec_widget_title">Enregistra pantalla</string>
     <string name="screenrec_recording_timer">Enregistrant • %1$s</string>
     <string name="screenrec_recording_in_progress">Enregistrament en curs</string>
-    <string name="screenrec_saved_location">Desat a Movies/AZenith</string>
+    <string name="screenrec_saved_location">Desat a Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Intern</string>
     <string name="screenrec_audio_mic">Micròfon</string>
     <string name="screenrec_audio_both">Intern + Micròfon</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">Cap joc actiu</string>
     <string name="sidepanel_toast_cannot_float_current_game">No es pot obrir el joc actual en finestra flotant</string>
     <string name="sidepanel_toast_recording_saved">Enregistrament desat</string>
-    <string name="sidepanel_toast_daemon_not_running">El dimoni AZenith no s\'està executant</string>
+    <string name="sidepanel_toast_daemon_not_running">El dimoni Spacewar no s\'està executant</string>
     <string name="sidepanel_toast_screenrec_requires_root">Enregistrar pantalla requereix root</string>
     <string name="sidepanel_toast_recording_started">Enregistrament iniciat</string>
     <string name="sidepanel_toast_touchrec_requires_root">Cal accés root per a l\'enregistrament tàctil</string>
@@ -1431,9 +1431,9 @@
     <string name="ipc_service">Pont IPC</string>
     <string name="ipc_connected">Connectat</string>
     <string name="ipc_disconnected">Desconnectat</string>
-    <string name="str_connect_daemon_title">Connecta al dimoni AZenith</string>
+    <string name="str_connect_daemon_title">Connecta al dimoni Spacewar</string>
     <string name="str_daemon_connected">Dimoni connectat via AIDL. Tot a punt!</string>
-    <string name="str_daemon_not_found">No s\'ha trobat el dimoni AZenith. Instal·la primer el mòdul i reinicia.</string>
+    <string name="str_daemon_not_found">No s\'ha trobat el dimoni Spacewar. Instal·la primer el mòdul i reinicia.</string>
     <string name="status_connecting_daemon">Connectant amb el dimoni...</string>
     <string name="status_daemon_unavailable">El dimoni no està disponible</string>
 </resources>

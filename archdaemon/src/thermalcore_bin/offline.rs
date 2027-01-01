@@ -68,7 +68,7 @@ struct ReplayRecord {
     bandit_arm_mean_reward: Option<f32>,
     blended_intensity: Option<f32>,
     actuator_mode: Option<String>,
-    azenith_profile: Option<String>,
+    spacewar_profile: Option<String>,
 }
 
 #[derive(Debug, Default)]
@@ -224,7 +224,7 @@ impl ReplayReport {
                 if let Some(mode) = &record.mode {
                     *self.mode_counts.entry(mode.clone()).or_insert(0) += 1;
                 }
-                if let Some(profile) = &record.azenith_profile {
+                if let Some(profile) = &record.spacewar_profile {
                     *self.profile_counts.entry(profile.clone()).or_insert(0) += 1;
                 }
                 if let Some(level) = record.adaptive_level {
@@ -538,7 +538,7 @@ mod tests {
     fn parses_old_and_new_schema_and_skips_bad_lines() {
         let content = concat!(
             "{\"t_mono_ms\":1000,\"control_temp_deg10\":400,\"target_temp_deg10\":400}\n",
-            "{\"t_mono_ms\":2000,\"control_temp_deg10\":405,\"bandit_arm\":1,\"bandit_active\":true,\"azenith_profile\":\"performance\"}\n",
+            "{\"t_mono_ms\":2000,\"control_temp_deg10\":405,\"bandit_arm\":1,\"bandit_active\":true,\"spacewar_profile\":\"performance\"}\n",
             "not-json\n",
             "\n"
         );
@@ -617,7 +617,7 @@ mod tests {
             .map(|d| d.as_nanos())
             .unwrap_or(0);
         std::env::temp_dir().join(
-            format!("azenith-offline-{}-{}-{}", label, std::process::id(), nanos)
+            format!("spacewar-offline-{}-{}-{}", label, std::process::id(), nanos)
         )
     }
 

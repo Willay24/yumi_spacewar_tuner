@@ -538,7 +538,7 @@ mod tests {
     #[test]
     fn save_to_explicit_path_roundtrips() {
         let dir = std::env::temp_dir().join(
-            format!("azenith-bandit-path-{}-{}", std::process::id(), std::time::SystemTime::now()
+            format!("spacewar-bandit-path-{}-{}", std::process::id(), std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .map(|d| d.as_nanos())
                 .unwrap_or(0))
@@ -557,7 +557,7 @@ mod tests {
     #[test]
     fn save_and_load_roundtrip() {
         let dir = std::env::temp_dir().join(
-            format!("azenith-bandit-{}-{}", std::process::id(), std::time::SystemTime::now()
+            format!("spacewar-bandit-{}-{}", std::process::id(), std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .map(|d| d.as_nanos())
                 .unwrap_or(0))

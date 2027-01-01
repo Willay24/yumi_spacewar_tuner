@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "azenith_screenrec"
+name = "spacewar_screenrec"
 version = "0.1.0"

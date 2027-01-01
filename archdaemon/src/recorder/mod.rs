@@ -18,7 +18,7 @@
 //! API/record_cmd (inotify file watch), the daemon writes API/record_state
 //! (`idle` | `recording <csv filename>`) for the overlay to read.
 //!
-//! Storage (root config base, e.g. /data/adb/.config/AZenith):
+//! Storage (root config base, e.g. /data/adb/.config/Spacewar):
 //!   frameratedata/<pkg>_<yyyyMMdd_HHmmss>.csv   — one row per second
 //!   frameratedata/<pkg>_<yyyyMMdd_HHmmss>.json  — session summary
 //!
@@ -68,12 +68,12 @@ use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-pub const RECORD_CMD_PATH: &str = "/data/adb/.config/AZenith/API/record_cmd";
-pub const RECORD_STATE_PATH: &str = "/data/adb/.config/AZenith/API/record_state";
-pub const FRAMERATEDATA_DIR: &str = "/data/adb/.config/AZenith/frameratedata";
-pub const GAME_INFO_PATH: &str = "/data/adb/.config/AZenith/API/gameinfo";
-pub const CURRENT_FPS_PATH: &str = "/data/adb/.config/AZenith/API/current_fps";
-pub const CURRENT_FRAMETIME_PATH: &str = "/data/adb/.config/AZenith/API/current_frametime";
+pub const RECORD_CMD_PATH: &str = "/data/adb/.config/Spacewar/API/record_cmd";
+pub const RECORD_STATE_PATH: &str = "/data/adb/.config/Spacewar/API/record_state";
+pub const FRAMERATEDATA_DIR: &str = "/data/adb/.config/Spacewar/frameratedata";
+pub const GAME_INFO_PATH: &str = "/data/adb/.config/Spacewar/API/gameinfo";
+pub const CURRENT_FPS_PATH: &str = "/data/adb/.config/Spacewar/API/current_fps";
+pub const CURRENT_FRAMETIME_PATH: &str = "/data/adb/.config/Spacewar/API/current_frametime";
 
 pub const SESSION_CSV_HEADER: &str =
     "t,fps,refresh_hz,ft_avg,ft_max,cpu_temp,bat_temp,gpu_freq,gpu_load,cpu_freq_l,cpu_freq_m,cpu_freq_b,cpu_load,ma,mv,bat_lvl";

@@ -16,7 +16,7 @@ use std::sync::{ atomic::{ AtomicBool, Ordering }, Arc };
 use std::time::Duration;
 use crate::thermalcore_bin::monitor::ThermalMonitor;
 
-const ARCHDAEMON_LOCK_PATH: &str = "/data/adb/.config/AZenith/.lock";
+const ARCHDAEMON_LOCK_PATH: &str = "/data/adb/.config/Spacewar/.lock";
 
 fn archdaemon_lock_held() -> bool {
     let Ok(c_path) = std::ffi::CString::new(ARCHDAEMON_LOCK_PATH) else { return false };

@@ -57,7 +57,7 @@ pub struct DecisionRecord {
     pub bandit_arm_mean_reward: f32,
     pub blended_intensity: f32,
     pub actuator_mode: String,
-    pub azenith_profile: String,
+    pub spacewar_profile: String,
 }
 
 /// Bounded JSONL writer: active file plus one `.1` backup.
@@ -165,7 +165,7 @@ mod tests {
             bandit_arm_mean_reward: 0.73,
             blended_intensity: 0.3,
             actuator_mode: "Dvfsrc".to_string(),
-            azenith_profile: "performance".to_string(),
+            spacewar_profile: "performance".to_string(),
         }
     }
 
@@ -175,7 +175,7 @@ mod tests {
             .map(|d| d.as_nanos())
             .unwrap_or(0);
         std::env::temp_dir().join(
-            format!("azenith-decision-log-{}-{}", std::process::id(), nanos)
+            format!("spacewar-decision-log-{}-{}", std::process::id(), nanos)
         )
     }
 
@@ -208,7 +208,7 @@ mod tests {
         assert_eq!(value["bandit_arm"], 1);
         assert_eq!(value["bandit_context"], 27);
         assert_eq!(value["bandit_active"], true);
-        assert_eq!(value["azenith_profile"], "performance");
+        assert_eq!(value["spacewar_profile"], "performance");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

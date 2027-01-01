@@ -14,10 +14,10 @@
 
 //! First-install game list generation.
 //!
-//! Embeds `azenith_gamelist.dex` directly inside `archdaemon` (same
-//! pattern as screenrec), extracts it to `/data/local/tmp/azenith_gamelist/`,
+//! Embeds `spacewar_gamelist.dex` directly inside `archdaemon` (same
+//! pattern as screenrec), extracts it to `/data/local/tmp/spacewar_gamelist/`,
 //! runs it under `app_process` to dump every installed package whose
-//! application category is GAME, and writes `gamelist/azenithApplist.json`
+//! application category is GAME, and writes `gamelist/spacewarApplist.json`
 //! with the default per-game settings.
 //!
 //! Gated: generation only happens when the applist does not exist yet
@@ -32,22 +32,22 @@ use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
-const RUNTIME_DIR: &str = "/data/local/tmp/azenith_gamelist";
-const RUNTIME_DEX: &str = "/data/local/tmp/azenith_gamelist/azenith_gamelist.dex";
+const RUNTIME_DIR: &str = "/data/local/tmp/spacewar_gamelist";
+const RUNTIME_DEX: &str = "/data/local/tmp/spacewar_gamelist/spacewar_gamelist.dex";
 
 #[cfg(target_pointer_width = "64")]
 const APP_PROCESS_BIN: &str = "/system/bin/app_process64";
 #[cfg(target_pointer_width = "32")]
 const APP_PROCESS_BIN: &str = "/system/bin/app_process32";
 
-const GAME_DEX_BYTES: &[u8] = include_bytes!("../gamelist/out/azenith_gamelist.dex");
+const GAME_DEX_BYTES: &[u8] = include_bytes!("../gamelist/out/spacewar_gamelist.dex");
 
 /// Upper bound for one `GameListMain` run. The helper normally finishes in
 /// well under a second; this only guards against a lingering JVM.
 const DUMP_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(15);
 
 /// Default per-game entry written for every discovered game package.
-/// Mirrors the retired prebuilt `azenithApplist.json` template.
+/// Mirrors the retired prebuilt `spacewarApplist.json` template.
 fn default_game_entry() -> serde_json::Value {
     serde_json::json!({
         "perf_lite_mode": "default",
@@ -103,7 +103,7 @@ fn dump_game_packages_inner() -> Result<BTreeSet<String>, String> {
     }
     let mut child = cmd
         .arg("/system/bin")
-        .arg("zx.azenith.gamelist.GameListMain")
+        .arg("zx.spacewar.gamelist.GameListMain")
         .env("CLASSPATH", RUNTIME_DEX)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -186,7 +186,7 @@ fn dump_game_packages_inner() -> Result<BTreeSet<String>, String> {
     }
 }
 
-/// Generate `gamelist/azenithApplist.json` from the installed
+/// Generate `gamelist/spacewarApplist.json` from the installed
 /// game-category apps. Returns `Ok(Some(count))` when a new applist was
 /// written, `Ok(None)` when one already existed and was left untouched.
 pub fn generate_game_list() -> Result<Option<usize>, String> {
@@ -283,7 +283,7 @@ fn append_new_games_to_applist(new_pkgs: &[String]) {
     insert_games_into_applist(&matched);
 }
 
-/// Merge `matched` into `azenithApplist.json`, keeping every existing entry
+/// Merge `matched` into `spacewarApplist.json`, keeping every existing entry
 /// (and the user's per-game tweaks) untouched.
 fn insert_games_into_applist(matched: &[&String]) {
     if matched.is_empty() {
@@ -368,8 +368,8 @@ fn remove_uninstalled_games_from_applist(removed_pkgs: &[String]) {
 
 /// Starts a background `inotify` watcher on `/data/system/packages.list`
 /// (zero CPU while idle) that detects newly installed games via
-/// `azenith_gamelist.dex` and removes uninstalled games from
-/// `azenithApplist.json`.
+/// `spacewar_gamelist.dex` and removes uninstalled games from
+/// `spacewarApplist.json`.
 pub fn start_package_install_watcher() {
     use std::ffi::CString;
     use std::os::raw::c_void;

@@ -12,24 +12,24 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//! `archdaemon` Binder service (`azenith.daemon` / `zx.azenith.ipc.IAZenithDaemon`)
-//! plus one-way inter-daemon subscription to `sysdaemon` (`azenith.sysdaemon`).
+//! `archdaemon` Binder service (`spacewar.daemon` / `zx.spacewar.ipc.ISpacewarDaemon`)
+//! plus one-way inter-daemon subscription to `sysdaemon` (`spacewar.sysdaemon`).
 //!
-//! Single-owner state published by `azenith.daemon`:
+//! Single-owner state published by `spacewar.daemon`:
 //!   - `profileMode`
 //!   - `autoMode`
 //!   - `recordState`
 //!   - `screenRecState`
 //!
-//! Control RPCs handled by `azenith.daemon`:
+//! Control RPCs handled by `spacewar.daemon`:
 //!   - `setProfile`, `setAutoMode`, `sendRecordCmd`, `sendScreenRecCmd`,
 //!     `reloadConfig`, `reloadApplist`
 //!
 //! Security & lifecycle:
 //!   - `rsbinder::get_calling_uid()` checked on EVERY method before dispatch.
-//!   - `oneway` `IAZenithCallback` pushed via dedicated non-blocking dispatcher.
+//!   - `oneway` `ISpacewarCallback` pushed via dedicated non-blocking dispatcher.
 //!   - `DeathRecipient` on every registered client callback.
-//!   - One-way subscription to `azenith.sysdaemon` (no synchronous reverse calls,
+//!   - One-way subscription to `spacewar.sysdaemon` (no synchronous reverse calls,
 //!     eliminating cross-daemon deadlock risk) with `DeathRecipient` reconnect.
 
 use std::fs;
@@ -51,23 +51,23 @@ use crate::screenrec::{SCREENREC_CMD_PATH, SCREENREC_STATE_PATH};
 use crate::util::notify;
 use crate::{log_debug, log_info, log_warn};
 
-pub const SERVICE_NAME: &str = "azenith.daemon";
-pub const SYS_SERVICE_NAME: &str = "azenith.sysdaemon";
+pub const SERVICE_NAME: &str = "spacewar.daemon";
+pub const SYS_SERVICE_NAME: &str = "spacewar.sysdaemon";
 pub const PROTOCOL_VERSION: i32 = 6;
-const APP_DATA_DIR: &str = "/data/data/zx.azenith";
-const MODULE_DIR: &str = "/data/adb/modules/AZenith";
-const UPDATE_APK_PATH: &str = "/data/adb/modules/AZenith/AZenith.apk";
-const UPDATE_PENDING_PATH: &str = "/data/adb/modules/AZenith/update";
-const REBOOT_FLAG_PATH: &str = "/data/adb/modules/AZenith/reboot";
+const APP_DATA_DIR: &str = "/data/data/zx.spacewar";
+const MODULE_DIR: &str = "/data/adb/modules/Spacewar";
+const UPDATE_APK_PATH: &str = "/data/adb/modules/Spacewar/Spacewar.apk";
+const UPDATE_PENDING_PATH: &str = "/data/adb/modules/Spacewar/update";
+const REBOOT_FLAG_PATH: &str = "/data/adb/modules/Spacewar/reboot";
 const MEDIA_LISTENER_COMPONENT: &str =
-    "zx.azenith/zx.azenith.ui.sidepanel.ZXSidePanelMediaListenerService";
+    "zx.spacewar/zx.spacewar.ui.sidepanel.ZXSidePanelMediaListenerService";
 
-const DAEMON_DESCRIPTOR: &str = "zx.azenith.ipc.IAZenithDaemon";
-const SYS_CALLBACK_DESCRIPTOR: &str = "zx.azenith.ipc.IAZenithSysCallback";
+const DAEMON_DESCRIPTOR: &str = "zx.spacewar.ipc.ISpacewarDaemon";
+const SYS_CALLBACK_DESCRIPTOR: &str = "zx.spacewar.ipc.ISpacewarSysCallback";
 const LINE_CB_ON_LINE: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const LINE_CB_ON_DONE: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 
-// IAZenithDaemon transaction codes (must match AZenithIpcClient.kt).
+// ISpacewarDaemon transaction codes (must match SpacewarIpcClient.kt).
 const TX_GET_PROTOCOL_VERSION: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const TX_REGISTER_CALLBACK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 const TX_UNREGISTER_CALLBACK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 2;
@@ -139,7 +139,7 @@ const TX_RERUN_DAEMON: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 67;
 const TX_UNINSTALL_MODULE: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 68;
 const TX_GET_BLUETOOTH_MANAGER_DUMP: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 69;
 
-// IAZenithCallback oneway transaction codes (must match AZenithIpcClient.kt).
+// ISpacewarCallback oneway transaction codes (must match SpacewarIpcClient.kt).
 const CB_ON_SNAPSHOT: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const CB_ON_PROFILE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 const CB_ON_AUTO_MODE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 2;
@@ -147,10 +147,10 @@ const CB_ON_RECORD_STATE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSAC
 const CB_ON_SCREENREC_STATE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 4;
 const CB_ON_BYPASS_STATE_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 5;
 
-// IAZenithSysDaemon client transaction codes (for archdaemon -> sysdaemon subscribe).
+// ISpacewarSysDaemon client transaction codes (for archdaemon -> sysdaemon subscribe).
 const SYS_TX_REGISTER_CALLBACK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 
-// IAZenithSysCallback oneway transaction codes (received from sysdaemon).
+// ISpacewarSysCallback oneway transaction codes (received from sysdaemon).
 const SYS_CB_ON_SNAPSHOT: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
 const SYS_CB_ON_GAME_INFO_CHANGED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 1;
 const SYS_CB_ON_FPS_UPDATED: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 2;
@@ -839,7 +839,7 @@ impl Remotable for DaemonStub {
     }
 }
 
-/// One-way callback stub registered by `archdaemon` with `azenith.sysdaemon`.
+/// One-way callback stub registered by `archdaemon` with `spacewar.sysdaemon`.
 struct SysSubscriberCallbackStub;
 
 impl Remotable for SysSubscriberCallbackStub {
@@ -1027,7 +1027,7 @@ fn handle_rpc_set_profile(mode: i32) -> bool {
             }
         }
         let lite = lite_override.unwrap_or_else(|| archconfig::load().cpu_limit);
-        crate::sysprop::set("sys.azenith.litemode", if lite { "1" } else { "0" });
+        crate::sysprop::set("sys.spacewar.litemode", if lite { "1" } else { "0" });
     }
     let line = format!("{mode}\n");
     let _ = crate::io::write2file(PROFILE_MODE, false, false, &line);
@@ -1113,7 +1113,7 @@ fn handle_rpc_get_daemon_info_json() -> String {
     } else {
         "Superuser"
     };
-    let full_mode = fs::read_to_string("/data/adb/.config/AZenith/debug/FullMode")
+    let full_mode = fs::read_to_string("/data/adb/.config/Spacewar/debug/FullMode")
         .map(|s| {
             let t = s.trim();
             !t.is_empty() && t != "0"
@@ -1139,7 +1139,7 @@ fn handle_rpc_ensure_manager_permissions() -> bool {
     let _ = thread::Builder::new()
         .name("az-perm-grant".into())
         .spawn(|| {
-            let pkg = "zx.azenith";
+            let pkg = "zx.spacewar";
             let appops_grants: &[(&str, &str)] = &[
                 ("SYSTEM_ALERT_WINDOW", "allow"),
                 ("GET_USAGE_STATS", "allow"),
@@ -1284,7 +1284,7 @@ fn handle_rpc_upsert_applist_entry(pkg: &str, entry_json: &str) -> bool {
 
 fn handle_rpc_set_prop(key: &str, val: &str) -> bool {
     let k = key.trim();
-    if !(k.starts_with("persist.sys.azenith") || k.starts_with("sys.azenith")) {
+    if !(k.starts_with("persist.sys.spacewar") || k.starts_with("sys.spacewar")) {
         log_warn!("binder_ipc", "setProp rejected non-allowlisted key={k}");
         return false;
     }
@@ -1556,7 +1556,7 @@ fn handle_rpc_prelaunch_game(pkg: &str) -> bool {
     if p.is_empty() || p.contains('/') || p.contains('\0') {
         return false;
     }
-    crate::cli::handle_prelaunch(3, &["sys.azenith-service", "--prelaunch", p]) == 0
+    crate::cli::handle_prelaunch(3, &["sys.spacewar-service", "--prelaunch", p]) == 0
 }
 
 fn handle_rpc_set_status_bar_disabled(disabled: bool, auto_restore_ms: i32) -> bool {
@@ -1591,7 +1591,7 @@ fn is_allowed_macro_path(path: &str) -> bool {
     if p.is_empty() || p.contains("..") || p.contains('\0') {
         return false;
     }
-    p.starts_with("/data/data/zx.azenith/") || p.starts_with("/data/user/0/zx.azenith/")
+    p.starts_with("/data/data/zx.spacewar/") || p.starts_with("/data/user/0/zx.spacewar/")
 }
 
 fn reap_macro_child(state: &mut MacroProcState) -> bool {
@@ -1634,7 +1634,7 @@ fn handle_rpc_start_macro_record(
     let _ = fs::remove_file(status_path);
     let _ = fs::remove_file(stop_path);
     let exe = std::env::current_exe()
-        .unwrap_or_else(|_| std::path::PathBuf::from("/data/adb/modules/AZenith/system/bin/sys.azenith-service"));
+        .unwrap_or_else(|_| std::path::PathBuf::from("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service"));
     let mut guard = hub.macro_record.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(mut prev) = guard.child.take() {
         let _ = prev.kill();
@@ -1696,7 +1696,7 @@ fn handle_rpc_start_macro_play(
     }
     let _ = fs::remove_file(stop_path);
     let exe = std::env::current_exe()
-        .unwrap_or_else(|_| std::path::PathBuf::from("/data/adb/modules/AZenith/system/bin/sys.azenith-service"));
+        .unwrap_or_else(|_| std::path::PathBuf::from("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service"));
     let speed_str = format!("{:.2}", speed.clamp(0.5, 2.0));
     let loop_arg = if loop_mode { "0" } else { "1" };
     let mut guard = hub.macro_play.lock().unwrap_or_else(|e| e.into_inner());
@@ -1774,14 +1774,14 @@ fn handle_rpc_delete_macro_file(path: &str) -> bool {
     }
 }
 
-const THERMAL_DECISION_LOG_PATH: &str = "/data/adb/.config/AZenith/debug/thermal-decisions.jsonl";
-const THERMAL_LEARNING_DAT_PATH: &str = "/data/adb/.config/AZenith/debug/learning.dat";
-const THERMAL_BANDIT_DAT_PATH: &str = "/data/adb/.config/AZenith/debug/bandit.dat";
-const FRAMERATEDATA_DIR: &str = "/data/adb/.config/AZenith/frameratedata";
+const THERMAL_DECISION_LOG_PATH: &str = "/data/adb/.config/Spacewar/debug/thermal-decisions.jsonl";
+const THERMAL_LEARNING_DAT_PATH: &str = "/data/adb/.config/Spacewar/debug/learning.dat";
+const THERMAL_BANDIT_DAT_PATH: &str = "/data/adb/.config/Spacewar/debug/bandit.dat";
+const FRAMERATEDATA_DIR: &str = "/data/adb/.config/Spacewar/frameratedata";
 
 fn self_exe_path() -> std::path::PathBuf {
     std::env::current_exe().unwrap_or_else(|_| {
-        std::path::PathBuf::from("/data/adb/modules/AZenith/system/bin/sys.azenith-service")
+        std::path::PathBuf::from("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service")
     })
 }
 
@@ -1869,7 +1869,7 @@ fn find_thermal_run_pid() -> String {
         let cmd_path = entry.path().join("cmdline");
         if let Ok(bytes) = fs::read(cmd_path) {
             let cmd = String::from_utf8_lossy(&bytes).replace('\0', " ");
-            if (cmd.contains("az-thermalcore") || cmd.contains("sys.azenith-service"))
+            if (cmd.contains("az-thermalcore") || cmd.contains("sys.spacewar-service"))
                 && cmd.contains(" --thermal-run")
             {
                 return pid_str.to_string();
@@ -1918,8 +1918,8 @@ fn handle_rpc_export_thermal_log(dest_path: &str) -> bool {
     let p = dest_path.trim();
     if p.contains("..")
         || p.contains('\0')
-        || !(p.starts_with("/data/data/zx.azenith/cache/")
-            || p.starts_with("/data/user/0/zx.azenith/cache/"))
+        || !(p.starts_with("/data/data/zx.spacewar/cache/")
+            || p.starts_with("/data/user/0/zx.spacewar/cache/"))
     {
         return false;
     }
@@ -2001,7 +2001,7 @@ fn handle_rpc_delete_fps_session(file_base: &str) -> bool {
 }
 
 fn handle_rpc_install_update_apk() -> String {
-    const TMP_APK: &str = "/data/local/tmp/AZenith_tmp.apk";
+    const TMP_APK: &str = "/data/local/tmp/Spacewar_tmp.apk";
     if !std::path::Path::new(UPDATE_APK_PATH).exists() {
         return "Update APK not found".to_string();
     }
@@ -2029,8 +2029,8 @@ fn is_allowed_cache_path(path: &str) -> bool {
     if p.is_empty() || p.contains("..") || p.contains('\0') {
         return false;
     }
-    p.starts_with("/data/data/zx.azenith/cache/")
-        || p.starts_with("/data/user/0/zx.azenith/cache/")
+    p.starts_with("/data/data/zx.spacewar/cache/")
+        || p.starts_with("/data/user/0/zx.spacewar/cache/")
 }
 
 fn is_allowed_wallpaper_src(path: &str) -> bool {
@@ -2054,7 +2054,7 @@ fn handle_rpc_collect_logs(
         return false;
     }
     let allowed = if save_to_downloads {
-        target.starts_with("/storage/emulated/0/Download/AZenith_Logs_")
+        target.starts_with("/storage/emulated/0/Download/Spacewar_Logs_")
             && target.ends_with(".tar.gz")
     } else {
         is_allowed_cache_path(target) && target.ends_with(".tar.gz")
@@ -2065,10 +2065,10 @@ fn handle_rpc_collect_logs(
 
     let tmp_root = std::path::Path::new("/data/local/tmp/az_logs_tmp");
     let _ = fs::remove_dir_all(tmp_root);
-    let _ = fs::create_dir_all(tmp_root.join("AZenithConfig"));
+    let _ = fs::create_dir_all(tmp_root.join("SpacewarConfig"));
     let _ = fs::create_dir_all(tmp_root.join("log"));
 
-    let _ = crate::shell::systemv("cp -r /data/adb/.config/AZenith/* /data/local/tmp/az_logs_tmp/AZenithConfig/ 2>/dev/null");
+    let _ = crate::shell::systemv("cp -r /data/adb/.config/Spacewar/* /data/local/tmp/az_logs_tmp/SpacewarConfig/ 2>/dev/null");
     let _ = crate::shell::systemv("cp -r /sys/fs/pstore /data/local/tmp/az_logs_tmp/ 2>/dev/null");
 
     let prop_raw = fs::read_to_string(crate::core::MODULE_PROP).unwrap_or_default();
@@ -2091,7 +2091,7 @@ fn handle_rpc_collect_logs(
 
     let mut info = format!(
         "################################################################\n\
-                       AZenith Diagnostics                      \n\
+                       Spacewar Diagnostics                      \n\
 ################################################################\n\n\
   [Device Information]\n\
     Device Name   : {device_name}\n\
@@ -2100,16 +2100,16 @@ fn handle_rpc_collect_logs(
     Kernel        : {kernel_info}\n\
     SELinux Status: {selinux}\n\
     Fingerprint   : {fingerprint}\n\n\
-  [AZenith]\n\
+  [Spacewar]\n\
     App Version   : {app_version}\n\
     Module Version: {module_ver}\n\n\
 ################################################################\n\n"
     );
     if let Ok(svc_log) = fs::read_to_string(crate::core::LOG_FILE) {
-        info.push_str("--- START OF AZENITH SERVICE ---\n");
+        info.push_str("--- START OF SPACEWAR SERVICE ---\n");
         info.push_str(&svc_log);
     }
-    let _ = fs::write(tmp_root.join("log/AZenith.log"), info.as_bytes());
+    let _ = fs::write(tmp_root.join("log/Spacewar.log"), info.as_bytes());
 
     let _ = crate::shell::systemv(
         "cat /data/adb/ksu/log/logcat.log > /data/local/tmp/az_logs_tmp/log/logcat.log 2>/dev/null; \
@@ -2288,7 +2288,7 @@ fn handle_rpc_read_sysfs_file(path: &str) -> String {
 }
 
 fn resolve_manager_apk_path() -> Option<String> {
-    let out = crate::shell::capture_tool("pm", &["path", "zx.azenith"])?;
+    let out = crate::shell::capture_tool("pm", &["path", "zx.spacewar"])?;
     for line in out.lines() {
         if let Some(p) = line.trim().strip_prefix("package:") {
             let trimmed = p.trim();
@@ -2331,7 +2331,7 @@ fn handle_rpc_get_floating_display(hub: &IpcHub) -> Option<SIBinder> {
     let spawn_res = std::process::Command::new("/system/bin/app_process")
         .args([
             "/system/bin",
-            "zx.azenith.ui.gamespace.ZXFloatingDisplayMain",
+            "zx.spacewar.ui.gamespace.ZXFloatingDisplayMain",
         ])
         .env("CLASSPATH", &apk_path)
         .stdin(std::process::Stdio::null())
@@ -2386,7 +2386,7 @@ fn handle_rpc_rerun_daemon() -> bool {
 }
 
 fn handle_rpc_uninstall_module() -> bool {
-    const UNINSTALL_SH: &str = "/data/adb/modules/AZenith/uninstall.sh";
+    const UNINSTALL_SH: &str = "/data/adb/modules/Spacewar/uninstall.sh";
     if !std::path::Path::new(UNINSTALL_SH).exists() {
         return false;
     }
@@ -2478,8 +2478,8 @@ fn run_dispatcher(rx: mpsc::Receiver<DispatchEvent>) {
     }
 }
 
-/// Start the `azenith.daemon` Binder service, `oneway` dispatcher thread, and
-/// one-way subscriber to `azenith.sysdaemon`.
+/// Start the `spacewar.daemon` Binder service, `oneway` dispatcher thread, and
+/// one-way subscriber to `spacewar.sysdaemon`.
 pub fn start() {
     if STARTED.swap(true, Ordering::SeqCst) {
         return;

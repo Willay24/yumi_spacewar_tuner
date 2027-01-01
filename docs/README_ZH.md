@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../mainfiles/module.banner.jpg" alt="AZenith 横幅" width="100%">
+  <img src="../mainfiles/module.banner.jpg" alt="Spacewar 横幅" width="100%">
 </p>
 
 <p align="center">
@@ -17,9 +17,9 @@
 
 ## 概述
 
-**AZenith** 是一款面向 Android 的全能（All-In-One，AIO）通用性能模块。它可在不同设备和 ROM 上运行，并尊重你的偏好：不强制启用任何优化，每项调整均由你选择开启，完全由你掌控。
+**Spacewar** 是一款面向 Android 的全能（All-In-One，AIO）通用性能模块。它可在不同设备和 ROM 上运行，并尊重你的偏好：不强制启用任何优化，每项调整均由你选择开启，完全由你掌控。
 
-它将两个 Rust 守护进程与一个支持 **84 种语言** 的 Material 3 Expressive 管理应用配合使用：**archdaemon** 负责性能配置、ThermalCore、待机充电（Standby Charge）、FPS 录制、录屏与触控宏，**sysdaemon** 负责纯 Binder 应用监控和多源 FPS 客户端。两者通过直接 Rust Binder IPC 协同工作，在游戏运行时自动切换性能配置、调整内核调度、记录真实的帧时间统计，并在屏幕上显示游戏内 AZenith Space 与侧边栏浮层，同时避免在热路径中反复启动 shell。
+它将两个 Rust 守护进程与一个支持 **84 种语言** 的 Material 3 Expressive 管理应用配合使用：**archdaemon** 负责性能配置、ThermalCore、待机充电（Standby Charge）、FPS 录制、录屏与触控宏，**sysdaemon** 负责纯 Binder 应用监控和多源 FPS 客户端。两者通过直接 Rust Binder IPC 协同工作，在游戏运行时自动切换性能配置、调整内核调度、记录真实的帧时间统计，并在屏幕上显示游戏内 Spacewar Space 与侧边栏浮层，同时避免在热路径中反复启动 shell。
 
 ---
 
@@ -65,13 +65,13 @@
 
 ### 性能配置
 
-AZenith 会根据需求自动切换配置：游戏在前台时使用「性能」，开启省电模式时使用「ECO」，其余情况使用「均衡」。从游戏切走后，会在 10 秒息屏宽限期或 30 秒离开前台宽限期结束后回退。
+Spacewar 会根据需求自动切换配置：游戏在前台时使用「性能」，开启省电模式时使用「ECO」，其余情况使用「均衡」。从游戏切走后，会在 10 秒息屏宽限期或 30 秒离开前台宽限期结束后回退。
 
 你也可以手动控制：在设置中关闭 **自动模式**，然后随时自行选择 **性能**、**均衡** 或 **ECO**。
 
 ### 自定义调速器
 
-AZenith 允许 **按性能配置** 指定自定义 CPU 调速器：可为「性能」「均衡」和「ECO」分别选择你自己的调速器，而不使用默认配置。
+Spacewar 允许 **按性能配置** 指定自定义 CPU 调速器：可为「性能」「均衡」和「ECO」分别选择你自己的调速器，而不使用默认配置。
 
 - 按配置自定义 CPU 调速器（`custom_*_cpu_gov`）
 - 按配置自定义 I/O 调度器（`custom_*_IO`）
@@ -93,7 +93,7 @@ AZenith 允许 **按性能配置** 指定自定义 CPU 调速器：可为「性�
 
 ### 偏好优化
 
-AZenith 还提供可按需开关的附加优化。在优化页面逐项开启或关闭后，设置会立即生效：
+Spacewar 还提供可按需开关的附加优化。在优化页面逐项开启或关闭后，设置会立即生效：
 
 - schedtunes、WALT 调校
 - FPSGO 和 GED 参数（MediaTek）、Mali 调度器
@@ -116,7 +116,7 @@ AZenith 还提供可按需开关的附加优化。在优化页面逐项开启或
 
 ## 开发者（ROM 集成）
 
-**ROM 集成的 AZenith**：面向自定义 ROM 的系统级服务，提供单个 `vendor.azenith-service` 二进制、AIDL 接口、init rc 和 sepolicy。详情见 [RomIntegratedAZenith](https://github.com/Liliya2727/RomIntegratedAZenith) 仓库。
+**ROM 集成的 Spacewar**：面向自定义 ROM 的系统级服务，提供单个 `vendor.spacewar-service` 二进制、AIDL 接口、init rc 和 sepolicy。详情见 [RomIntegratedSpacewar](https://github.com/Liliya2727/RomIntegratedAZenith) 仓库。
 
 ---
 

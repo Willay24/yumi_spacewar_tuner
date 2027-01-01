@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_azenith">Über AZenith</string>
+    <string name="about_spacewar">Über Spacewar</string>
     <string name="about_source_code">Quellcode auf %1$s anzeigen&lt;br/&gt;Tritt unserem %2$s-Kanal bei</string>
     <string name="accent_color">Akzentfarbe</string>
     <string name="all_checks_finished">Alle Prüfungen abgeschlossen</string>
-    <string name="all_set">Alles bereit, du kannst AZenith jetzt verwenden</string>
+    <string name="all_set">Alles bereit, du kannst Spacewar jetzt verwenden</string>
     <string name="allow_verbose_log">Ausführliches Logging des Daemons</string>
     <string name="android_version">Android-Version</string>
-    <string name="app_name">AZenith</string>
+    <string name="app_name">Spacewar</string>
     <string name="app_name_settings">App-Name</string>
     <string name="app_priority">App-Priorität</string>
     <string name="app_priority_control">App-Prioritätssteuerung</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">App-Einstellungen</string>
     <string name="appearance">Erscheinungsbild</string>
     <string name="applist_title">App-Liste</string>
-    <string name="azenith_version">AZenith-Version</string>
+    <string name="spacewar_version">Spacewar-Version</string>
     <string name="balanced_io_scheduler">Ausgeglichener I/O-Scheduler</string>
     <string name="balanced_io_scheduler_desc">Scheduler für das ausgeglichene Profil</string>
     <string name="balanced_mali_gov">Ausgeglichener Mali GPU-Governor</string>
     <string name="balanced_mali_gov_desc">GPU-Governor für das ausgeglichene Profil</string>
     <string name="banner">Banner</string>
     <string name="bcharging">Standby-Laden</string>
-    <string name="bcharging_desc">AZenith Standby-Ladefunktion konfigurieren</string>
+    <string name="bcharging_desc">Spacewar Standby-Ladefunktion konfigurieren</string>
     <string name="bypass_not_supported">Diese Funktion wird vom aktuellen Gerät nicht unterstützt</string>
     <string name="cd_app_icon">App-Symbol</string>
     <string name="cd_back">Zurück</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Neustart erforderlich</string>
     <string name="dialog_restore_confirm">Wiederherstellen</string>
     <string name="dialog_restore_fail_title">Wiederherstellung fehlgeschlagen</string>
-    <string name="dialog_start_hw_test_content">AZenith führt einen Stromabfalltest am Akku-Knoten durch. Der Vorgang ist sicher und dauert einige Sekunden.</string>
+    <string name="dialog_start_hw_test_content">Spacewar führt einen Stromabfalltest am Akku-Knoten durch. Der Vorgang ist sicher und dauert einige Sekunden.</string>
     <string name="dialog_start_hw_test_title">Hardwaretest starten?</string>
     <string name="dialog_switch_node_content">Standby-Konfiguration auf [%1$s] umschalten?</string>
     <string name="dialog_switch_node_title">Steuerknoten wechseln?</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Kombinieren Sie Filter, um die App-Liste einzugrenzen</string>
     <string name="filter_sheet_count">%1$d Apps angezeigt</string>
     <string name="filter_group_type">App-Typ</string>
-    <string name="filter_group_service">AZenith-Service</string>
+    <string name="filter_group_service">Spacewar-Service</string>
     <string name="filter_group_system">System-Apps</string>
     <string name="filter_system_show">Alle</string>
     <string name="filter_system_only">Nur</string>
@@ -128,13 +128,13 @@
 
     <string name="game_preload">Spiel-Vorladung</string>
     <string name="game_preload_desc">Laufzeitbibliotheken beim Start des Spiels vorladen</string>
-    <string name="gamespace_boot_link">Verbindung zum AZenith-Daemon wird hergestellt</string>
+    <string name="gamespace_boot_link">Verbindung zum Spacewar-Daemon wird hergestellt</string>
     <string name="gamespace_boot_ready">Bereit</string>
     <string name="gamespace_boot_scan">Spielebibliothek wird gescannt</string>
     <string name="gamespace_boot_tune">Leistungsprofil wird angewendet</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for AZenith</string>
-    <string name="gamespace_enable">AZenith Space im Launcher anzeigen</string>
-    <string name="gamespace_enable_desc">AZenith Space-Verknüpfung zum Launcher hinzufügen</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar</string>
+    <string name="gamespace_enable">Spacewar Space im Launcher anzeigen</string>
+    <string name="gamespace_enable_desc">Spacewar Space-Verknüpfung zum Launcher hinzufügen</string>
     <string name="gamespace_enter">Spielebereich öffnen</string>
     <string name="gamespace_enter_desc">Jetzt direkt in die Oberfläche wechseln</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -167,10 +167,10 @@
     <string name="label_recommended">Empfohlen</string>
     <string name="label_system">System</string>
     <string name="learn_more">Mehr erfahren</string>
-    <string name="learn_more_desc">Dokumentation, Quellcode, Änderungsprotokoll und Erläuterungen zu AZeniths interner Funktionsweise; erfahre, wie Funktionen implementiert werden und wie du sie sicher anpassen kannst</string>
+    <string name="learn_more_desc">Dokumentation, Quellcode, Änderungsprotokoll und Erläuterungen zu Spacewars interner Funktionsweise; erfahre, wie Funktionen implementiert werden und wie du sie sicher anpassen kannst</string>
     <string name="lets_go">Los geht\'s</string>
     <string name="master_switch">Hauptschalter</string>
-    <string name="master_switch_desc">AZenith die Konfiguration dieser App erlauben</string>
+    <string name="master_switch_desc">Spacewar die Konfiguration dieser App erlauben</string>
     <string name="max_val">Maximal (%1$d)</string>
     <string name="memory_killer">Speicherbereinigung</string>
     <string name="memory_killer_desc">RAM beim Start eines Spiels freigeben</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">Konfiguration</string>
     <string name="next">Weiter</string>
     <string name="no">Nein</string>
-    <string name="notif_ch_profiles">AZenith-Profile</string>
-    <string name="notif_ch_system">AZenith-System</string>
+    <string name="notif_ch_profiles">Spacewar-Profile</string>
+    <string name="notif_ch_system">Spacewar-System</string>
     <string name="off_label">Aus</string>
     <string name="on_label">Ein</string>
     <string name="perf_lite_mode">Performance-Leichtmodus</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">Erzwingend</string>
     <string name="selinux_permissive">Permissiv</string>
     <string name="selinux_status">SELinux-Status</string>
-    <string name="setting_up">AZenith wird eingerichtet…</string>
+    <string name="setting_up">Spacewar wird eingerichtet…</string>
     <string name="settings">Einstellungen</string>
     <string name="sfl_latency">SurfaceFlinger-Latenz</string>
     <string name="sfl_latency_desc">Optimiert SurfaceFlinger-Parameter, reduziert Anzeigelatenz und verbessert die Touch-Reaktionsgeschwindigkeit</string>
@@ -302,14 +302,14 @@
     <string name="str_author">Autor</string>
     <string name="str_auto_mode">Automatikmodus</string>
     <string name="str_available_nodes">Verfügbare Zielknoten (%1$d)</string>
-    <string name="str_azenith_is_now_ready_to_go">AZenith ist bereit!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar ist bereit!</string>
     <string name="str_backup_configuration">Konfiguration sichern</string>
     <string name="str_backup_content_detected_select">Sicherungsinhalt erkannt. Wähle aus, was wiederhergestellt werden soll:</string>
     <string name="str_backup_restore">Sichern und Wiederherstellen</string>
     <string name="str_banner_updated">Bild aktualisiert</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Build-Datum</string>
-    <string name="str_by_using_per_app_refresh_rate">Wenn eine individuelle Bildwiederholfrequenz für diese App aktiviert ist, wird die Bildwiederholfrequenz vollständig von AZenith verwaltet</string>
+    <string name="str_by_using_per_app_refresh_rate">Wenn eine individuelle Bildwiederholfrequenz für diese App aktiviert ist, wird die Bildwiederholfrequenz vollständig von Spacewar verwaltet</string>
     <string name="str_changelog">Änderungsprotokoll</string>
     <string name="str_channel">Kanal</string>
     <string name="str_check_environment">Laufzeitumgebung prüfen</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">App starten</string>
     <string name="str_launch_compatibility_check">Kompatibilitätsprüfung starten</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Wir passen ein paar grundlegende Einstellungen an</string>
-    <string name="str_let_s_grant_azenith_a_root_acc">Bitte gewähre AZenith Root-Zugriff</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Bitte gewähre Spacewar Root-Zugriff</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Gespeicherte Sicherungsdatei laden</string>
     <string name="str_logs_diagnostics">Protokolle und Diagnose</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">Vorschau</string>
     <string name="str_restore_configuration">Konfiguration wiederherstellen</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Root-Zugriff verweigert. AZenith benötigt Root-Zugriff, um zu funktionieren.</string>
+    <string name="str_root_access_denied">Root-Zugriff verweigert. Spacewar benötigt Root-Zugriff, um zu funktionieren.</string>
     <string name="str_root_access_granted">Root-Zugriff erhalten, alles bereit!</string>
     <string name="str_run_diagnostics_above_or_check">Führe die obige Diagnose aus oder prüfe, ob der Kernel Standby-Ladeknoten enthält</string>
     <string name="str_safely_test">Teste die Gerätekompatibilität sicher</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">Willkommen bei</string>
     <string name="str_you_re_all_set">Einrichtung abgeschlossen</string>
     <string name="support_us">Unterstütze uns</string>
-    <string name="support_us_desc">Hilf bei der Entwicklung, damit AZenith weiter optimiert wird</string>
+    <string name="support_us_desc">Hilf bei der Entwicklung, damit Spacewar weiter optimiert wird</string>
     <string name="tap_haptic_feedback">Haptisches Feedback</string>
     <string name="theme">Design</string>
     <string name="theme_desc">Design und Akzentfarbe anpassen</string>
@@ -405,20 +405,20 @@
     <string name="toast_log_gather_fail">Protokollerfassung fehlgeschlagen</string>
     <string name="toast_log_save_fail">Protokoll speichern fehlgeschlagen</string>
     <string name="toast_log_save_success">Protokoll erfolgreich gespeichert!</string>
-    <string name="toast_log_saved">Protokoll gespeichert unter /sdcard/AZenith.log</string>
+    <string name="toast_log_saved">Protokoll gespeichert unter /sdcard/Spacewar.log</string>
     <string name="toast_restarting_service">Dienst wird neu gestartet</string>
     <string name="toast_settings_reset">Einstellungen zurückgesetzt</string>
     <string name="toast_update_success">Update erfolgreich installiert!</string>
     <string name="trim_filesystem">Dateisystem-Trim-Optimierung</string>
     <string name="trim_filesystem_desc">Freie Flash-Blöcke in Systempartitionen bereinigen, um die I/O-Leistung zu verbessern</string>
     <string name="uninstall">Deinstallieren</string>
-    <string name="uninstall_confirm_content">Die Deinstallation des Moduls entfernt alle AZenith-bezogenen Dateien. Ein Neustart ist erforderlich. Fortfahren?</string>
+    <string name="uninstall_confirm_content">Die Deinstallation des Moduls entfernt alle Spacewar-bezogenen Dateien. Ein Neustart ist erforderlich. Fortfahren?</string>
     <string name="unknown_app">Unbekannte App</string>
     <string name="unknown_package">Unbekanntes Paket</string>
     <string name="version_format">Version %1$s</string>
     <string name="walt_tunes">WALT-Governor-Optimierung</string>
     <string name="walt_tunes_desc">Optimiert WALT-Governor-Parameter, um die CPU-Scheduling-Reaktionsgeschwindigkeit zu verbessern</string>
-    <string name="welcome_azenith">Willkommen bei AZenith</string>
+    <string name="welcome_spacewar">Willkommen bei Spacewar</string>
     <string name="yes">Ja</string>
     <string name="str_use_scroll_animation">Scroll-Animation verwenden</string>
     <string name="str_use_scroll_animation_summary">Wisch-Animation zwischen Seiten aktivieren</string>
@@ -426,7 +426,7 @@
     <string name="disable_tweak_desc">Profil-Tweaks, CPU-Governor und I/O-Scheduler-Überschreibungen pausieren</string>
     <string name="gov_settings">Governor-Einstellungen</string>
     <string name="gov_settingsdesc">Governor und Scheduler konfigurieren</string>
-    <string name="gov_settingsdesc2">CPU- und GPU-Governors sowie I/O-Scheduler für jedes AZenith-Profil konfigurieren.</string>
+    <string name="gov_settingsdesc2">CPU- und GPU-Governors sowie I/O-Scheduler für jedes Spacewar-Profil konfigurieren.</string>
     <string name="presets">Voreinstellungen</string>
     <string name="str_bypass_need_setup">Standby-Ladepfad wurde noch nicht eingerichtet. Bitte schließen Sie die Einrichtung zuerst über die Kompatibilitätsprüfung ab.</string>
     <string name="reboot_required_content">Diese Option erfordert einen Neustart, um angewendet zu werden. Fortfahren?</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">Personalisierung</string>
     <string name="personalization_desc">Akzentfarbe, Bannerbild und Schnittstelleneffekte</string>
     <string name="show_notifications">Aktuelle Profilbenachrichtigungen anzeigen</string>
-    <string name="dialog_exit_confirm_title">AZenith schließen?</string>
+    <string name="dialog_exit_confirm_title">Spacewar schließen?</string>
     <string name="dialog_exit_confirm_content">Möchten Sie die Anwendung wirklich beenden?</string>
     <string name="dialog_exit_confirm_button">Ausstieg</string>
     <string name="spec_material_you">Material Sie</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">Ausgewählt</string>
     <string name="str_unavailable_snapdragon">Diese Option ist nur für Snapdragon-Geräte verfügbar.</string>
     <string name="str_unavailable_mediatek">Diese Option ist nur für MediaTek-Geräte verfügbar.</string>
-    <string name="send_logs_title">AZenith-Protokolle senden</string>
+    <string name="send_logs_title">Spacewar-Protokolle senden</string>
     <string name="str_unknown_soc">Unbekannt (%1$s)</string>
     <string name="color_preset_vivid">Lebendig</string>
     <string name="color_preset_warm">Warm</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">Alle von dieser App verwendeten Bibliotheken von Drittanbietern</string>
     <string name="str_libraries_used">Open-Source-Bibliotheken</string>
     <string name="str_licenses">Lizenzen</string>
-    <string name="str_project_license_desc">AZenith ist eine kostenlose Open-Source-Software, die unter der Apache-Lizenz 2.0 veröffentlicht wird.</string>
+    <string name="str_project_license_desc">Spacewar ist eine kostenlose Open-Source-Software, die unter der Apache-Lizenz 2.0 veröffentlicht wird.</string>
     <string name="str_update_channel">Kanal aktualisieren</string>
     <string name="str_view_full_license">Vollständige Lizenz anzeigen</string>
     <string name="str_view_on_github">Auf GitHub ansehen</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Unvollständig (wiederhergestellt)</string>
     <string name="gamespace_active_profiles">Aktive Profile</string>
     <string name="gamespace_all_apps">Alle Apps</string>
-    <string name="gamespace_boost_desc">Direkt mit AZenith-Governor, thermalcore und FPSGO-Scheduling starten</string>
-    <string name="gamespace_boost_title">AZenith Game Boost</string>
-    <string name="gamespace_engine_store">AZenith Engine</string>
-    <string name="launch_azenith_space">AZenith Space starten</string>
-    <string name="launch_azenith_space_desc">Starte AZenith Space für einen Game-Hub im Konsolenstil, Schnellprofile und Gamepad-Steuerung.</string>
+    <string name="gamespace_boost_desc">Direkt mit Spacewar-Governor, thermalcore und FPSGO-Scheduling starten</string>
+    <string name="gamespace_boost_title">Spacewar Game Boost</string>
+    <string name="gamespace_engine_store">Spacewar Engine</string>
+    <string name="launch_spacewar_space">Spacewar Space starten</string>
+    <string name="launch_spacewar_space_desc">Starte Spacewar Space für einen Game-Hub im Konsolenstil, Schnellprofile und Gamepad-Steuerung.</string>
     <string name="gamespace_hint_select">Auswählen</string>
     <string name="gamespace_hint_play">Spielen</string>
     <string name="gamespace_hint_open">Öffnen</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">Einstellungen</string>
     <string name="gamespace_hint_wallpaper">Hintergrund</string>
     <string name="gamespace_perf_thermal">Leistung &amp; Temperatur</string>
-    <string name="gamespace_perf_thermal_desc">Lass AZenith FPSGO, GPU und Temperaturlimits für dich optimieren.</string>
+    <string name="gamespace_perf_thermal_desc">Lass Spacewar FPSGO, GPU und Temperaturlimits für dich optimieren.</string>
     <string name="gamespace_play_game">Spiel starten</string>
     <string name="gamespace_spotlight">Spotlight</string>
     <string name="gamespace_tab_games">Spiele</string>
@@ -636,12 +636,12 @@
     <string name="gamespace_tuned">Aktiviert</string>
     <string name="gamespace_untuned">Deaktiviert</string>
     <string name="gamespace_exit_title">Game Space verlassen?</string>
-    <string name="gamespace_exit_desc">Game Space schließen und zu AZenith zurückkehren, oder AZenith ebenfalls beenden.</string>
-    <string name="zx_gamespace_name">AZenith Space</string>
+    <string name="gamespace_exit_desc">Game Space schließen und zu Spacewar zurückkehren, oder Spacewar ebenfalls beenden.</string>
+    <string name="zx_gamespace_name">Spacewar Space</string>
     <string name="gamespace_exit_shell">Game Space beenden</string>
     <string name="gamespace_exit_shell_subtitle">Zur Standardansicht zurückkehren</string>
-    <string name="gamespace_exit_app">AZenith beenden</string>
-    <string name="gamespace_exit_app_subtitle">AZenith vollständig schließen</string>
+    <string name="gamespace_exit_app">Spacewar beenden</string>
+    <string name="gamespace_exit_app_subtitle">Spacewar vollständig schließen</string>
     <string name="gamespace_info_module">Modulstatus</string>
     <string name="gamespace_info_pid">Dienst-PID</string>
     <string name="gamespace_info_battery">Akku</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">Bibliothek schließen</string>
     <string name="gamespace_library_loading">Apps werden geladen…</string>
     <string name="gamespace_library_no_enabled">Noch keine aktivierten Apps</string>
-    <string name="gamespace_library_no_enabled_desc">Aktiviere die AZenith-Leistungsoptimierung für eine App, um sie hier zu sehen.</string>
+    <string name="gamespace_library_no_enabled_desc">Aktiviere die Spacewar-Leistungsoptimierung für eine App, um sie hier zu sehen.</string>
     <string name="gamespace_library_clear_filter">Alle Apps anzeigen</string>
     <string name="gamespace_library_browse_all">Alle Apps durchsuchen</string>
     <string name="gamespace_search_hint">Tippen, um Apps in Game Space zu suchen</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">Titel verwalten, Audiodateien hinzufügen (OGG, MP3, FLAC) oder aktive Musik wechseln</string>
     <string name="bgm_add_track">Musik hinzufügen</string>
     <string name="bgm_reset_playlist">Auf Standard zurücksetzen</string>
-    <string name="bgm_default_track_name">AZenith-Theme</string>
+    <string name="bgm_default_track_name">Spacewar-Theme</string>
     <string name="bgm_delete_track">Titel entfernen</string>
     <string name="bgm_playing">Wird abgespielt</string>
     <string name="bgm_stopped">Pausiert</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">Mehr erfahren</string>
     <string name="thermalcore_vendor_handoff_title">Übergabe der Temperaturregelung</string>
     <string name="thermalcore_vendor_handoff_info">Beim Aktivieren von ThermalCore werden widersprüchliche OEM-Thermal-Daemons sicher beendet und die Thermal-Zone-Richtlinie auf user_space umgestellt, während thermal_zone-Sensoren lesbar bleiben. Beim Deaktivieren werden Kernel-Richtlinien wiederhergestellt und Herstellerdienste neu gestartet; wurden OEM-Thermal-Eigenschaften ausgesetzt, wird ein Neustart empfohlen.</string>
-    <string name="uninstall_desc">AZenith-Modul und zugehörige Dateien vom Gerät entfernen</string>
+    <string name="uninstall_desc">Spacewar-Modul und zugehörige Dateien vom Gerät entfernen</string>
     <string name="pers_corner_rounded">Abgerundet</string>
     <string name="pers_corner_smooth">Weich</string>
     <string name="pers_corner_soft">Sanft</string>
@@ -902,8 +902,8 @@
     <string name="gamespace_settings_auto_mode_desc">Daemon aktiv halten, statt bei ausgeschaltetem Display zu pausieren</string>
     <string name="gamespace_settings_haptic_desc">Haptisches Feedback bei Interaktionen und Schaltern</string>
     <string name="gamespace_settings_toast_desc">Kurze Toast-Hinweise bei Profil- und Statuswechseln anzeigen</string>
-    <string name="gamespace_settings_verbose_log_desc">Erweiterte Debug-Diagnose nach /data/adb/.config/AZenith schreiben</string>
-    <string name="gamespace_settings_show_icon_desc">AZenith-App-Symbol auf dem Startbildschirm anzeigen</string>
+    <string name="gamespace_settings_verbose_log_desc">Erweiterte Debug-Diagnose nach /data/adb/.config/Spacewar schreiben</string>
+    <string name="gamespace_settings_show_icon_desc">Spacewar-App-Symbol auf dem Startbildschirm anzeigen</string>
     <string name="gamespace_restart_failed">Neustart fehlgeschlagen</string>
     <string name="gamespace_saving">Speichern…</string>
     <string name="gamespace_saved">Gespeichert</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">App-Konfiguration</string>
     <string name="gamespace_app_configuration_desc">Leistungs-, Display- und Rendering-Überschreibungen pro App</string>
     <string name="gamespace_reset_overrides">Überschreibungen zurücksetzen</string>
-    <string name="gamespace_azenith_service">AZenith-Dienst</string>
+    <string name="gamespace_spacewar_service">Spacewar-Dienst</string>
     <string name="gamespace_active_profile_hooks">Aktive Profil-Hooks</string>
     <string name="cd_crosshair_dot">Mittelpunkt-Ebene</string>
     <string name="cd_crosshair_cross">Kreuzlinien-Ebene</string>
@@ -1273,7 +1273,7 @@
     <string name="screenrec_widget_title">Bildschirmaufnahme</string>
     <string name="screenrec_recording_timer">Aufnahme • %1$s</string>
     <string name="screenrec_recording_in_progress">Aufnahme läuft</string>
-    <string name="screenrec_saved_location">Gespeichert unter Movies/AZenith</string>
+    <string name="screenrec_saved_location">Gespeichert unter Movies/Spacewar</string>
     <string name="screenrec_audio_internal">Intern</string>
     <string name="screenrec_audio_mic">Mikrofon</string>
     <string name="screenrec_audio_both">Intern + Mikro</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">Kein aktives Spiel</string>
     <string name="sidepanel_toast_cannot_float_current_game">Aktuelles Spiel kann nicht im schwebenden Fenster geöffnet werden</string>
     <string name="sidepanel_toast_recording_saved">Aufnahme gespeichert</string>
-    <string name="sidepanel_toast_daemon_not_running">AZenith-Daemon läuft nicht</string>
+    <string name="sidepanel_toast_daemon_not_running">Spacewar-Daemon läuft nicht</string>
     <string name="sidepanel_toast_screenrec_requires_root">Bildschirmaufnahme erfordert Root</string>
     <string name="sidepanel_toast_recording_started">Aufnahme gestartet</string>
     <string name="sidepanel_toast_touchrec_requires_root">Root-Zugriff für Touch-Aufnahme erforderlich</string>
@@ -1431,9 +1431,9 @@
     <string name="ipc_service">IPC-Brücke</string>
     <string name="ipc_connected">Verbunden</string>
     <string name="ipc_disconnected">Getrennt</string>
-    <string name="str_connect_daemon_title">Mit AZenith-Daemon verbinden</string>
+    <string name="str_connect_daemon_title">Mit Spacewar-Daemon verbinden</string>
     <string name="str_daemon_connected">Daemon über AIDL verbunden. Alles bereit!</string>
-    <string name="str_daemon_not_found">AZenith-Daemon nicht gefunden. Installiere zuerst das Modul und starte neu.</string>
+    <string name="str_daemon_not_found">Spacewar-Daemon nicht gefunden. Installiere zuerst das Modul und starte neu.</string>
     <string name="status_connecting_daemon">Verbinde mit Daemon...</string>
     <string name="status_daemon_unavailable">Daemon ist nicht verfügbar</string>
 </resources>

@@ -25,7 +25,7 @@ need_integrity=(
 	"mainfiles/sepolicy.rule"
 	"mainfiles/module.prop"
     "mainfiles/module.banner.jpg"
-    "mainfiles/AZenith.apk"
+    "mainfiles/Spacewar.apk"
 )
 
 # Version info
@@ -50,11 +50,11 @@ mkdir -p mainfiles/system/bin
 [ -d "libs" ] && cp -r libs/* mainfiles/libs/ 2>/dev/null
 
 # Ambil binari Rust berdasarkan RUST_PROFILE (debug / release)
-cp archdaemon/target/aarch64-linux-android/$RUST_PROFILE/azenith-service mainfiles/libs/arm64-v8a/sys.azenith-service 2>/dev/null || true
-cp archdaemon/target/armv7-linux-androideabi/$RUST_PROFILE/azenith-service mainfiles/libs/armeabi-v7a/sys.azenith-service 2>/dev/null || true
-cp sysdaemon/target/aarch64-linux-android/$RUST_PROFILE/azenith-appmonitoring mainfiles/libs/arm64-v8a/sys.azenith-appmonitoring 2>/dev/null || true
+cp archdaemon/target/aarch64-linux-android/$RUST_PROFILE/spacewar-service mainfiles/libs/arm64-v8a/sys.spacewar-service 2>/dev/null || true
+cp archdaemon/target/armv7-linux-androideabi/$RUST_PROFILE/spacewar-service mainfiles/libs/armeabi-v7a/sys.spacewar-service 2>/dev/null || true
+cp sysdaemon/target/aarch64-linux-android/$RUST_PROFILE/spacewar-appmonitoring mainfiles/libs/arm64-v8a/sys.spacewar-appmonitoring 2>/dev/null || true
 
-cp sysdaemon/target/armv7-linux-androideabi/$RUST_PROFILE/azenith-appmonitoring mainfiles/libs/armeabi-v7a/sys.azenith-appmonitoring 2>/dev/null || true
+cp sysdaemon/target/armv7-linux-androideabi/$RUST_PROFILE/spacewar-appmonitoring mainfiles/libs/armeabi-v7a/sys.spacewar-appmonitoring 2>/dev/null || true
 
 # Other Files
 cp LICENSE mainfiles/ 2>/dev/null
@@ -64,17 +64,17 @@ cp NOTICE.md mainfiles/ 2>/dev/null
 APK_PATH=$(find manager/app/build/outputs/apk/release -name "*.apk" | head -n 1)
 APK_PATH_DEBUG=$(find manager/app/build/outputs/apk/debug -name "*.apk" | head -n 1)
 if [ -n "$APK_PATH" ]; then
-    cp "$APK_PATH" "mainfiles/AZenith.apk"
+    cp "$APK_PATH" "mainfiles/Spacewar.apk"
     echo "APK found at $APK_PATH and copied to mainfiles successfully."
 elif [ -n "$APK_PATH_DEBUG" ]; then
-    cp "$APK_PATH_DEBUG" "mainfiles/AZenith.apk"
+    cp "$APK_PATH_DEBUG" "mainfiles/Spacewar.apk"
     echo "APK found at $APK_PATH_DEBUG and copied to mainfiles successfully."
 else
     echo "ERROR: No APK found!"
 fi
 
 # Parse version info to module prop
-zipName="AZenith-$version-$release_code.zip"
+zipName="Spacewar-$version-$release_code.zip"
 echo "zipName=$zipName" >>"$GITHUB_OUTPUT"
 artifactName="${zipName%.zip}"
 echo "artifactName=$artifactName" >>"$GITHUB_OUTPUT"

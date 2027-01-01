@@ -25,7 +25,7 @@ use crate::log::{debug, error, info, warn};
 use crate::rbinder;
 use crate::state::{sys_update, write_atomic};
 
-const RR_MODES_PATH: &str = "/data/adb/.config/AZenith/rr_modes.json";
+const RR_MODES_PATH: &str = "/data/adb/.config/Spacewar/rr_modes.json";
 const RR_MODES_MAX: usize = 32;
 
 // Binder query cycle interval for zen/saver/battery (pure transact, no fork).

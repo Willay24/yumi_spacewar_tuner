@@ -78,12 +78,12 @@ pub extern "C" fn sighandler(_signal: c_int) {
 // checkstate
 // ---------------------------------------------------------------------------
 pub fn checkstate() {
-    let state = get_or_default("sys.azenith.state", "");
+    let state = get_or_default("sys.spacewar.state", "");
 
     if state.is_empty() || state == "stopped" {
         log_fatal!("daemon", "service killed reason=state_empty_or_stopped");
-        set("sys.azenith.service", "");
-        set("sys.azenith.state", "stopped");
+        set("sys.spacewar.service", "");
+        set("sys.spacewar.state", "stopped");
         std::process::exit(1);
     }
 }
@@ -102,8 +102,8 @@ pub fn notify(title: &str, fmt: &str, chrono: bool, timeout_ms: i32, args: Optio
         fmt.to_string()
     };
 
-    let action = "zx.azenith.ACTION_MANAGE";
-    let component = "zx.azenith/zx.azenith.receiver.ZenithReceiver";
+    let action = "zx.spacewar.ACTION_MANAGE";
+    let component = "zx.spacewar/zx.spacewar.receiver.ZenithReceiver";
     let chrono_str = if chrono { "true" } else { "false" };
     let timeout_arg;
     let mut extras: Vec<&str> = vec![
@@ -126,8 +126,8 @@ pub fn notify(title: &str, fmt: &str, chrono: bool, timeout_ms: i32, args: Optio
 pub fn toast(message: &str) {
     if archconfig::load().show_toast {
         let ok = crate::shell::am_broadcast(
-            "zx.azenith.ACTION_MANAGE",
-            "zx.azenith/.receiver.ZenithReceiver",
+            "zx.spacewar.ACTION_MANAGE",
+            "zx.spacewar/.receiver.ZenithReceiver",
             &["--es", "toasttext", message],
         );
         if !ok {
@@ -236,7 +236,7 @@ fn write_module_prop_atomic(content: &[u8], orig_perms: Option<std::fs::Permissi
 }
 
 pub fn restore_module_prop() {
-    let base = std::path::Path::new("/data/adb/modules/AZenith");
+    let base = std::path::Path::new("/data/adb/modules/Spacewar");
     if base.join("update").exists() || base.join("remove").exists() {
         return;
     }
@@ -272,7 +272,7 @@ pub fn update_module_description(pid: i32) {
         .collect();
 
     let new_desc = format!(
-        "description=[\u{2705}AZenith is Alive with PID : {}] One, Two, Three! AZenith has arrived!\n",
+        "description=[\u{2705}Spacewar is Alive with PID : {}] One, Two, Three! Spacewar has arrived!\n",
         pid
     );
 
