@@ -22,12 +22,26 @@ data class BatteryReport(
     val onUah: Long = 0, val offUah: Long = 0, val onCountedMs: Long = 0, val offCountedMs: Long = 0,
 ) {
     val consumed get() = onDrop + offDrop
-    val activeRate get() = rate(onDrop, onMs)
-    val idleRate get() = rate(offDrop, offMs)
+    val activeRate get() = rate(onUah, onCountedMs, onDrop, onMs)
+    val idleRate get() = rate(offUah, offCountedMs, offDrop, offMs)
     val activeMa get() = milliAmps(onUah, onCountedMs)
     val idleMa get() = milliAmps(offUah, offCountedMs)
     private fun milliAmps(uah: Long, ms: Long) = if (ms < 300_000) null else uah * 3_600f / ms
-    private fun rate(drop: Int, ms: Long) = if (ms < 60_000) null else drop * 3_600_000f / ms
+
+    /** %/h from the charge counter when it covers the time, else from whole percent steps. */
+    private fun rate(uah: Long, countedMs: Long, drop: Int, ms: Long): Float? {
+        if (ms < 60_000) return null
+        if (countedMs >= ms * 9 / 10 && uah > 0) {
+            return uah * 100f / capacityUah * 3_600_000f / countedMs
+        }
+        // No step yet means "not measurable", not zero drain.
+        return if (drop > 0) drop * 3_600_000f / ms else null
+    }
+
+    private val capacityUah: Long
+        get() = samples.lastOrNull { it.level >= 20 && it.chargeUah > 0 }
+            ?.let { (it.chargeUah * 100 / it.level).coerceIn(3_500_000L, 5_000_000L) }
+            ?: 4_500_000L
 }
 
 object BatteryLog {
@@ -52,19 +66,15 @@ object BatteryLog {
         )
     }
 
-    private const val DESIGN_UAH = 4_500_000L
-
     /**
-     * This kernel divides the gauge's charge_counter by 100, so its unit is not the
-     * usual microamp-hours. Pick the scale that agrees with the level, or give up (0).
+     * This kernel reports charge_counter as the gauge value divided by 100
+     * (qti_battery_charger.c), so multiply it back. A larger value is already uAh.
      */
-    private fun chargeUah(context: Context, level: Int): Long {
+    private fun chargeUah(context: Context): Long {
         val raw = context.getSystemService(BatteryManager::class.java)
             .getLongProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
-        if (raw <= 0 || level < 5) return 0
-        val expected = DESIGN_UAH * level / 100
-        return longArrayOf(1, 100, 1000).map { raw * it }
-            .firstOrNull { kotlin.math.abs(it - expected) < expected / 4 } ?: 0
+        if (raw <= 0) return 0
+        return if (raw <= 60_000) raw * 100 else raw.takeIf { it <= 6_000_000 } ?: 0
     }
 
     @Synchronized
@@ -85,7 +95,7 @@ object BatteryLog {
         val now = live(context) ?: return null
         return BatterySample(
             System.currentTimeMillis(), SystemClock.elapsedRealtime(), SystemClock.uptimeMillis(),
-            now.level, plugged ?: now.plugged, screenOn, fresh, chargeUah(context, now.level),
+            now.level, plugged ?: now.plugged, screenOn, fresh, chargeUah(context),
         )
     }
 
@@ -124,10 +134,26 @@ object BatteryLog {
         cache = null
     }
 
-    /** Start of the current discharge: the last time the charger was seen (or seen at 100%). */
+    /**
+     * Start of the current discharge: after the last time the battery really gained
+     * charge. A brief plug, a data cable or bypass charging does not reset the stats.
+     */
     fun sinceCharge(all: List<BatterySample>, fullOnly: Boolean): List<BatterySample> {
-        val from = all.indexOfLast { it.plugged && (!fullOnly || it.level >= 100) }
-        return all.drop(from + 1)
+        var cut = 0
+        var base: Int? = null
+        for ((i, sample) in all.withIndex()) {
+            val previous = all.getOrNull(i - 1)
+            // A jump without a plugged sample means it charged while the phone was off.
+            val charging = sample.plugged || (previous != null && sample.level - previous.level >= 2)
+            if (!charging) {
+                base = null
+                continue
+            }
+            val from = base ?: (previous?.level ?: sample.level).also { base = it }
+            val charged = if (fullOnly) sample.level >= 100 else sample.level - from >= 2 || sample.level >= 100
+            if (charged) cut = i + 1
+        }
+        return all.drop(cut)
     }
 
     fun analyse(samples: List<BatterySample>): BatteryReport {
@@ -137,7 +163,7 @@ object BatteryLog {
             val ms = b.elapsed - a.elapsed
             if (b.fresh || a.plugged || ms <= 0) continue
             val drop = (a.level - b.level).coerceAtLeast(0)
-            if (a.chargeUah > 0 && b.chargeUah > 0) {
+            if (a.chargeUah > 0 && b.chargeUah > 0 && !b.plugged) {
                 val used = a.chargeUah - b.chargeUah
                 if (a.screenOn) { onUah += used; onCounted += ms } else { offUah += used; offCounted += ms }
             }
@@ -148,6 +174,9 @@ object BatteryLog {
                 deep += (ms - (b.uptime - a.uptime)).coerceAtLeast(0)
             }
         }
-        return BatteryReport(samples, onMs, offMs, deep, onDrop, offDrop, onUah, offUah, onCounted, offCounted)
+        return BatteryReport(
+            samples, onMs, offMs, deep, onDrop, offDrop,
+            onUah.coerceAtLeast(0), offUah.coerceAtLeast(0), onCounted, offCounted,
+        )
     }
 }

@@ -23,3 +23,4 @@ archdaemon/src/profiles_bin/utils/governor.rs | fn allowed_gov
 archconfig/src/lib.rs | thermalcore: false,
 manager/app/src/main/java/zx/spacewar/ui/subscreens/PreferencedTweakScreen.kt | WaltSupport.available()
 manager/app/src/main/java/zx/spacewar/ui/gamespace/settings/ZXGameSpaceSettingsTweaks.kt | WaltSupport.available()
+manager/app/src/main/java/zx/spacewar/ui/util/BatteryLog.kt | fun sinceCharge(
