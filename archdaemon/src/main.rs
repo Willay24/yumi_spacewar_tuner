@@ -40,6 +40,7 @@ mod rbinder;
 mod recorder;
 mod screenrec;
 mod shell;
+mod spacewar_ipc;
 mod startup;
 mod sysprop;
 mod thermalcore_bin;

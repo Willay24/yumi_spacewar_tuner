@@ -1,6 +1,6 @@
 package zx.spacewar.ui.util
 
-import com.topjohnwu.superuser.Shell
+import zx.spacewar.ipc.SpacewarIpcClient
 
 object WaltSupport {
     private const val CPUFREQ = "/sys/devices/system/cpu/cpufreq/policy0"
@@ -13,6 +13,6 @@ object WaltSupport {
 
     /** Root round trip, call off the main thread. Fixed until reboot. */
     val available: Boolean by lazy {
-        Shell.cmd(nodes.joinToString(" || ") { "[ -e $it ]" }).exec().isSuccess
+        nodes.any { SpacewarIpcClient.spacewarExec("exists", it).first }
     }
 }

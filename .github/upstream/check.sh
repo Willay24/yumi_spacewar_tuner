@@ -14,5 +14,13 @@ fi
 if git grep -nE '^(<{7}|>{7}) ' -- . ':!.github/upstream'; then
   echo "Unresolved conflict markers (see above)"; bad=1
 fi
+python3 - <<'EOF' || bad=1
+import re, sys
+a = open('manager/app/src/main/aidl/zx/spacewar/ipc/ISpacewarDaemon.aidl').read()
+names = re.findall(r'(\w+)\s*\([^)]*\)\s*;', re.sub(r'/\*.*?\*/|//[^\n]*', '', a, flags=re.S))
+tx = re.search(r'TX_SPACEWAR_EXEC: .*\+ (\d+);', open('archdaemon/src/binder_ipc.rs').read())
+if not tx or names.index('spacewarExec') != int(tx[1]) or names[-1] != 'spacewarExec':
+    sys.exit('spacewarExec must be the last AIDL method and TX_SPACEWAR_EXEC must match its position')
+EOF
 [ "$bad" = 0 ] && echo "Spacewar checks passed"
 exit "$bad"

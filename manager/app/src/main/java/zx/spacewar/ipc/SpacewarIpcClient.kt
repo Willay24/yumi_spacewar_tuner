@@ -522,6 +522,12 @@ object SpacewarIpcClient {
         }
     }
 
+    /** Spacewar-only daemon operation. Returns success to output; false if the daemon is unreachable. */
+    fun spacewarExec(op: String, args: String = ""): Pair<Boolean, String> {
+        val raw = callDaemonString("spacewarExec") { it.spacewarExec(op, args) } ?: return false to ""
+        return (raw.substringBefore('\n') == "0") to raw.substringAfter('\n', "")
+    }
+
     fun readSysfsFile(path: String): String? =
         callDaemonString("readSysfsFile") { it.readSysfsFile(path) }?.takeIf { it.isNotEmpty() }
 

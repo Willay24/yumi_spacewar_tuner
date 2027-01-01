@@ -3,7 +3,6 @@
 # Add a line here whenever you add a Spacewar-only feature.
 manager/app/src/main/AndroidManifest.xml | .service.BatteryMonitorService
 manager/app/src/main/AndroidManifest.xml | .tile.GlyphTileService
-manager/app/build.gradle.kts | libs.com.github.topjohnwu.libsu.core
 manager/app/src/main/java/zx/spacewar/MainActivity.kt | BatteryMonitorScreen(
 manager/app/src/main/java/zx/spacewar/ui/mainscreens/HomeScreen.kt | SpacewarSections(
 mainfiles/service.sh | scripts/touch.sh boot
@@ -17,3 +16,6 @@ archdaemon/src/profiles_bin/utils/governor.rs | let performance_gov = "schedutil
 archdaemon/src/profiles_bin/utils/governor.rs | let powersave_gov = "schedutil";
 archdaemon/src/profiles_bin/profiles/performance.rs | custom_performance_cpu_gov], "schedutil")
 archdaemon/src/profiles_bin/profiles/eco.rs | custom_powersave_cpu_gov], "schedutil")
+archdaemon/src/binder_ipc.rs | TX_SPACEWAR_EXEC =>
+archdaemon/src/main.rs | mod spacewar_ipc;
+manager/app/src/main/java/zx/spacewar/ipc/SpacewarIpcClient.kt | fun spacewarExec(

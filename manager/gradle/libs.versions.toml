@@ -1,5 +1,4 @@
 [versions]
-libsu = "6.0.0"
 # Engine dari KernelSU (Bleeding Edge)
 agp = "9.5.3"
 kotlin = "2.4.21"
@@ -42,7 +41,6 @@ profileinstaller = "1.4.1"
 lifecycleViewModel = "2.11.1"
 
 [libraries]
-com-github-topjohnwu-libsu-core = { group = "com.github.topjohnwu.libsu", name = "core", version.ref = "libsu" }
 compose-markdown = { group = "com.github.jeziellago", name = "compose-markdown", version.ref = "composeMarkdown" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

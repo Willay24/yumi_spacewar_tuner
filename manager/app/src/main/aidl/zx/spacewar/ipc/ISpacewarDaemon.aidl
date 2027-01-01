@@ -104,4 +104,7 @@ interface ISpacewarDaemon {
     boolean rerunDaemon();
     boolean uninstallModule();
     String getBluetoothManagerDump();
+
+    // Spacewar only. Keep LAST: upstream.check.sh matches its position to the daemon code.
+    String spacewarExec(String op, String args);
 }

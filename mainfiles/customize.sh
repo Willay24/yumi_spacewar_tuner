@@ -163,7 +163,7 @@ installation_complete() {
   echo "- Thank you for choosing Spacewar!"
   echo "- Please reboot your device."
   echo "- Open Manager from Action"
-  echo "- Grant root to Spacewar Manager: Glyph and battery features use it."
+  echo "- Spacewar Manager needs no root grant."
 }
 
 # Displaybanner

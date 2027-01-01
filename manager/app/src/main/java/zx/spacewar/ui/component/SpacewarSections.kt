@@ -34,7 +34,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.topjohnwu.superuser.Shell
+import zx.spacewar.ipc.SpacewarIpcClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -97,8 +97,8 @@ private val lock = Mutex() // one hardware write at a time, in tap order
 
 internal suspend fun script(name: String, args: String): Pair<Boolean, List<String>> = lock.withLock {
     withContext(Dispatchers.IO) {
-        val r = Shell.cmd("sh /data/adb/modules/Spacewar/scripts/$name.sh $args").exec()
-        r.isSuccess to r.out.joinToString(" ").trim().split(Regex("\\s+"))
+        val (ok, out) = SpacewarIpcClient.spacewarExec(name, args)
+        ok to out.trim().split(Regex("\\s+"))
     }
 }
 

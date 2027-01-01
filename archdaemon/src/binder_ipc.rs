@@ -138,6 +138,7 @@ const TX_STOP_FLOATING_DISPLAY: TransactionCode = rsbinder::FIRST_CALL_TRANSACTI
 const TX_RERUN_DAEMON: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 67;
 const TX_UNINSTALL_MODULE: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 68;
 const TX_GET_BLUETOOTH_MANAGER_DUMP: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 69;
+const TX_SPACEWAR_EXEC: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 70;
 
 // ISpacewarCallback oneway transaction codes (must match SpacewarIpcClient.kt).
 const CB_ON_SNAPSHOT: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
@@ -828,6 +829,14 @@ impl Remotable for DaemonStub {
                     .unwrap_or_default();
                 reply.write(&Status::ok())?;
                 reply.write(dump.as_str())?;
+                Ok(())
+            }
+            TX_SPACEWAR_EXEC => {
+                let op: String = reader.read()?;
+                let args: String = reader.read()?;
+                let out = crate::spacewar_ipc::exec(&op, &args);
+                reply.write(&Status::ok())?;
+                reply.write(out.as_str())?;
                 Ok(())
             }
             _ => Err(StatusCode::UnknownTransaction),
