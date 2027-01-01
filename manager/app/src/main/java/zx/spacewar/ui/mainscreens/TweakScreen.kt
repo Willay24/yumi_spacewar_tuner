@@ -22,6 +22,7 @@
 
 package zx.spacewar.ui.mainscreens
 
+import androidx.compose.ui.draw.scale
 import zx.spacewar.ui.theme.azShape
 
 
@@ -849,6 +850,17 @@ fun TweakScreen(
                         ExpressiveList(
                             content = listOf(
                                 {
+                                    ExpressiveListItem(
+                                        leadingContent = { LeadingIcon(icon = Icons.Filled.Cable) },
+                                        onClick = { navController.navigate("batterymonitor") },
+                                        headlineContent = { Text(stringResource(R.string.batmon_title)) },
+                                        supportingContent = { Text(stringResource(R.string.batmon_desc)) },
+                                        trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                                        focusKey = "tweaks.battery_monitor",
+                                        focusIndex = 9
+                                    )
+                                },
+                                {
                                     JumpRow(activeId = jumpPulse, entryId = "tweaks.bypass_charge") {
                                         ExpressiveListItem(
                                             leadingContent = { LeadingIcon(icon = Icons.Filled.Cable) },
@@ -1449,10 +1461,11 @@ fun TweakScreenTopAppBar(
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.avatar),
+                        painter = painterResource(R.mipmap.ic_launcher_background),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
+                        // Same crop as the adaptive launcher icon.
+                        modifier = Modifier.fillMaxSize().scale(1.5f)
                     )
                 }
             },

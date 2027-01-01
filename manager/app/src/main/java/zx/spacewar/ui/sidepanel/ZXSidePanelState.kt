@@ -610,7 +610,7 @@ class ZXSidePanelStateHolder {
         screenRecAudioMode = loadScreenRecAudioMode(prefs)
         screenRecAudio = screenRecAudioMode != "none"
         screenRecFloatingIndicator = prefs.getBoolean("gs_rec_floating_indicator", true)
-        colorMode = prefs.getInt("color_mode", 3)
+        colorMode = prefs.getInt("color_mode", zx.spacewar.ui.theme.ColorMode.DARKAMOLED.value)
         keyColor = prefs.getInt("key_color", 0)
         customImageUri = prefs.getString("gamespace_sidepanel_image_uri", null)
         customImageScaleType = prefs.getInt("gamespace_sidepanel_image_scale", 0)

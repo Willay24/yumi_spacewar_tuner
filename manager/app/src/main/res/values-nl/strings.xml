@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_spacewar">Over Spacewar</string>
+    <string name="about_spacewar">Over Spacewar Tuner</string>
     <string name="about_source_code">Bekijk broncode op %1$s&lt;br/&gt;Word lid van ons %2$s kanaal</string>
     <string name="accent_color">Accentkleur</string>
     <string name="all_checks_finished">Alle controles voltooid</string>
-    <string name="all_set">Alles klaar, u kunt nu Spacewar gebruiken</string>
+    <string name="all_set">Alles klaar, u kunt nu Spacewar Tuner gebruiken</string>
     <string name="allow_verbose_log">Daemon gedetailleerde logboeken</string>
     <string name="android_version">Android-versie</string>
-    <string name="app_name">Spacewar</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">App-naam</string>
     <string name="app_priority">App-prioriteit</string>
     <string name="app_priority_control">App-prioriteitscontrole</string>
@@ -23,7 +23,7 @@
     <string name="balanced_mali_gov_desc">GPU-gov gebruikt door gebalanceerd profiel</string>
     <string name="banner">Banner</string>
     <string name="bcharging">Standby-laden</string>
-    <string name="bcharging_desc">Configureer Spacewar standby-laden functie</string>
+    <string name="bcharging_desc">Configureer Spacewar Tuner standby-laden functie</string>
     <string name="bypass_not_supported">Deze functie wordt niet ondersteund op dit apparaat</string>
     <string name="cd_app_icon">App-pictogram</string>
     <string name="cd_back">Terug</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Herstart vereist</string>
     <string name="dialog_restore_confirm">Herstellen</string>
     <string name="dialog_restore_fail_title">Herstellen mislukt</string>
-    <string name="dialog_start_hw_test_content">Spacewar zal een spanningsvaltest uitvoeren op ingebouwde batterijknooppunten. Diagnose is veilig en duurt enkele seconden.</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner zal een spanningsvaltest uitvoeren op ingebouwde batterijknooppunten. Diagnose is veilig en duurt enkele seconden.</string>
     <string name="dialog_start_hw_test_title">Hardwaretest starten?</string>
     <string name="dialog_switch_node_content">Standby-configuratiedoel geforceerd overschakelen naar [%1$s]?</string>
     <string name="dialog_switch_node_title">Controleknooppunt wijzigen?</string>
@@ -131,9 +131,9 @@
     <string name="gamespace_boot_ready">Gereed</string>
     <string name="gamespace_boot_scan">Gamebibliotheek scannen</string>
     <string name="gamespace_boot_tune">Prestatieprofiel toepassen</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar</string>
-    <string name="gamespace_enable">Spacewar Space tonen in launcher</string>
-    <string name="gamespace_enable_desc">Snelkoppeling voor Spacewar Space toevoegen aan je launcher</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Spacewar Tuner Space tonen in launcher</string>
+    <string name="gamespace_enable_desc">Snelkoppeling voor Spacewar Tuner Space toevoegen aan je launcher</string>
     <string name="gamespace_enter">Game Space openen</string>
     <string name="gamespace_enter_desc">Nu overschakelen naar de shell</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -166,10 +166,10 @@
     <string name="label_recommended">Aanbevolen</string>
     <string name="label_system">Systeem</string>
     <string name="learn_more">Meer informatie</string>
-    <string name="learn_more_desc">Documentatie, broncode, wijzigingslog en uitleg over onderliggende principes van Spacewar, leer hoe functies worden geïmplementeerd en veilige aanpassingsmethoden</string>
+    <string name="learn_more_desc">Documentatie, broncode, wijzigingslog en uitleg over onderliggende principes van Spacewar Tuner, leer hoe functies worden geïmplementeerd en veilige aanpassingsmethoden</string>
     <string name="lets_go">Aan de slag</string>
     <string name="master_switch">Hoofdschakelaar</string>
-    <string name="master_switch_desc">Spacewar toestaan deze app te configureren</string>
+    <string name="master_switch_desc">Spacewar Tuner toestaan deze app te configureren</string>
     <string name="max_val">Maximum (%1$d)</string>
     <string name="memory_killer">Geheugenopschoning</string>
     <string name="memory_killer_desc">Vrijgeven van RAM-geheugen bij spelstart</string>
@@ -275,7 +275,7 @@
     <string name="selinux_enforcing">Dwingend (Enforcing)</string>
     <string name="selinux_permissive">Toegeeflijk (Permissive)</string>
     <string name="selinux_status">SELinux-status</string>
-    <string name="setting_up">Spacewar instellen…</string>
+    <string name="setting_up">Spacewar Tuner instellen…</string>
     <string name="settings">Instellingen</string>
     <string name="sfl_latency">SurfaceFlinger-latentie</string>
     <string name="sfl_latency_desc">Optimaliseer SurfaceFlinger-parameters om weergavevertraging te verminderen en aanraakrespons te verbeteren</string>
@@ -301,14 +301,14 @@
     <string name="str_author">Auteur</string>
     <string name="str_auto_mode">Automatische modus</string>
     <string name="str_available_nodes">Beschikbare doelknooppunten (%1$d)</string>
-    <string name="str_spacewar_is_now_ready_to_go">Spacewar is klaar!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner is klaar!</string>
     <string name="str_backup_configuration">Configuratie back-uppen</string>
     <string name="str_backup_content_detected_select">Back-upinhoud gedetecteerd, selecteer items om te herstellen:</string>
     <string name="str_backup_restore">Back-up en herstel</string>
     <string name="str_banner_updated">Afbeelding bijgewerkt</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Bouwdatum</string>
-    <string name="str_by_using_per_app_refresh_rate">Na inschakelen van deze app verversingsfrequentie, wordt schermverversing volledig beheerd door Spacewar</string>
+    <string name="str_by_using_per_app_refresh_rate">Na inschakelen van deze app verversingsfrequentie, wordt schermverversing volledig beheerd door Spacewar Tuner</string>
     <string name="str_changelog">Wijzigingslog</string>
     <string name="str_channel">Kanaal</string>
     <string name="str_check_environment">Controleer runtime-omgeving</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">App starten</string>
     <string name="str_launch_compatibility_check">Compatibiliteitscontrole starten</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Laten we een paar basisinstellingen aanpassen</string>
-    <string name="str_let_s_grant_spacewar_a_root_acc">Geef Spacewar root-toegang</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Geef Spacewar Tuner root-toegang</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Laad eerder opgeslagen back-upbestand</string>
     <string name="str_logs_diagnostics">Logboeken en diagnose</string>
@@ -364,7 +364,7 @@
     <string name="str_preview">Voorbeeld</string>
     <string name="str_restore_configuration">Configuratie herstellen</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Root-toegang geweigerd, Spacewar heeft root-toegang nodig om te werken</string>
+    <string name="str_root_access_denied">Root-toegang geweigerd, Spacewar Tuner heeft root-toegang nodig om te werken</string>
     <string name="str_root_access_granted">Root-toegang verkregen, alles klaar!</string>
     <string name="str_run_diagnostics_above_or_check">Voer bovenstaande diagnose uit of controleer of kernel standby-laadknooppunten bevat</string>
     <string name="str_safely_test">Veilig testen van apparaatcompatibiliteit</string>
@@ -390,7 +390,7 @@
     <string name="str_welcome_to">Welkom bij</string>
     <string name="str_you_re_all_set">Instelling voltooid</string>
     <string name="support_us">Steun ons</string>
-    <string name="support_us_desc">Ontwikkeling ondersteunen zodat Spacewar blijft verbeteren</string>
+    <string name="support_us_desc">Ontwikkeling ondersteunen zodat Spacewar Tuner blijft verbeteren</string>
     <string name="tap_haptic_feedback">Haptische feedback</string>
     <string name="theme">Thema</string>
     <string name="theme_desc">Pas thema en accentkleur aan</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Versie %1$s</string>
     <string name="walt_tunes">WALT-gov optimaliseren</string>
     <string name="walt_tunes_desc">Optimaliseer WALT-gov-parameters om CPU-planningrespons te verbeteren</string>
-    <string name="welcome_spacewar">Welkom bij Spacewar</string>
+    <string name="welcome_spacewar">Welkom bij Spacewar Tuner</string>
     <string name="yes">Ja</string>
     <string name="str_use_scroll_animation">Scrollanimatie gebruiken</string>
     <string name="str_use_scroll_animation_summary">Veeganimatie tussen pagina\'s inschakelen</string>
@@ -446,7 +446,7 @@
     <string name="personalization_title">Personalisatie</string>
     <string name="personalization_desc">Accentkleur, bannerafbeelding en interface-effecten</string>
     <string name="show_notifications">Toon huidige profielmeldingen</string>
-    <string name="dialog_exit_confirm_title">Spacewar sluiten?</string>
+    <string name="dialog_exit_confirm_title">Spacewar Tuner sluiten?</string>
     <string name="dialog_exit_confirm_content">Weet u zeker dat u de toepassing wilt afsluiten?</string>
     <string name="dialog_exit_confirm_button">Afsluiten</string>
     <string name="spec_material_you">Materiaal Jij</string>
@@ -535,7 +535,7 @@
     <string name="str_libraries_hint">Alle bibliotheken van derden die door deze app worden gebruikt</string>
     <string name="str_libraries_used">Open source-bibliotheken</string>
     <string name="str_licenses">Licenties</string>
-    <string name="str_project_license_desc">Spacewar is gratis en open-sourcesoftware, uitgebracht onder de Apache-licentie 2.0.</string>
+    <string name="str_project_license_desc">Spacewar Tuner is gratis en open-sourcesoftware, uitgebracht onder de Apache-licentie 2.0.</string>
     <string name="str_update_channel">Kanaal bijwerken</string>
     <string name="str_view_full_license">Bekijk de volledige licentie</string>
     <string name="str_view_on_github">Bekijk op GitHub</string>
@@ -612,10 +612,10 @@
     <string name="gamespace_active_profiles">Actieve profielen</string>
     <string name="gamespace_all_apps">Alle apps</string>
     <string name="gamespace_boost_desc">Start direct met Spacewar-governor, thermalcore en FPSGO-planning</string>
-    <string name="gamespace_boost_title">Spacewar Game Boost</string>
-    <string name="gamespace_engine_store">Spacewar Engine</string>
-    <string name="launch_spacewar_space">Spacewar Space starten</string>
-    <string name="launch_spacewar_space_desc">Start Spacewar Space voor een gamehub in consolestijl, snelle profielen en bediening gericht op gamepads.</string>
+    <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
+    <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
+    <string name="launch_spacewar_space">Spacewar Tuner Space starten</string>
+    <string name="launch_spacewar_space_desc">Start Spacewar Tuner Space voor een gamehub in consolestijl, snelle profielen en bediening gericht op gamepads.</string>
     <string name="gamespace_hint_select">Selecteren</string>
     <string name="gamespace_hint_play">Spelen</string>
     <string name="gamespace_hint_open">Openen</string>
@@ -625,7 +625,7 @@
     <string name="gamespace_hint_tuning">Instellingen</string>
     <string name="gamespace_hint_wallpaper">Achtergrond</string>
     <string name="gamespace_perf_thermal">Prestaties en temperatuur</string>
-    <string name="gamespace_perf_thermal_desc">Laat Spacewar FPSGO, GPU en thermische limieten voor je afstemmen.</string>
+    <string name="gamespace_perf_thermal_desc">Laat Spacewar Tuner FPSGO, GPU en thermische limieten voor je afstemmen.</string>
     <string name="gamespace_play_game">Game spelen</string>
     <string name="gamespace_spotlight">Uitgelicht</string>
     <string name="gamespace_tab_games">Games</string>
@@ -635,12 +635,12 @@
     <string name="gamespace_tuned">Ingeschakeld</string>
     <string name="gamespace_untuned">Uitgeschakeld</string>
     <string name="gamespace_exit_title">Game Space verlaten?</string>
-    <string name="gamespace_exit_desc">Sluit de Game Space-interface en keer terug naar Spacewar, of sluit Spacewar ook af.</string>
-    <string name="zx_gamespace_name">Spacewar Space</string>
+    <string name="gamespace_exit_desc">Sluit de Game Space-interface en keer terug naar Spacewar Tuner, of sluit Spacewar Tuner ook af.</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Game Space afsluiten</string>
     <string name="gamespace_exit_shell_subtitle">Terugkeren naar standaard app-weergave</string>
-    <string name="gamespace_exit_app">Spacewar afsluiten</string>
-    <string name="gamespace_exit_app_subtitle">Spacewar volledig sluiten</string>
+    <string name="gamespace_exit_app">Spacewar Tuner afsluiten</string>
+    <string name="gamespace_exit_app_subtitle">Spacewar Tuner volledig sluiten</string>
     <string name="gamespace_info_module">Modulestatus</string>
     <string name="gamespace_info_pid">Service-PID</string>
     <string name="gamespace_info_battery">Batterij</string>

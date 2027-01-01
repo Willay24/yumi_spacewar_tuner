@@ -54,10 +54,10 @@ pub fn is_kanged() {
 
     let lines = read_module_prop_lines();
 
-    if !line_starts_with(&lines, "name=Spacewar火") {
+    if !line_starts_with(&lines, "name=Spacewar Tuner") {
         doorprize();
     }
-    if !line_starts_with(&lines, "author=ArchHaven Developers") {
+    if !line_starts_with(&lines, "author=Willay") {
         doorprize();
     }
 }

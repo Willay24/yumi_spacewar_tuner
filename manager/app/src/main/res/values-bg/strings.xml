@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_spacewar">Относно Spacewar</string>
+    <string name="about_spacewar">Относно Spacewar Tuner</string>
     <string name="about_source_code">Вижте изходния код на %1$s&lt;br/&gt;Присъединете се към нашия %2$s канал</string>
     <string name="accent_color">Акцентен цвят</string>
     <string name="all_checks_finished">Всички проверки завършени</string>
-    <string name="all_set">Всичко е готово, вече можете да използвате Spacewar</string>
+    <string name="all_set">Всичко е готово, вече можете да използвате Spacewar Tuner</string>
     <string name="allow_verbose_log">Демонът извежда подробен лог</string>
     <string name="android_version">Версия на Android</string>
-    <string name="app_name">Spacewar</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">Име на приложението</string>
     <string name="app_priority">Приоритет на приложението</string>
     <string name="app_priority_control">Контрол на приоритета на приложението</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Настройки на приложението</string>
     <string name="appearance">Външен вид</string>
     <string name="applist_title">Списък с приложения</string>
-    <string name="spacewar_version">Версия на Spacewar</string>
+    <string name="spacewar_version">Версия на Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Балансиран I/O планировчик</string>
     <string name="balanced_io_scheduler_desc">Планировчик, използван от балансирания профил</string>
     <string name="balanced_mali_gov">Балансиран Mali GPU губернатор</string>
     <string name="balanced_mali_gov_desc">GPU губернатор, използван от балансирания профил</string>
     <string name="banner">Банер</string>
     <string name="bcharging">Байпас захранване</string>
-    <string name="bcharging_desc">Конфигуриране на функцията за байпас захранване на Spacewar</string>
+    <string name="bcharging_desc">Конфигуриране на функцията за байпас захранване на Spacewar Tuner</string>
     <string name="bypass_not_supported">Това устройство не поддържа тази функция</string>
     <string name="cd_app_icon">Икона на приложението</string>
     <string name="cd_back">Назад</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Изисква се рестартиране</string>
     <string name="dialog_restore_confirm">Възстанови</string>
     <string name="dialog_restore_fail_title">Неуспешно възстановяване</string>
-    <string name="dialog_start_hw_test_content">Spacewar ще извърши тест за спад на тока на вградената батерия. Процесът е безопасен и продължава няколко секунди.</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner ще извърши тест за спад на тока на вградената батерия. Процесът е безопасен и продължава няколко секунди.</string>
     <string name="dialog_start_hw_test_title">Да започне ли хардуерен тест?</string>
     <string name="dialog_switch_node_content">Да се принуди ли превключване на целта на байпас конфигурацията към [%1$s]?</string>
     <string name="dialog_switch_node_title">Превключване на контролния възел?</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Комбинирайте филтри, за да стесните списъка с приложения</string>
     <string name="filter_sheet_count">Показани са %1$d приложения</string>
     <string name="filter_group_type">Тип приложение</string>
-    <string name="filter_group_service">Сервиз Spacewar</string>
+    <string name="filter_group_service">Сервиз Spacewar Tuner</string>
     <string name="filter_group_system">Системни приложения</string>
     <string name="filter_system_show">Всички</string>
     <string name="filter_system_only">само</string>
@@ -128,13 +128,13 @@
 
     <string name="game_preload">Предварително зареждане на игра</string>
     <string name="game_preload_desc">Предварително зареждане на библиотеките по време на стартиране на играта</string>
-    <string name="gamespace_boot_link">Свързване с услугата Spacewar</string>
+    <string name="gamespace_boot_link">Свързване с услугата Spacewar Tuner</string>
     <string name="gamespace_boot_ready">Готово</string>
     <string name="gamespace_boot_scan">Сканиране на библиотеката с игри</string>
     <string name="gamespace_boot_tune">Прилагане на профила за производителност</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar</string>
-    <string name="gamespace_enable">Показване на Spacewar Space в стартера</string>
-    <string name="gamespace_enable_desc">Добавяне на пряк път за Spacewar Space към стартера</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Показване на Spacewar Tuner Space в стартера</string>
+    <string name="gamespace_enable_desc">Добавяне на пряк път за Spacewar Tuner Space към стартера</string>
     <string name="gamespace_enter">Вход в Игрово пространство</string>
     <string name="gamespace_enter_desc">Премини към обвивката веднага</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -170,7 +170,7 @@
     <string name="learn_more_desc">Документация, изходен код, списък с промени и обяснения на основните принципи на Spacewar. Научете как се реализират функциите и методите за безопасно персонализиране.</string>
     <string name="lets_go">Да започнем</string>
     <string name="master_switch">Главен превключвател</string>
-    <string name="master_switch_desc">Разрешаване на Spacewar да конфигурира това приложение</string>
+    <string name="master_switch_desc">Разрешаване на Spacewar Tuner да конфигурира това приложение</string>
     <string name="max_val">Максимум (%1$d)</string>
     <string name="memory_killer">Почистване на памет</string>
     <string name="memory_killer_desc">Освобождаване на RAM памет при стартиране на игра</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">Конфигурации</string>
     <string name="next">Напред</string>
     <string name="no">Не</string>
-    <string name="notif_ch_profiles">Spacewar профили</string>
-    <string name="notif_ch_system">Spacewar система</string>
+    <string name="notif_ch_profiles">Spacewar Tuner профили</string>
+    <string name="notif_ch_system">Spacewar Tuner система</string>
     <string name="off_label">Изкл.</string>
     <string name="on_label">Вкл.</string>
     <string name="perf_lite_mode">Лек режим на производителност</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">Принудителен режим</string>
     <string name="selinux_permissive">Разрешителен режим</string>
     <string name="selinux_status">SELinux статус</string>
-    <string name="setting_up">Настройване на Spacewar…</string>
+    <string name="setting_up">Настройване на Spacewar Tuner…</string>
     <string name="settings">Настройки</string>
     <string name="sfl_latency">SurfaceFlinger забавяне</string>
     <string name="sfl_latency_desc">Оптимизиране на SurfaceFlinger параметри за намаляване на забавянето на дисплея и подобряване на скоростта на реакция при докосване</string>
@@ -302,14 +302,14 @@
     <string name="str_author">Автор</string>
     <string name="str_auto_mode">Автоматичен режим</string>
     <string name="str_available_nodes">Налични целеви възли (%1$d)</string>
-    <string name="str_spacewar_is_now_ready_to_go">Spacewar вече е готов!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner вече е готов!</string>
     <string name="str_backup_configuration">Резервно копие на конфигурация</string>
     <string name="str_backup_content_detected_select">Открито е резервно съдържание. Моля, изберете елементите за възстановяване:</string>
     <string name="str_backup_restore">Резервно копие и възстановяване</string>
     <string name="str_banner_updated">Изображението е актуализирано</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Дата на компилация</string>
-    <string name="str_by_using_per_app_refresh_rate">След като активирате честотата на опресняване за това приложение, честотата на опресняване на екрана ще се управлява изцяло от Spacewar</string>
+    <string name="str_by_using_per_app_refresh_rate">След като активирате честотата на опресняване за това приложение, честотата на опресняване на екрана ще се управлява изцяло от Spacewar Tuner</string>
     <string name="str_changelog">Списък с промени</string>
     <string name="str_channel">Канал</string>
     <string name="str_check_environment">Проверка на работната среда</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Стартиране на приложението</string>
     <string name="str_launch_compatibility_check">Стартиране на проверка на съвместимостта</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Нека коригираме няколко основни настройки</string>
-    <string name="str_let_s_grant_spacewar_a_root_acc">Моля, предоставете Root достъп на Spacewar</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Моля, предоставете Root достъп на Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Зареждане на предварително запазено резервно копие</string>
     <string name="str_logs_diagnostics">Логове и диагностика</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">Преглед</string>
     <string name="str_restore_configuration">Възстановяване на конфигурация</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Root достъпът е отказан. Spacewar се нуждае от Root достъп, за да работи.</string>
+    <string name="str_root_access_denied">Root достъпът е отказан. Spacewar Tuner се нуждае от Root достъп, за да работи.</string>
     <string name="str_root_access_granted">Root достъпът е предоставен. Всичко е готово!</string>
     <string name="str_run_diagnostics_above_or_check">Стартирайте диагностиката по-горе или проверете дали ядрото съдържа байпас възли.</string>
     <string name="str_safely_test">Безопасно тестване на съвместимостта на устройството</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">Добре дошли в</string>
     <string name="str_you_re_all_set">Всичко е настроено</string>
     <string name="support_us">Подкрепете ни</string>
-    <string name="support_us_desc">Помогнете за развитието, за да продължим да оптимизираме Spacewar</string>
+    <string name="support_us_desc">Помогнете за развитието, за да продължим да оптимизираме Spacewar Tuner</string>
     <string name="tap_haptic_feedback">Тактилна обратна връзка</string>
     <string name="theme">Тема</string>
     <string name="theme_desc">Персонализиране на тема и акцентен цвят</string>
@@ -418,7 +418,7 @@
     <string name="version_format">Версия %1$s</string>
     <string name="walt_tunes">WALT губернатор настройка</string>
     <string name="walt_tunes_desc">Оптимизиране на параметрите на WALT губернатора за подобряване на отзивчивостта на CPU планиране</string>
-    <string name="welcome_spacewar">Добре дошли в Spacewar</string>
+    <string name="welcome_spacewar">Добре дошли в Spacewar Tuner</string>
     <string name="yes">Да</string>
     <string name="str_use_scroll_animation">Използване на анимация за превъртане</string>
     <string name="str_use_scroll_animation_summary">Активиране на анимация за плъзгане между страниците</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">Персонализиране</string>
     <string name="personalization_desc">Цвят на акцента, изображение на банер и ефекти на интерфейса</string>
     <string name="show_notifications">Показване на известия за текущия профил</string>
-    <string name="dialog_exit_confirm_title">Затваряне на Spacewar?</string>
+    <string name="dialog_exit_confirm_title">Затваряне на Spacewar Tuner?</string>
     <string name="dialog_exit_confirm_content">Сигурни ли сте, че искате да излезете от приложението?</string>
     <string name="dialog_exit_confirm_button">Изход</string>
     <string name="spec_material_you">Материални Вие</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">Избрано</string>
     <string name="str_unavailable_snapdragon">Тази опция е достъпна само за устройства Snapdragon.</string>
     <string name="str_unavailable_mediatek">Тази опция е достъпна само за устройства MediaTek.</string>
-    <string name="send_logs_title">Изпратете регистрационни файлове на Spacewar</string>
+    <string name="send_logs_title">Изпратете регистрационни файлове на Spacewar Tuner</string>
     <string name="str_unknown_soc">Неизвестен (%1$s)</string>
     <string name="color_preset_vivid">Ярко</string>
     <string name="color_preset_warm">Топло</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">Всички библиотеки на трети страни, използвани от това приложение</string>
     <string name="str_libraries_used">Библиотеки с отворен код</string>
     <string name="str_licenses">Лицензи</string>
-    <string name="str_project_license_desc">Spacewar е безплатен софтуер с отворен код, издаден под Apache License 2.0.</string>
+    <string name="str_project_license_desc">Spacewar Tuner е безплатен софтуер с отворен код, издаден под Apache License 2.0.</string>
     <string name="str_update_channel">Актуализирайте канала</string>
     <string name="str_view_full_license">Вижте пълния лиценз</string>
     <string name="str_view_on_github">Вижте в GitHub</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Незавършена (възстановена)</string>
     <string name="gamespace_active_profiles">Активни профили</string>
     <string name="gamespace_all_apps">Всички приложения</string>
-    <string name="gamespace_boost_desc">Стартиране директно с регулатора на Spacewar, ThermalCore и FPSGO планиране</string>
-    <string name="gamespace_boost_title">Spacewar ускоряване на игри</string>
-    <string name="gamespace_engine_store">Spacewar двигател</string>
-    <string name="launch_spacewar_space">Стартиране на Spacewar Space</string>
-    <string name="launch_spacewar_space_desc">Стартирайте Spacewar Space за конзолен гейминг хъб, бързи профили и управление с геймпад.</string>
+    <string name="gamespace_boost_desc">Стартиране директно с регулатора на Spacewar Tuner, ThermalCore и FPSGO планиране</string>
+    <string name="gamespace_boost_title">Spacewar Tuner ускоряване на игри</string>
+    <string name="gamespace_engine_store">Spacewar Tuner двигател</string>
+    <string name="launch_spacewar_space">Стартиране на Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Стартирайте Spacewar Tuner Space за конзолен гейминг хъб, бързи профили и управление с геймпад.</string>
     <string name="gamespace_hint_select">Избор</string>
     <string name="gamespace_hint_play">Играй</string>
     <string name="gamespace_hint_open">Отвори</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">Настройки</string>
     <string name="gamespace_hint_wallpaper">Тапет</string>
     <string name="gamespace_perf_thermal">Производителност и температури</string>
-    <string name="gamespace_perf_thermal_desc">Оставете Spacewar да настрои FPSGO, GPU и температурните ограничения вместо вас.</string>
+    <string name="gamespace_perf_thermal_desc">Оставете Spacewar Tuner да настрои FPSGO, GPU и температурните ограничения вместо вас.</string>
     <string name="gamespace_play_game">Стартирай играта</string>
     <string name="gamespace_spotlight">Акценти</string>
     <string name="gamespace_tab_games">Игри</string>
@@ -636,12 +636,12 @@
     <string name="gamespace_tuned">Включено</string>
     <string name="gamespace_untuned">Изключено</string>
     <string name="gamespace_exit_title">Напускане на Game Space?</string>
-    <string name="gamespace_exit_desc">Затворете обвивката на Game Space и се върнете в Spacewar или затворете и Spacewar.</string>
-    <string name="zx_gamespace_name">Spacewar Space</string>
+    <string name="gamespace_exit_desc">Затворете обвивката на Game Space и се върнете в Spacewar Tuner или затворете и Spacewar.</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Изход от Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Връщане към стандартния изглед</string>
-    <string name="gamespace_exit_app">Изход от Spacewar</string>
-    <string name="gamespace_exit_app_subtitle">Пълно затваряне на Spacewar</string>
+    <string name="gamespace_exit_app">Изход от Spacewar Tuner</string>
+    <string name="gamespace_exit_app_subtitle">Пълно затваряне на Spacewar Tuner</string>
     <string name="gamespace_info_module">Състояние на модула</string>
     <string name="gamespace_info_pid">PID на услугата</string>
     <string name="gamespace_info_battery">Батерия</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">Затваряне на библиотеката</string>
     <string name="gamespace_library_loading">Зареждане на приложения…</string>
     <string name="gamespace_library_no_enabled">Все още няма включени приложения</string>
-    <string name="gamespace_library_no_enabled_desc">Включете оптимизацията на Spacewar за приложение, за да го видите тук.</string>
+    <string name="gamespace_library_no_enabled_desc">Включете оптимизацията на Spacewar Tuner за приложение, за да го видите тук.</string>
     <string name="gamespace_library_clear_filter">Показване на всички</string>
     <string name="gamespace_library_browse_all">Преглед на всички приложения</string>
     <string name="gamespace_search_hint">Въведете за търсене в Game Space</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">Управление на писти, добавяне на аудио файлове (OGG, MP3, FLAC) или смяна на активната музика</string>
     <string name="bgm_add_track">Добави музика</string>
     <string name="bgm_reset_playlist">Върни стандартния</string>
-    <string name="bgm_default_track_name">Тема на Spacewar</string>
+    <string name="bgm_default_track_name">Тема на Spacewar Tuner</string>
     <string name="bgm_delete_track">Премахни пистата</string>
     <string name="bgm_playing">Възпроизвежда се</string>
     <string name="bgm_stopped">На пауза</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">Научете повече</string>
     <string name="thermalcore_vendor_handoff_title">Предаване на термоконтрола</string>
     <string name="thermalcore_vendor_handoff_info">Включването на ThermalCore безопасно спира конфликтните OEM термо демони и превключва политиката на термалните зони към user_space, като запазва сензорите thermal_zone четими. Изключването му възстановява политиките на ядрото и рестартира системните термо услуги; препоръчва се рестарт, ако OEM термо настройките са били спрени.</string>
-    <string name="uninstall_desc">Премахване на модула Spacewar и неговите файлове от устройството</string>
+    <string name="uninstall_desc">Премахване на модула Spacewar Tuner и неговите файлове от устройството</string>
     <string name="pers_corner_rounded">Заоблени</string>
     <string name="pers_corner_smooth">Плавни</string>
     <string name="pers_corner_soft">Меки</string>
@@ -903,7 +903,7 @@
     <string name="gamespace_settings_haptic_desc">Тактилна обратна връзка при докосване и превключване</string>
     <string name="gamespace_settings_toast_desc">Показване на кратки известия на екрана при смяна на профил и състояние</string>
     <string name="gamespace_settings_verbose_log_desc">Записване на разширена диагностика в /data/adb/.config/Spacewar</string>
-    <string name="gamespace_settings_show_icon_desc">Показване на иконата на Spacewar на началния екран</string>
+    <string name="gamespace_settings_show_icon_desc">Показване на иконата на Spacewar Tuner на началния екран</string>
     <string name="gamespace_restart_failed">Неуспешно рестартиране</string>
     <string name="gamespace_saving">Запазване…</string>
     <string name="gamespace_saved">Запазено</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Настройка на приложението</string>
     <string name="gamespace_app_configuration_desc">Индивидуални настройки за производителност, екран и рендиране</string>
     <string name="gamespace_reset_overrides">Нулиране на заместванията</string>
-    <string name="gamespace_spacewar_service">Услуга Spacewar</string>
+    <string name="gamespace_spacewar_service">Услуга Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Активни куки на профила</string>
     <string name="cd_crosshair_dot">Слой с централна точка</string>
     <string name="cd_crosshair_cross">Слой с кръстосани линии</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">Няма активна игра</string>
     <string name="sidepanel_toast_cannot_float_current_game">Текущата игра не може да се отвори в плаващ прозорец</string>
     <string name="sidepanel_toast_recording_saved">Записът е запазен</string>
-    <string name="sidepanel_toast_daemon_not_running">Демонът на Spacewar не работи</string>
+    <string name="sidepanel_toast_daemon_not_running">Демонът на Spacewar Tuner не работи</string>
     <string name="sidepanel_toast_screenrec_requires_root">Записът на екрана изисква root права</string>
     <string name="sidepanel_toast_recording_started">Записът започна</string>
     <string name="sidepanel_toast_touchrec_requires_root">Изисква се root достъп за запис на докосванията</string>

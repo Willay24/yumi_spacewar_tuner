@@ -2,7 +2,7 @@
 //!
 //! All three profiles deliberately share the same step order:
 //!
-//! 1. `apply_devfreq_governors`
+//! 1. `apply_devfreq_bounds`
 //! 2. `apply_bus_dcvs`
 //! 3. `apply_gpu_core_clock`
 //! 4. `apply_kgsl_power`
@@ -17,7 +17,7 @@ const GPU_PATH: &str = "/sys/class/kgsl/kgsl-3d0/devfreq";
 /// KGSL device root: GPU power levels, bus split and clock gating.
 const KGSL_PATH: &str = "/sys/class/kgsl/kgsl-3d0";
 
-/// devfreq nodes that get tuned (same order for every profile).
+/// devfreq nodes that get tuned.
 const DEVFREQ_PATTERNS: [&str; 5] = [
     "/*cpu-ddr-latfloor*",
     "/*cpu*-lat",
@@ -25,10 +25,6 @@ const DEVFREQ_PATTERNS: [&str; 5] = [
     "/*cpu-cpu-llcc-bw",
     "/*gpubw*",
 ];
-
-const BALANCE_DEVFREQ_GOVS: [&str; 5] = ["compute", "mem_latency", "bw_hwmon", "bw_hwmon", "bw_vbif"];
-const PERFORMANCE_DEVFREQ_GOVS: [&str; 5] = ["performance"; 5];
-const POWERSAVE_DEVFREQ_GOVS: [&str; 5] = ["powersave"; 5];
 
 const DCVS_BUSES: [&str; 4] = ["LLCC", "L3", "DDR", "DDRQOS"];
 
@@ -45,11 +41,17 @@ enum GpuBound {
     Highest,
 }
 
-fn apply_devfreq_governors(governors: &[&str; 5]) {
-    for (pattern, governor) in DEVFREQ_PATTERNS.iter().zip(governors.iter()) {
+/// Set the bounds of every devfreq node that gets tuned.
+///
+/// The memlat, compute and bw_hwmon governors are immutable, so the governor
+/// stays as the kernel chose it and only `min_freq` / `max_freq` move.
+fn apply_devfreq_bounds(apply: fn(&str)) {
+    for pattern in DEVFREQ_PATTERNS {
         if let Ok(paths) = glob::glob(&format!("/sys/class/devfreq{}", pattern)) {
             for path in paths.flatten() {
-                write_lock(governor, &format!("{}/governor", path.display()));
+                if let Some(p) = path.to_str() {
+                    apply(p);
+                }
             }
         }
     }
@@ -156,12 +158,17 @@ fn apply_gpu_core_clock(min_bound: GpuBound, max_bound: GpuBound) {
         return;
     };
 
-    write_lock(&min_freq.to_string(), &format!("{}/min_freq", GPU_PATH));
+    // The kernel rejects min > max and max < min, so drop the floor to the
+    // lowest step first, move the ceiling, then set the requested floor.
+    if let Some(&lowest) = freqs.first() {
+        write_lock(&lowest.to_string(), &format!("{}/min_freq", GPU_PATH));
+    }
     write_lock(&max_freq.to_string(), &format!("{}/max_freq", GPU_PATH));
+    write_lock(&min_freq.to_string(), &format!("{}/min_freq", GPU_PATH));
 }
 
 pub fn snapdragon_balance() {
-    apply_devfreq_governors(&BALANCE_DEVFREQ_GOVS);
+    apply_devfreq_bounds(devfreq_unlock);
     apply_bus_dcvs(BusBound::Max, BusBound::Min);
     apply_gpu_core_clock(GpuBound::SecondLowest, GpuBound::Highest);
     apply_kgsl_power(GpuPower::Default);
@@ -175,7 +182,7 @@ pub fn snapdragon_performance() {
     // profile returns, so a detached thread would die before its writes land.
     // The write order still matches the other profiles.
     std::thread::scope(|scope| {
-        scope.spawn(|| apply_devfreq_governors(&PERFORMANCE_DEVFREQ_GOVS));
+        scope.spawn(|| apply_devfreq_bounds(devfreq_max_perf));
         scope.spawn(|| apply_bus_dcvs(BusBound::Max, BusBound::Max));
     });
 
@@ -186,7 +193,7 @@ pub fn snapdragon_performance() {
 }
 
 pub fn snapdragon_powersave() {
-    apply_devfreq_governors(&POWERSAVE_DEVFREQ_GOVS);
+    apply_devfreq_bounds(devfreq_min_perf);
     apply_bus_dcvs(BusBound::Min, BusBound::Min);
     apply_gpu_core_clock(GpuBound::Lowest, GpuBound::Lowest);
     apply_kgsl_power(GpuPower::Default);

@@ -18,6 +18,7 @@
 
 package zx.spacewar.ui.mainscreens
 
+import androidx.compose.ui.draw.scale
 import zx.spacewar.ui.theme.azShape
 
 
@@ -741,10 +742,11 @@ fun SettingsScreenTopAppBar(
                         .background(colorScheme.surfaceVariant)
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.avatar),
+                        painter = painterResource(R.mipmap.ic_launcher_background),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
+                        // Same crop as the adaptive launcher icon.
+                        modifier = Modifier.fillMaxSize().scale(1.5f)
                     )
                 }
             },

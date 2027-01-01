@@ -214,7 +214,7 @@ internal fun SettingsAppearancePane(
         )
     }
 
-    var colorModeValue by remember { mutableIntStateOf(prefs.getInt("color_mode", ColorMode.SYSTEM.value)) }
+    var colorModeValue by remember { mutableIntStateOf(prefs.getInt("color_mode", ColorMode.DARKAMOLED.value)) }
     var keyColorValue by remember { mutableIntStateOf(prefs.getInt("key_color", 0)) }
     var appScalePercent by remember {
         mutableIntStateOf(prefs.getInt("gamespace_app_scale", 75).coerceIn(60, 100))
@@ -279,7 +279,7 @@ internal fun SettingsAppearancePane(
                     dynamicWavesOnly = prefs.getBoolean(DYNAMIC_WAVES_ONLY_PREF, false)
                 }
                 "color_mode" -> {
-                    colorModeValue = prefs.getInt("color_mode", ColorMode.SYSTEM.value)
+                    colorModeValue = prefs.getInt("color_mode", ColorMode.DARKAMOLED.value)
                 }
                 "color_spec" -> {
                     colorSpec = ColorEngine.fromPersisted(prefs.getString("color_spec", null))

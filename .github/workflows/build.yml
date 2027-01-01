@@ -5,9 +5,19 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      publish_update:
+        description: "Publish as module update (GitHub Release + update.json)"
+        type: boolean
+        default: false
+      send_telegram:
+        description: "Send the .zip to Telegram"
+        type: boolean
+        default: false
   push:
     branches:
       - main
+      - spacewar
     paths:
       - ".github/workflows/build.yml"
       - ".github/scripts/**"
@@ -19,9 +29,10 @@ on:
       - "version"
       - "version_type"
 
+# A normal push must not cancel a manual publish that is in progress
 concurrency:
-  group: build
-  cancel-in-progress: true
+  group: build-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
   lint-shellcheck:
@@ -342,6 +353,8 @@ jobs:
     name: Package Flashable Zip
     needs: [build-rust, build-sysdaemon, build-manager]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -386,19 +399,26 @@ jobs:
         id: compileZip
         run: bash .github/scripts/compile_zip.sh
 
-      - name: Upload To Telegram
+      - name: Upload Module Zip
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          path: ${{ steps.compileZip.outputs.zipName }}
+          archive: false
+          if-no-files-found: error
+
+      - name: Publish Module Update
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_update }}
         env:
-          CHAT_ID: ${{ secrets.CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          ZIP_NAME: ${{ steps.compileZip.outputs.zipName }}
+        run: bash .github/scripts/publish_update.sh
+
+      - name: Send to Telegram
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.send_telegram }}
+        env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_URL: ${{ github.event.head_commit.url }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          ZIP_NAME: ${{ steps.compileZip.outputs.zipName }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TITLE: Spacewar
-        run: |
-          if [ -n "$CHAT_ID" ] && [ -n "$BOT_TOKEN" ]; then
-            export VERSION=$(git rev-list --count HEAD)
-            bash .github/scripts/telebot.sh "${{ steps.compileZip.outputs.zipName }}"
-          else
-            echo "Telegram bot token or chatid is undefined!"
-            exit 1
-          fi
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+        run: bash .github/scripts/telebot.sh "$ZIP_NAME"

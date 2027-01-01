@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_spacewar">Sobre o Spacewar</string>
+    <string name="about_spacewar">Sobre o Spacewar Tuner</string>
     <string name="about_source_code">Veja o código-fonte em %1$s&lt;br/&gt;Junte-se ao nosso canal %2$s</string>
     <string name="accent_color">Cor de destaque</string>
     <string name="all_checks_finished">Todas as verificações concluídas</string>
     <string name="all_set">Tudo pronto. Agora você pode usar o Spacewar.</string>
     <string name="allow_verbose_log">Permitir log detalhado do daemon</string>
     <string name="android_version">Versão do Android</string>
-    <string name="app_name">Spacewar</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">Nome do aplicativo</string>
     <string name="app_priority">Prioridade do aplicativo</string>
     <string name="app_priority_control">Controle de prioridade do aplicativo</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Configurações do aplicativo</string>
     <string name="appearance">Aparência</string>
     <string name="applist_title">Lista de aplicativos</string>
-    <string name="spacewar_version">Versão do Spacewar</string>
+    <string name="spacewar_version">Versão do Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Escalonador de I/O equilibrado</string>
     <string name="balanced_io_scheduler_desc">Escalonador usado no perfil equilibrado</string>
     <string name="balanced_mali_gov">Governador Mali GPU equilibrado</string>
     <string name="balanced_mali_gov_desc">Governador de GPU usado no perfil equilibrado</string>
     <string name="banner">Banner</string>
     <string name="bcharging">Carregamento por standby</string>
-    <string name="bcharging_desc">Configurar a função de carregamento por standby do Spacewar</string>
+    <string name="bcharging_desc">Configurar a função de carregamento por standby do Spacewar Tuner</string>
     <string name="bypass_not_supported">Este dispositivo não suporta esta função</string>
     <string name="cd_app_icon">Ícone do aplicativo</string>
     <string name="cd_back">Voltar</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Reinicialização necessária</string>
     <string name="dialog_restore_confirm">Restaurar</string>
     <string name="dialog_restore_fail_title">Falha na restauração</string>
-    <string name="dialog_start_hw_test_content">O Spacewar realizará um teste de queda de tensão no nó da bateria interna. O diagnóstico é seguro e dura alguns segundos.</string>
+    <string name="dialog_start_hw_test_content">O Spacewar Tuner realizará um teste de queda de tensão no nó da bateria interna. O diagnóstico é seguro e dura alguns segundos.</string>
     <string name="dialog_start_hw_test_title">Iniciar teste de hardware?</string>
     <string name="dialog_switch_node_content">Deseja forçar a troca do alvo de configuração de standby para [%1$s]?</string>
     <string name="dialog_switch_node_title">Alternar nó de controle?</string>
@@ -120,20 +120,20 @@
     <string name="filter_sheet_subtitle">Combine filtros para restringir a lista de aplicativos</string>
     <string name="filter_sheet_count">%1$d aplicativos exibidos</string>
     <string name="filter_group_type">Tipo de aplicativo</string>
-    <string name="filter_group_service">Serviço Spacewar</string>
+    <string name="filter_group_service">Serviço Spacewar Tuner</string>
     <string name="filter_group_system">Aplicativos do sistema</string>
     <string name="filter_system_show">Todos</string>
     <string name="filter_system_only">Somente</string>
     <string name="filter_system_hide">Esconder</string>
     <string name="game_preload">Pré-carregamento de jogos</string>
     <string name="game_preload_desc">Pré-carregar bibliotecas de runtime ao iniciar o jogo</string>
-    <string name="gamespace_boot_link">Conectando ao daemon Spacewar</string>
+    <string name="gamespace_boot_link">Conectando ao daemon Spacewar Tuner</string>
     <string name="gamespace_boot_ready">Pronto</string>
     <string name="gamespace_boot_scan">Verificando a biblioteca de jogos</string>
     <string name="gamespace_boot_tune">Aplicando o perfil de desempenho</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar</string>
-    <string name="gamespace_enable">Mostrar Spacewar Space no Launcher</string>
-    <string name="gamespace_enable_desc">Adicionar atalho do Spacewar Space ao seu launcher</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Mostrar Spacewar Tuner Space no Launcher</string>
+    <string name="gamespace_enable_desc">Adicionar atalho do Spacewar Tuner Space ao seu launcher</string>
     <string name="gamespace_enter">Entrar no Espaço de Jogos</string>
     <string name="gamespace_enter_desc">Ir para o shell agora mesmo</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -169,7 +169,7 @@
     <string name="learn_more_desc">Documentação, código-fonte, registro de alterações e explicação dos princípios subjacentes do Spacewar. Entenda como as funcionalidades são implementadas e como personalizá-las com segurança.</string>
     <string name="lets_go">Vamos começar</string>
     <string name="master_switch">Interruptor principal</string>
-    <string name="master_switch_desc">Permitir que o Spacewar configure este app</string>
+    <string name="master_switch_desc">Permitir que o Spacewar Tuner configure este app</string>
     <string name="max_val">Máximo (%1$d)</string>
     <string name="memory_killer">Limpeza de memória</string>
     <string name="memory_killer_desc">Liberar memória RAM ao iniciar o jogo</string>
@@ -183,8 +183,8 @@
     <string name="nav_tweaks">Ajustes</string>
     <string name="next">Próximo</string>
     <string name="no">Não</string>
-    <string name="notif_ch_profiles">Perfis do Spacewar</string>
-    <string name="notif_ch_system">Sistema Spacewar</string>
+    <string name="notif_ch_profiles">Perfis do Spacewar Tuner</string>
+    <string name="notif_ch_system">Sistema Spacewar Tuner</string>
     <string name="off_label">Desligado</string>
     <string name="on_label">Ligado</string>
     <string name="perf_lite_mode">Modo leve de desempenho</string>
@@ -275,7 +275,7 @@
     <string name="selinux_enforcing">Modo impositivo</string>
     <string name="selinux_permissive">Modo permissivo</string>
     <string name="selinux_status">Status SELinux</string>
-    <string name="setting_up">Configurando Spacewar…</string>
+    <string name="setting_up">Configurando Spacewar Tuner…</string>
     <string name="settings">Configurações</string>
     <string name="sfl_latency">Latência do SurfaceFlinger</string>
     <string name="sfl_latency_desc">Otimizar parâmetros do SurfaceFlinger para reduzir a latência de exibição e melhorar a velocidade de resposta ao toque</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Autor</string>
     <string name="str_auto_mode">Modo automático</string>
     <string name="str_available_nodes">Nós alvo disponíveis (%1$d)</string>
-    <string name="str_spacewar_is_now_ready_to_go">Spacewar está pronto!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner está pronto!</string>
     <string name="str_backup_configuration">Backup de configuração</string>
     <string name="str_backup_content_detected_select">Conteúdo de backup detectado. Selecione os itens a restaurar:</string>
     <string name="str_backup_restore">Backup e restauração</string>
@@ -342,7 +342,7 @@
     <string name="str_launch_app">Iniciar aplicativo</string>
     <string name="str_launch_compatibility_check">Iniciar verificação de compatibilidade</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Vamos ajustar algumas configurações básicas</string>
-    <string name="str_let_s_grant_spacewar_a_root_acc">Conceda acesso Root ao Spacewar</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Conceda acesso Root ao Spacewar Tuner</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Carregar um arquivo de backup salvo anteriormente</string>
     <string name="str_logs_diagnostics">Logs e diagnóstico</string>
@@ -364,7 +364,7 @@
     <string name="str_preview">Visualizar</string>
     <string name="str_restore_configuration">Restaurar configuração</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Acesso Root negado. O Spacewar precisa de acesso Root para funcionar.</string>
+    <string name="str_root_access_denied">Acesso Root negado. O Spacewar Tuner precisa de acesso Root para funcionar.</string>
     <string name="str_root_access_granted">Acesso Root concedido. Tudo pronto!</string>
     <string name="str_run_diagnostics_above_or_check">Execute o diagnóstico acima ou verifique se o kernel contém nós de standby.</string>
     <string name="str_safely_test">Testar com segurança a compatibilidade do dispositivo</string>
@@ -390,7 +390,7 @@
     <string name="str_welcome_to">Bem-vindo ao</string>
     <string name="str_you_re_all_set">Você está pronto</string>
     <string name="support_us">Apoie-nos</string>
-    <string name="support_us_desc">Ajude no desenvolvimento, mantendo o Spacewar em constante evolução.</string>
+    <string name="support_us_desc">Ajude no desenvolvimento, mantendo o Spacewar Tuner em constante evolução.</string>
     <string name="tap_haptic_feedback">Feedback tátil</string>
     <string name="theme">Tema</string>
     <string name="theme_desc">Personalizar tema e cor de destaque</string>
@@ -417,7 +417,7 @@
     <string name="version_format">Versão %1$s</string>
     <string name="walt_tunes">Ajustes do governador WALT</string>
     <string name="walt_tunes_desc">Otimizar os parâmetros do governador WALT para melhorar a velocidade de resposta do escalonamento de CPU.</string>
-    <string name="welcome_spacewar">Bem-vindo ao Spacewar</string>
+    <string name="welcome_spacewar">Bem-vindo ao Spacewar Tuner</string>
     <string name="yes">Sim</string>
     <string name="str_use_scroll_animation">Usar animação de rolagem</string>
     <string name="str_use_scroll_animation_summary">Ativar animação de deslizamento entre páginas</string>
@@ -446,7 +446,7 @@
     <string name="personalization_title">Personalização</string>
     <string name="personalization_desc">Cor de destaque, imagem de banner e efeitos de interface</string>
     <string name="show_notifications">Mostrar notificações de perfil atual</string>
-    <string name="dialog_exit_confirm_title">Fechar o Spacewar?</string>
+    <string name="dialog_exit_confirm_title">Fechar o Spacewar Tuner?</string>
     <string name="dialog_exit_confirm_content">Tem certeza de que deseja sair do aplicativo?</string>
     <string name="dialog_exit_confirm_button">Sair</string>
     <string name="spec_material_you">Material você</string>
@@ -520,7 +520,7 @@
     <string name="cd_selected">Selecionado</string>
     <string name="str_unavailable_snapdragon">Esta opção está disponível apenas para dispositivos Snapdragon.</string>
     <string name="str_unavailable_mediatek">Esta opção está disponível apenas para dispositivos MediaTek.</string>
-    <string name="send_logs_title">Enviar registros do Spacewar</string>
+    <string name="send_logs_title">Enviar registros do Spacewar Tuner</string>
     <string name="str_unknown_soc">Desconhecido (%1$s)</string>
     <string name="color_preset_vivid">Vívido</string>
     <string name="color_preset_warm">Quente</string>
@@ -535,7 +535,7 @@
     <string name="str_libraries_hint">Todas as bibliotecas de terceiros usadas por este aplicativo</string>
     <string name="str_libraries_used">Bibliotecas de código aberto</string>
     <string name="str_licenses">Licenças</string>
-    <string name="str_project_license_desc">Spacewar é um software gratuito e de código aberto, lançado sob a licença Apache 2.0.</string>
+    <string name="str_project_license_desc">Spacewar Tuner é um software gratuito e de código aberto, lançado sob a licença Apache 2.0.</string>
     <string name="str_update_channel">Atualizar canal</string>
     <string name="str_view_full_license">Ver licença completa</string>
     <string name="str_view_on_github">Ver no GitHub</string>
@@ -611,11 +611,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Incompleta (recuperada)</string>
     <string name="gamespace_active_profiles">Perfis Ativos</string>
     <string name="gamespace_all_apps">Todos os Apps</string>
-    <string name="gamespace_boost_desc">Iniciar direto com governor Spacewar, thermalcore e agendamento FPSGO</string>
-    <string name="gamespace_boost_title">Spacewar Game Boost</string>
-    <string name="gamespace_engine_store">Spacewar Engine</string>
-    <string name="launch_spacewar_space">Abrir Spacewar Space</string>
-    <string name="launch_spacewar_space_desc">Abra o Spacewar Space para um hub de jogos estilo console, perfis rápidos e controles focados em gamepad.</string>
+    <string name="gamespace_boost_desc">Iniciar direto com governor Spacewar Tuner, thermalcore e agendamento FPSGO</string>
+    <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
+    <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
+    <string name="launch_spacewar_space">Abrir Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Abra o Spacewar Tuner Space para um hub de jogos estilo console, perfis rápidos e controles focados em gamepad.</string>
     <string name="gamespace_hint_select">Selecionar</string>
     <string name="gamespace_hint_play">Jogar</string>
     <string name="gamespace_hint_open">Abrir</string>
@@ -625,7 +625,7 @@
     <string name="gamespace_hint_tuning">Ajustes</string>
     <string name="gamespace_hint_wallpaper">Papel de parede</string>
     <string name="gamespace_perf_thermal">Desempenho e Térmica</string>
-    <string name="gamespace_perf_thermal_desc">Deixe o Spacewar ajustar FPSGO, GPU e limites térmicos para você.</string>
+    <string name="gamespace_perf_thermal_desc">Deixe o Spacewar Tuner ajustar FPSGO, GPU e limites térmicos para você.</string>
     <string name="gamespace_play_game">Jogar</string>
     <string name="gamespace_spotlight">Destaque</string>
     <string name="gamespace_tab_games">Jogos</string>
@@ -635,12 +635,12 @@
     <string name="gamespace_tuned">Ativado</string>
     <string name="gamespace_untuned">Desativado</string>
     <string name="gamespace_exit_title">Sair do Game Space?</string>
-    <string name="gamespace_exit_desc">Fechar a interface do Game Space e voltar ao Spacewar, ou fechar também o Spacewar.</string>
-    <string name="zx_gamespace_name">Spacewar Space</string>
+    <string name="gamespace_exit_desc">Fechar a interface do Game Space e voltar ao Spacewar Tuner, ou fechar também o Spacewar.</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Sair do Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Voltar à visualização padrão do app</string>
-    <string name="gamespace_exit_app">Sair do Spacewar</string>
-    <string name="gamespace_exit_app_subtitle">Fechar o Spacewar completamente</string>
+    <string name="gamespace_exit_app">Sair do Spacewar Tuner</string>
+    <string name="gamespace_exit_app_subtitle">Fechar o Spacewar Tuner completamente</string>
     <string name="gamespace_info_module">Status do Módulo</string>
     <string name="gamespace_info_pid">PID do Serviço</string>
     <string name="gamespace_info_battery">Bateria</string>
@@ -655,7 +655,7 @@
     <string name="gamespace_library_close">Fechar biblioteca</string>
     <string name="gamespace_library_loading">Carregando apps…</string>
     <string name="gamespace_library_no_enabled">Nenhum app ativado ainda</string>
-    <string name="gamespace_library_no_enabled_desc">Ative os ajustes de desempenho do Spacewar em qualquer app para vê-lo aqui.</string>
+    <string name="gamespace_library_no_enabled_desc">Ative os ajustes de desempenho do Spacewar Tuner em qualquer app para vê-lo aqui.</string>
     <string name="gamespace_library_clear_filter">Mostrar todos os apps</string>
     <string name="gamespace_library_browse_all">Explorar todos os apps</string>
     <string name="gamespace_search_hint">Digite para buscar apps no Game Space</string>
@@ -759,7 +759,7 @@
     <string name="bgm_playlist_desc">Gerencie faixas, adicione arquivos de áudio (OGG, MP3, FLAC) ou troque a música ativa</string>
     <string name="bgm_add_track">Adicionar Música</string>
     <string name="bgm_reset_playlist">Restaurar Padrão</string>
-    <string name="bgm_default_track_name">Tema do Spacewar</string>
+    <string name="bgm_default_track_name">Tema do Spacewar Tuner</string>
     <string name="bgm_delete_track">Remover faixa</string>
     <string name="bgm_playing">Tocando</string>
     <string name="bgm_stopped">Pausada</string>
@@ -856,7 +856,7 @@
     <string name="thermalcore_learn_more">Saiba mais</string>
     <string name="thermalcore_vendor_handoff_title">Transferência de Controle Térmico</string>
     <string name="thermalcore_vendor_handoff_info">Ativar o ThermalCore interrompe com segurança daemons térmicos conflitantes da fabricante e alterna a política de zona térmica para user_space, mantendo os sensores thermal_zone legíveis. Desativar restaura as políticas do kernel e reinicia os serviços térmicos do fabricante; recomenda-se reiniciar se propriedades térmicas da fabricante foram suspensas.</string>
-    <string name="uninstall_desc">Remover o módulo Spacewar e seus arquivos deste dispositivo</string>
+    <string name="uninstall_desc">Remover o módulo Spacewar Tuner e seus arquivos deste dispositivo</string>
     <string name="pers_corner_rounded">Arredondado</string>
     <string name="pers_corner_smooth">Suave</string>
     <string name="pers_corner_soft">Macio</string>
@@ -902,7 +902,7 @@
     <string name="gamespace_settings_haptic_desc">Resposta tátil ao tocar em botões e alternar opções</string>
     <string name="gamespace_settings_toast_desc">Exibir avisos breves na tela ao trocar de perfil ou estado</string>
     <string name="gamespace_settings_verbose_log_desc">Gravar diagnósticos detalhados de depuração em /data/adb/.config/Spacewar</string>
-    <string name="gamespace_settings_show_icon_desc">Mostrar o ícone do Spacewar na tela inicial</string>
+    <string name="gamespace_settings_show_icon_desc">Mostrar o ícone do Spacewar Tuner na tela inicial</string>
     <string name="gamespace_restart_failed">Falha ao reiniciar</string>
     <string name="gamespace_saving">Salvando…</string>
     <string name="gamespace_saved">Salvo</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Configuração do App</string>
     <string name="gamespace_app_configuration_desc">Substituições de desempenho, tela e renderização por app</string>
     <string name="gamespace_reset_overrides">Redefinir substituições</string>
-    <string name="gamespace_spacewar_service">Serviço Spacewar</string>
+    <string name="gamespace_spacewar_service">Serviço Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Ganchos de perfil ativos</string>
     <string name="cd_crosshair_dot">Camada de ponto central</string>
     <string name="cd_crosshair_cross">Camada de linhas cruzadas</string>
@@ -1365,7 +1365,7 @@
     <string name="sidepanel_toast_no_active_game">Nenhum jogo ativo</string>
     <string name="sidepanel_toast_cannot_float_current_game">Não é possível abrir o jogo atual em janela flutuante</string>
     <string name="sidepanel_toast_recording_saved">Gravação salva</string>
-    <string name="sidepanel_toast_daemon_not_running">O daemon do Spacewar não está em execução</string>
+    <string name="sidepanel_toast_daemon_not_running">O daemon do Spacewar Tuner não está em execução</string>
     <string name="sidepanel_toast_screenrec_requires_root">Gravação de tela requer root</string>
     <string name="sidepanel_toast_recording_started">Gravação iniciada</string>
     <string name="sidepanel_toast_touchrec_requires_root">Acesso root necessário para Gravação de Toque</string>

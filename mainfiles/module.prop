@@ -1,8 +1,8 @@
 id=Spacewar
-name=Spacewar火
+name=Spacewar Tuner
 version=
 versionCode=
-author=ArchHaven Developers
-description=One, Two, Three! Spacewar has arrived!
-updateJson=https://raw.githubusercontent.com/Liliya2727/AZenith/main/update.json
+author=Willay
+description=A simple Spacewar Kernel Tuner, fork of Azenith
 banner=module.banner.jpg
+updateJson=https://raw.githubusercontent.com/Willay24/yumi_spacewar_tuner/spacewar/update.json

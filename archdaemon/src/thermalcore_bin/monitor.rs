@@ -28,6 +28,7 @@ use crate::thermalcore_bin::decision_log::{ DecisionLogger, DecisionRecord };
 use crate::thermalcore_bin::learning::{ OperationalMode, ThermalAI };
 use crate::thermalcore_bin::policy_manager::PolicyManager;
 use crate::thermalcore_bin::prediction::PredictiveModel;
+use crate::thermalcore_bin::qcom_cpucap::QcomCpuCap;
 use crate::thermalcore_bin::thermal_zones::ThermalFusion;
 use crate::thermalcore_bin::utils::{
     TemperatureFilter,
@@ -86,6 +87,7 @@ pub struct ThermalMonitor {
     thermal_fusion: ThermalFusion,
 
     dvfsrc_actuator: DvfsrcActuator,
+    cpu_cap: QcomCpuCap,
     actuator_mode: ActuatorMode,
     broad_guard_active: bool,
 }
@@ -105,7 +107,15 @@ impl ThermalMonitor {
         let all_devices = CoolingDevice::enumerate(&logger);
         let mut soft_devices = Vec::new();
         let mut broad_devices = Vec::new();
+        let cpu_cap = QcomCpuCap::new(&logger);
         for d in all_devices {
+            // CPU is driven by tuner_cpu_limits when present; also stacking
+            // thermal-cpufreq states would go below the cluster floors.
+            if cpu_cap.available && d.device_type.contains("cpu") {
+                let mut d = d;
+                let _ = d.release_immediate();
+                continue;
+            }
             if d.is_soft {
                 soft_devices.push(d);
             } else {
@@ -220,6 +230,7 @@ impl ThermalMonitor {
             thermal_fusion,
 
             dvfsrc_actuator,
+            cpu_cap,
             actuator_mode,
             broad_guard_active: false,
         }
@@ -278,6 +289,10 @@ impl ThermalMonitor {
             || soc_temp_deg10 >= SOC_TEMP_HARD_GUARD_DEG10;
         let release_broad_guard = self.learning_data.current_mode != OperationalMode::Critical
             && soc_temp_deg10 <= SOC_TEMP_HARD_GUARD_DEG10.saturating_sub(50);
+
+        if let Err(e) = self.cpu_cap.apply(intensity, engage_broad_guard) {
+            self.logger.warn(&format!("CPU cap apply failed: {}", e));
+        }
 
         match self.actuator_mode {
             ActuatorMode::Dvfsrc => {
@@ -343,6 +358,9 @@ impl ThermalMonitor {
     }
 
     fn release_all_actuators(&mut self) {
+        if let Err(e) = self.cpu_cap.release() {
+            self.logger.warn(&format!("CPU cap release failed: {}", e));
+        }
         self.release_broad_devices();
         for device in &mut self.soft_devices {
             if let Err(e) = device.release_immediate() {
@@ -420,7 +438,9 @@ impl ThermalMonitor {
                     ));
                 }
             }
-            let control_temp = compute_control_temp(temp, soc_temp_deg10);
+            let skin_temp_deg10 = self.thermal_fusion.read_skin_deg10();
+            let control_temp = compute_control_temp(temp, soc_temp_deg10)
+                .max(skin_temp_deg10.unwrap_or(temp));
 
             let mode_base_target = self.learning_data.determine_target(
                 control_temp,
@@ -544,6 +564,7 @@ impl ThermalMonitor {
                     raw_temp_deg10: raw_temp,
                     filtered_temp_deg10: temp,
                     soc_temp_deg10,
+                    skin_temp_deg10,
                     control_temp_deg10: control_temp,
                     base_target_temp_deg10: base_target_temp,
                     adaptive_target_offset_deg10,
@@ -574,6 +595,7 @@ impl ThermalMonitor {
                     blended_intensity,
                     actuator_mode: match self.actuator_mode {
                         ActuatorMode::Dvfsrc => "dvfsrc".to_string(),
+                        ActuatorMode::Soft if self.cpu_cap.available => "qcom".to_string(),
                         ActuatorMode::Soft => "soft".to_string(),
                     },
                     spacewar_profile: spacewar_profile.as_str().to_string(),

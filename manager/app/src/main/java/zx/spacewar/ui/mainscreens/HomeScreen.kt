@@ -104,7 +104,7 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
     val settingsPrefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
     var isBlurEnabled by remember { mutableStateOf(settingsPrefs.getBoolean("expressive_blur_ui", false)) }
 
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     val listState = rememberLazyListState()
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
@@ -131,6 +131,11 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
         RebootManager.attachContext(context)
         viewModel.refreshAiMode()
         isBlurEnabled = settingsPrefs.getBoolean("expressive_blur_ui", false)
+    }
+
+    androidx.lifecycle.compose.LifecycleResumeEffect(uiState.rootStatusState) {
+        if (uiState.rootStatusState == RootStatusState.NotGranted) viewModel.refreshRootStatus { }
+        onPauseOrDispose { }
     }
 
     // Gamepad: Home has no search, so Square does nothing. Triangle toggles the
@@ -183,9 +188,19 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
             // Landscape drops the bar: the dock names the page and carries the reboot
             // action at its bottom, and the height goes to the page.
             if (!isLandscapeNav()) {
-                HomeTopAppBar(
+                TopAppBar(
+                    title = { Text("Nothing Phone 1", fontWeight = androidx.compose.ui.text.font.FontWeight.Bold) },
+                    actions = {
+                        zx.spacewar.ui.component.ScanNodeButton()
+                        IconButton(onClick = { showRebootSheet = true }) {
+                            Icon(Icons.Rounded.PowerSettingsNew, stringResource(R.string.reboot))
+                        }
+                    },
                     scrollBehavior = scrollBehavior,
-                    onRebootClick = { showRebootSheet = true }
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        scrolledContainerColor = MaterialTheme.colorScheme.surface
+                    )
                 )
             }
             PublishNavDockActions(
@@ -258,164 +273,16 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
                     }
                 }
 
-                if (isLandscape) {
+                val ready = uiState.startupStage == StartupStage.Ready
 
-
-                    Column() {
-
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(IntrinsicSize.Max),
-                            horizontalArrangement = Arrangement.spacedBy(16.dp)
-                        ) {
-                            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                                BannerWithEasterEgg(
-                                    status = bannerStatus, pid = bannerPid,
-                                    isBannerEnabled = uiState.isBannerEnabled,
-                                    isBlurEnabled = isBlurEnabled,
-                                    modifier = Modifier.fillMaxSize(),
-                                    tone = bannerTone,
-                                    horizontalNav = HorizontalNav.PASS_BOTH,
-                                    trailingPill = if (uiState.isBannerEnabled) {
-                                        { bannerHazeState ->
-                                            LaunchSpacewarSpacePill(
-                                                isBlurEnabled = isBlurEnabled,
-                                                bannerHazeState = bannerHazeState,
-                                                isEntering = enteringGameSpace,
-                                                onClick = { enteringGameSpace = true }
-                                            )
-                                        }
-                                    } else null
-                                ) { }
-                            }
-
-                            Row(
-                                modifier = Modifier.weight(1f).fillMaxHeight(),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                SharedProfileTile(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .fillMaxHeight()
-                                        .then(profileTileModifier),
-                                    hidden = showProfileDialog
-                                ) { tileModifier ->
-                                    val isServiceSuspended =
-                                        uiState.serviceStatusRes == R.string.status_suspended
-                                    val profileDisplayValue = if (isServiceSuspended) {
-                                        stringResource(R.string.status_unknown)
-                                    } else {
-                                        stringResource(uiState.currentProfileRes)
-                                    }
-                                    InfoTile(
-                                        modifier = tileModifier,
-                                        icon = Icons.Rounded.Token,
-                                        label = stringResource(R.string.current_profile),
-                                        value = profileDisplayValue,
-                                        highlight = !isServiceSuspended &&
-                                            (uiState.currentProfileRes != R.string.status_initializing),
-                                        isLoading = uiState.isProfileApplying,
-                                        horizontalNav = HorizontalNav.PASS_BOTH,
-                                        expandIconBox = true,
-                                        bentoProfileValue = if (isServiceSuspended) "" else uiState.currentProfileValue,
-                                        isManualMode = uiState.autoMode == "0",
-                                        onLongClick = {
-                                            hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
-                                            viewModel.toggleAutoMode()
-                                        }
-                                    ) {
-                                        if (uiState.autoMode == "0") {
-                                            showProfileDialog = true
-                                        } else {
-                                            coroutineScope.launch {
-                                                snackbarHostState.currentSnackbarData?.dismiss()
-                                                snackbarHostState.showSnackbar(
-                                                    context.getString(R.string.hold_to_switch_mode)
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-
-                                InfoTile(
-                                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                                    icon = Icons.Rounded.Link,
-                                    iconOverride = rootIcon(uiState.rootStatusState),
-                                    label = stringResource(R.string.ipc_service),
-                                    value = stringResource(rootValueRes(uiState.rootStatusState)),
-                                    tone = rootTone(uiState.rootStatusState),
-                                    highlight = false,
-                                    horizontalNav = HorizontalNav.BLOCK_RIGHT,
-                                    expandIconBox = true
-                                ) {
-                                    viewModel.refreshRootStatus { changed ->
-                                        if (changed) {
-                                            coroutineScope.launch {
-                                                snackbarHostState.showSnackbar(
-                                                    context.getString(R.string.root_status_changed)
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        AnimatedVisibility(
-                            visible = pendingReboot && uiState.startupStage == StartupStage.Ready,
-                            enter = expandVertically(animationSpec = spring()) + fadeIn(),
-                            exit = shrinkVertically(animationSpec = spring()) + fadeOut()
-                        ) {
-                            Column {
-                                Spacer(modifier = Modifier.height(16.dp))
-                                RebootRequiredBanner(
-                                    dirtyCount = dirtyRebootKeys.size,
-                                    hidden = showPendingRebootDialog,
-                                    modifier = rebootBannerModifier,
-                                    onClick = { showPendingRebootDialog = true }
-                                )
-                            }
-                        }
-
-                        AnimatedVisibility(
-                            visible = showGameCard,
-                            enter = expandVertically(animationSpec = spring()) + fadeIn(),
-                            exit = shrinkVertically(animationSpec = spring()) + fadeOut()
-                        ) {
-
-                            Column {
-                                Spacer(modifier = Modifier.height(16.dp))
-                                if (retainedPkg.isNotEmpty()) {
-                                    RunningGameCard(
-                                        pkgName = retainedPkg,
-                                        startTimeStr = retainedStartTime
-                                    )
-                                }
-                            }
-                        }
-
-                        if (!uiState.isBannerEnabled) {
-                            Spacer(modifier = Modifier.height(16.dp))
-                            LaunchSpacewarSpaceCard(
-                                tone = bannerTone,
-                                isEntering = enteringGameSpace,
-                                onClick = { enteringGameSpace = true }
-                            )
-                        }
-                    }
-                } else {
-
-
-                    Column() {
-                        BannerWithEasterEgg(
-                            status = bannerStatus, pid = bannerPid,
-                            isBannerEnabled = uiState.isBannerEnabled,
-                            isBlurEnabled = isBlurEnabled,
-                            modifier = if (uiState.isBannerEnabled) Modifier.fillMaxWidth().aspectRatio(20 / 9f) else Modifier.fillMaxWidth().height(100.dp),
-                            tone = bannerTone,
-                            trailingPill = if (uiState.isBannerEnabled) {
-                                { bannerHazeState ->
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    if (uiState.isBannerEnabled) {
+                        Box(Modifier.fillMaxWidth().height(220.dp), contentAlignment = Alignment.Center) {
+                            BannerWithEasterEgg(
+                                status = bannerStatus, pid = bannerPid,
+                                isBannerEnabled = true, isBlurEnabled = isBlurEnabled,
+                                modifier = Modifier.fillMaxSize(), tone = bannerTone,
+                                trailingPill = { bannerHazeState ->
                                     LaunchSpacewarSpacePill(
                                         isBlurEnabled = isBlurEnabled,
                                         bannerHazeState = bannerHazeState,
@@ -423,53 +290,25 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
                                         onClick = { enteringGameSpace = true }
                                     )
                                 }
-                            } else null
-                        ) { }
-
-                        AnimatedVisibility(
-                            visible = pendingReboot && uiState.startupStage == StartupStage.Ready,
-                            enter = expandVertically(animationSpec = spring()) + fadeIn(),
-                            exit = shrinkVertically(animationSpec = spring()) + fadeOut()
-                        ) {
-                            Column {
-                                Spacer(modifier = Modifier.height(16.dp))
-                                RebootRequiredBanner(
-                                    dirtyCount = dirtyRebootKeys.size,
-                                    hidden = showPendingRebootDialog,
-                                    modifier = rebootBannerModifier,
-                                    onClick = { showPendingRebootDialog = true }
-                                )
-                            }
-                        }
-
-                        AnimatedVisibility(
-                            visible = showGameCard,
-                            enter = expandVertically(animationSpec = spring()) + fadeIn(),
-                            exit = shrinkVertically(animationSpec = spring()) + fadeOut()
-                        ) {
-
-                            Column {
-                                Spacer(modifier = Modifier.height(16.dp))
-                                if (retainedPkg.isNotEmpty()) { 
-                                    RunningGameCard(
-                                        pkgName = retainedPkg,
-                                        startTimeStr = retainedStartTime
-                                    )
-                                }
-                            }
-                        }
-
-                        if (!uiState.isBannerEnabled) {
-                            Spacer(modifier = Modifier.height(16.dp))
-                            LaunchSpacewarSpaceCard(
-                                tone = bannerTone,
-                                isEntering = enteringGameSpace,
-                                onClick = { enteringGameSpace = true }
+                            ) { }
+                            zx.spacewar.ui.component.SpacewarDevice(
+                                uiState.rootStatusState == RootStatusState.Granted,
+                                Modifier.align(Alignment.CenterStart).padding(start = 24.dp).height(190.dp)
                             )
                         }
+                    } else {
+                        LaunchSpacewarSpaceCard(tone = bannerTone, isEntering = enteringGameSpace, onClick = { enteringGameSpace = true })
+                    }
 
-
-                        Spacer(modifier = Modifier.height(16.dp))
+                    if (pendingReboot && ready) {
+                        RebootRequiredBanner(
+                            dirtyCount = dirtyRebootKeys.size, hidden = showPendingRebootDialog,
+                            modifier = rebootBannerModifier, onClick = { showPendingRebootDialog = true }
+                        )
+                    }
+                    if (showGameCard && retainedPkg.isNotEmpty()) {
+                        RunningGameCard(pkgName = retainedPkg, startTimeStr = retainedStartTime)
+                    }
 
                         Row(
                             modifier = Modifier
@@ -541,14 +380,10 @@ fun HomeScreen(viewModel: HomeViewModel = viewModel()) {
                                 }
                             }
                         }
-                    }
                 }
-
             }
 
-            item { DeviceInfoCard() }
-            item { LinkCard(Icons.Rounded.Favorite, R.string.support_us, R.string.support_us_desc) { uriHandler.openUri("https://t.me/ZeshArch") } }
-            item { LinkCard(Icons.Rounded.Info, R.string.learn_more, R.string.learn_more_desc) { uriHandler.openUri("https://github.com/Liliya2727/AZenith") } }
+            item { zx.spacewar.ui.component.SpacewarSections(uiState.rootStatusState == RootStatusState.Granted) }
         }
         }
     }

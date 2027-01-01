@@ -527,7 +527,7 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
                     }
                 }
             }
-            "color_mode" -> panelState.colorMode = prefs.getInt("color_mode", 3)
+            "color_mode" -> panelState.colorMode = prefs.getInt("color_mode", zx.spacewar.ui.theme.ColorMode.DARKAMOLED.value)
             "key_color" -> panelState.keyColor = prefs.getInt("key_color", 0)
             "gs_rec_resolution" -> panelState.screenRecResolution = prefs.getString("gs_rec_resolution", "720p") ?: "720p"
             "gs_rec_fps" -> panelState.screenRecFps = prefs.getInt("gs_rec_fps", 60).coerceIn(30, 120)

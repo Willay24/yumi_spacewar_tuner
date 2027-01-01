@@ -86,6 +86,8 @@ impl CoolingDevice {
             "offline",
             "halt",
             "reset",
+            // Qualcomm low-temperature voltage floor, not a heat throttle.
+            "restriction",
         ];
 
         let is_acceptable = acceptable_types.iter().any(|t| lower.contains(t));
@@ -165,8 +167,11 @@ impl CoolingDevice {
             self.current_blended_intensity = target_intensity;
         }
 
+        // The last devfreq states are the lowest GPU clocks and stutter the
+        // UI, so only use part of the range.
+        let span = if self.device_type.starts_with("thermal-devfreq") { 0.7 } else { 1.0 };
         let target_state = (
-            (self.max_state as f32) * self.current_blended_intensity
+            (self.max_state as f32) * span * self.current_blended_intensity
         ).round() as i32;
         let cur_state_path = self.path.join("cur_state");
 

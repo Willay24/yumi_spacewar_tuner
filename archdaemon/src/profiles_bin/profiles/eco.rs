@@ -18,9 +18,18 @@
 //! guard → resolve governor → apply governor → freq → log freq →
 //! common tweaks → touchpanel → chipset → log.
 
-use super::common::{apply_common_tweaks, apply_cpu_freq, apply_touchpanel, CommonTweaks, CpuFreqMode};
+use super::common::{
+    apply_common_tweaks, apply_cpu_freq, apply_touchpanel, BlockIoTweaks, CommonTweaks,
+    CpuFreqMode,
+};
 use crate::profiles_bin::chipsets::{apply_chipset, ChipsetProfile};
 use crate::profiles_bin::utils::*;
+
+/// Same as balanced, so performance's gaming values do not carry over.
+const BLOCK_IO: BlockIoTweaks = BlockIoTweaks {
+    read_ahead_kb: "128",
+    nr_requests: "64",
+};
 
 const TWEAKS: CommonTweaks = CommonTweaks {
     vfs_cache_pressure: "120",
@@ -39,7 +48,7 @@ const TWEAKS: CommonTweaks = CommonTweaks {
     battery_saver_bool: "Y",
     split_lock_mitigate: "1",
     sched_features: &["NO_NEXT_BUDDY", "NO_TTWU_QUEUE"],
-    block_io: None,
+    block_io: Some(BLOCK_IO),
 };
 
 pub fn eco_mode() {

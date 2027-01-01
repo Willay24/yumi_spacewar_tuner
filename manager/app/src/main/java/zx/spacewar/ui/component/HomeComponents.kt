@@ -19,6 +19,7 @@
 package zx.spacewar.ui.component
 
 
+import androidx.compose.ui.draw.scale
 import android.content.ContentResolver
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -600,10 +601,11 @@ fun HomeTopAppBar(scrollBehavior: TopAppBarScrollBehavior, onRebootClick: () -> 
                         .background(colorScheme.surfaceVariant)
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.avatar),
+                        painter = painterResource(R.mipmap.ic_launcher_background),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
+                        // Same crop as the adaptive launcher icon.
+                        modifier = Modifier.fillMaxSize().scale(1.5f)
                     )
                 }
             },
@@ -709,10 +711,10 @@ fun BannerCard(
 
                 Column(
                     modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .padding(start = 24.dp, bottom = 20.dp)
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 24.dp, bottom = 20.dp)
                         .animateContentSize(animationSpec = spring(dampingRatio = Spring.DampingRatioLowBouncy, stiffness = Spring.StiffnessLow)), 
-                    horizontalAlignment = Alignment.Start
+                    horizontalAlignment = Alignment.End
                 ) {
                     Surface(
                         color = if (isBlurEnabled) Color.Transparent else statusBgColor,
@@ -774,14 +776,10 @@ fun BannerCard(
                             }
                         }
                     }
-                }
 
-                if (trailingPill != null) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(end = 24.dp, bottom = 20.dp)
-                    ) {
+                    // Launcher sits under status and PID, in the same right-hand stack
+                    if (trailingPill != null) {
+                        Spacer(modifier = Modifier.height(6.dp))
                         trailingPill(bannerHazeState)
                     }
                 }

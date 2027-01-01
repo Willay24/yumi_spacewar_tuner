@@ -97,7 +97,7 @@ internal fun ZXGameSpaceStageBackdrop(
     val scheme = MaterialTheme.colorScheme
     val introReveal = LocalIntroRevealState.current
     val prefs = remember { context.getSharedPreferences("settings", Context.MODE_PRIVATE) }
-    val isAmoled = remember { prefs.getInt("color_mode", ColorMode.SYSTEM.value) == ColorMode.DARKAMOLED.value }
+    val isAmoled = remember { prefs.getInt("color_mode", ColorMode.DARKAMOLED.value) == ColorMode.DARKAMOLED.value }
 
     var customWallpaperUri by remember { mutableStateOf(context.getGameSpaceHomeWallpaper()) }
     var gameWallpaperTrigger by remember { androidx.compose.runtime.mutableIntStateOf(0) }

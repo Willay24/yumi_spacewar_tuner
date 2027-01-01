@@ -781,7 +781,7 @@ fun ZXGameSpaceHub(
                 }
         ) {
 
-        val isAmoled = remember { prefs.getInt("color_mode", ColorMode.SYSTEM.value) == ColorMode.DARKAMOLED.value }
+        val isAmoled = remember { prefs.getInt("color_mode", ColorMode.DARKAMOLED.value) == ColorMode.DARKAMOLED.value }
         val isHomescreenScrolled = category == TopCategory.Games && activeEntry == RibbonEntry.Welcome && (homeExpanded || welcomeScroll.value > 10)
         val isLibrary = category == TopCategory.Games && activeEntry == RibbonEntry.Library
         val isSettings = category == TopCategory.Settings

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_spacewar">O aplikaci Spacewar</string>
+    <string name="about_spacewar">O aplikaci Spacewar Tuner</string>
     <string name="about_source_code">Prohlédněte si zdrojový kód na %1$s&lt;br/&gt;Přidejte se na náš kanál %2$s</string>
     <string name="accent_color">Akcentní barva</string>
     <string name="all_checks_finished">Všechny kontroly dokončeny</string>
-    <string name="all_set">Vše je nastaveno, nyní můžete používat Spacewar</string>
+    <string name="all_set">Vše je nastaveno, nyní můžete používat Spacewar Tuner</string>
     <string name="allow_verbose_log">Podrobný výstup z démona</string>
     <string name="android_version">Verze Androidu</string>
-    <string name="app_name">Spacewar</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">Název aplikace</string>
     <string name="app_priority">Priorita aplikace</string>
     <string name="app_priority_control">Řízení priority aplikace</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Nastavení aplikace</string>
     <string name="appearance">Vzhled</string>
     <string name="applist_title">Seznam aplikací</string>
-    <string name="spacewar_version">Verze Spacewar</string>
+    <string name="spacewar_version">Verze Spacewar Tuner</string>
     <string name="balanced_io_scheduler">Vyvážený plánovač I/O</string>
     <string name="balanced_io_scheduler_desc">Plánovač používaný ve vyváženém profilu</string>
     <string name="balanced_mali_gov">Vyvážený regulátor Mali GPU</string>
     <string name="balanced_mali_gov_desc">Regulátor GPU používaný ve vyváženém profilu</string>
     <string name="banner">Banner</string>
     <string name="bcharging">Standby nabíjení</string>
-    <string name="bcharging_desc">Nastavení funkce standby nabíjení v Spacewar</string>
+    <string name="bcharging_desc">Nastavení funkce standby nabíjení v Spacewar Tuner</string>
     <string name="bypass_not_supported">Toto zařízení tuto funkci nepodporuje</string>
     <string name="cd_app_icon">Ikona aplikace</string>
     <string name="cd_back">Zpět</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Je vyžadován restart</string>
     <string name="dialog_restore_confirm">Obnovit</string>
     <string name="dialog_restore_fail_title">Obnovení selhalo</string>
-    <string name="dialog_start_hw_test_content">Spacewar provede test úbytku napětí na vestavěných uzlech baterie. Diagnostika je bezpečná a trvá několik sekund.</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner provede test úbytku napětí na vestavěných uzlech baterie. Diagnostika je bezpečná a trvá několik sekund.</string>
     <string name="dialog_start_hw_test_title">Spustit hardwarový test?</string>
     <string name="dialog_switch_node_content">Chcete vynutit přepnutí cíle standby konfigurace na [%1$s]?</string>
     <string name="dialog_switch_node_title">Přepnout řídicí uzel?</string>
@@ -120,7 +120,7 @@
     <string name="filter_sheet_subtitle">Kombinací filtrů zúžíte seznam aplikací</string>
     <string name="filter_sheet_count">Počet zobrazených aplikací: %1$d</string>
     <string name="filter_group_type">Typ aplikace</string>
-    <string name="filter_group_service">Služba Spacewar</string>
+    <string name="filter_group_service">Služba Spacewar Tuner</string>
     <string name="filter_group_system">Systémové aplikace</string>
     <string name="filter_system_show">všechny</string>
     <string name="filter_system_only">Pouze</string>
@@ -128,13 +128,13 @@
 
     <string name="game_preload">Přednačítání her</string>
     <string name="game_preload_desc">Přednačíst běhové knihovny při spuštění hry.</string>
-    <string name="gamespace_boot_link">Propojování s démonem Spacewar</string>
+    <string name="gamespace_boot_link">Propojování s démonem Spacewar Tuner</string>
     <string name="gamespace_boot_ready">Připraveno</string>
     <string name="gamespace_boot_scan">Skenování herní knihovny</string>
     <string name="gamespace_boot_tune">Používání profilu výkonu</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar</string>
-    <string name="gamespace_enable">Zobrazit Spacewar Space ve spouštěči</string>
-    <string name="gamespace_enable_desc">Přidat zástupce Spacewar Space do spouštěče</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Zobrazit Spacewar Tuner Space ve spouštěči</string>
+    <string name="gamespace_enable_desc">Přidat zástupce Spacewar Tuner Space do spouštěče</string>
     <string name="gamespace_enter">Vstoupit do Herního prostoru</string>
     <string name="gamespace_enter_desc">Přepnout do prostředí hned teď</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -167,10 +167,10 @@
     <string name="label_recommended">Doporučeno</string>
     <string name="label_system">Systém</string>
     <string name="learn_more">Dozvědět se více</string>
-    <string name="learn_more_desc">Dokumentace, zdrojový kód, protokol změn a vysvětlení principů Spacewar – pochopte, jak funkce fungují a jak je bezpečně přizpůsobit.</string>
+    <string name="learn_more_desc">Dokumentace, zdrojový kód, protokol změn a vysvětlení principů Spacewar Tuner – pochopte, jak funkce fungují a jak je bezpečně přizpůsobit.</string>
     <string name="lets_go">Začít používat</string>
     <string name="master_switch">Hlavní vypínač</string>
-    <string name="master_switch_desc">Povolit Spacewar konfigurovat tuto aplikaci</string>
+    <string name="master_switch_desc">Povolit Spacewar Tuner konfigurovat tuto aplikaci</string>
     <string name="max_val">Maximální (%1$d)</string>
     <string name="memory_killer">Čištění paměti</string>
     <string name="memory_killer_desc">Uvolnit RAM při spuštění hry.</string>
@@ -184,8 +184,8 @@
     <string name="nav_tweaks">Konfigurace</string>
     <string name="next">Další</string>
     <string name="no">Ne</string>
-    <string name="notif_ch_profiles">Profily Spacewar</string>
-    <string name="notif_ch_system">Systém Spacewar</string>
+    <string name="notif_ch_profiles">Profily Spacewar Tuner</string>
+    <string name="notif_ch_system">Systém Spacewar Tuner</string>
     <string name="off_label">Vypnuto</string>
     <string name="on_label">Zapnuto</string>
     <string name="perf_lite_mode">Lehký režim výkonu</string>
@@ -276,7 +276,7 @@
     <string name="selinux_enforcing">Vynucovací režim</string>
     <string name="selinux_permissive">Permisivní režim</string>
     <string name="selinux_status">Stav SELinuxu</string>
-    <string name="setting_up">Probíhá nastavení Spacewar…</string>
+    <string name="setting_up">Probíhá nastavení Spacewar Tuner…</string>
     <string name="settings">Nastavení</string>
     <string name="sfl_latency">Latence SurfaceFlingeru</string>
     <string name="sfl_latency_desc">Optimalizovat parametry SurfaceFlingeru pro snížení latence zobrazení a zlepšení odezvy dotyku.</string>
@@ -302,7 +302,7 @@
     <string name="str_author">Autor</string>
     <string name="str_auto_mode">Automatický režim</string>
     <string name="str_available_nodes">Dostupné cílové uzly (%1$d)</string>
-    <string name="str_spacewar_is_now_ready_to_go">Spacewar je připraven!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner je připraven!</string>
     <string name="str_backup_configuration">Zálohovat konfiguraci</string>
     <string name="str_backup_content_detected_select">Byl detekován obsah zálohy. Vyberte položky k obnovení:</string>
     <string name="str_backup_restore">Zálohování a obnova</string>
@@ -343,7 +343,7 @@
     <string name="str_launch_app">Spustit aplikaci</string>
     <string name="str_launch_compatibility_check">Spustit kontrolu kompatibility</string>
     <string name="str_let_s_adjust_a_few_basic_setti">Upravíme několik základních nastavení.</string>
-    <string name="str_let_s_grant_spacewar_a_root_acc">Udělte Spacewar oprávnění root.</string>
+    <string name="str_let_s_grant_spacewar_a_root_acc">Udělte Spacewar Tuner oprávnění root.</string>
     <string name="str_liliya">Liliya</string>
     <string name="str_load_a_previously_saved_backup">Načíst dříve uložený záložní soubor.</string>
     <string name="str_logs_diagnostics">Protokoly a diagnostika</string>
@@ -365,7 +365,7 @@
     <string name="str_preview">Náhled</string>
     <string name="str_restore_configuration">Obnovit konfiguraci</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Oprávnění root bylo zamítnuto. Spacewar vyžaduje oprávnění root pro svůj běh.</string>
+    <string name="str_root_access_denied">Oprávnění root bylo zamítnuto. Spacewar Tuner vyžaduje oprávnění root pro svůj běh.</string>
     <string name="str_root_access_granted">Oprávnění root získáno, vše připraveno!</string>
     <string name="str_run_diagnostics_above_or_check">Spusťte diagnostiku výše nebo zkontrolujte, zda jádro obsahuje standby nabíjecí uzly.</string>
     <string name="str_safely_test">Bezpečně otestovat kompatibilitu zařízení.</string>
@@ -391,7 +391,7 @@
     <string name="str_welcome_to">Vítejte v</string>
     <string name="str_you_re_all_set">Nastavení dokončeno</string>
     <string name="support_us">Podpořte nás</string>
-    <string name="support_us_desc">Pomozte s vývojem, aby Spacewar mohl být neustále vylepšován.</string>
+    <string name="support_us_desc">Pomozte s vývojem, aby Spacewar Tuner mohl být neustále vylepšován.</string>
     <string name="tap_haptic_feedback">Hmatová odezva</string>
     <string name="theme">Motiv</string>
     <string name="theme_desc">Přizpůsobit motiv a akcentní barvu.</string>
@@ -412,13 +412,13 @@
     <string name="trim_filesystem">Optimalizace souborového systému Trim</string>
     <string name="trim_filesystem_desc">Uvolnit nevyužité bloky flash paměti systémového oddílu pro zlepšení výkonu I/O.</string>
     <string name="uninstall">Odinstalovat</string>
-    <string name="uninstall_confirm_content">Odinstalace modulu odstraní všechny soubory související s Spacewar a vyžaduje restart zařízení. Chcete pokračovat?</string>
+    <string name="uninstall_confirm_content">Odinstalace modulu odstraní všechny soubory související s Spacewar Tuner a vyžaduje restart zařízení. Chcete pokračovat?</string>
     <string name="unknown_app">Neznámá aplikace</string>
     <string name="unknown_package">Neznámý balíček</string>
     <string name="version_format">Verze %1$s</string>
     <string name="walt_tunes">Ladění regulátoru WALT</string>
     <string name="walt_tunes_desc">Optimalizovat parametry regulátoru WALT pro zlepšení odezvy plánovače CPU.</string>
-    <string name="welcome_spacewar">Vítejte v Spacewar</string>
+    <string name="welcome_spacewar">Vítejte v Spacewar Tuner</string>
     <string name="yes">Ano</string>
     <string name="str_use_scroll_animation">Použít animaci posouvání</string>
     <string name="str_use_scroll_animation_summary">Povolit animaci přejíždění mezi stránkami</string>
@@ -447,7 +447,7 @@
     <string name="personalization_title">Personalizace</string>
     <string name="personalization_desc">Barva zvýraznění, obrázek banneru a efekty rozhraní</string>
     <string name="show_notifications">Zobrazit upozornění na aktuální profil</string>
-    <string name="dialog_exit_confirm_title">Zavřít Spacewar?</string>
+    <string name="dialog_exit_confirm_title">Zavřít Spacewar Tuner?</string>
     <string name="dialog_exit_confirm_content">Opravdu chcete ukončit aplikaci?</string>
     <string name="dialog_exit_confirm_button">Konec</string>
     <string name="spec_material_you">Materiál vás</string>
@@ -521,7 +521,7 @@
     <string name="cd_selected">Vybráno</string>
     <string name="str_unavailable_snapdragon">Tato možnost je dostupná pouze pro zařízení Snapdragon.</string>
     <string name="str_unavailable_mediatek">Tato možnost je dostupná pouze pro zařízení MediaTek.</string>
-    <string name="send_logs_title">Odeslat protokoly Spacewar</string>
+    <string name="send_logs_title">Odeslat protokoly Spacewar Tuner</string>
     <string name="str_unknown_soc">Neznámý (%1$s)</string>
     <string name="color_preset_vivid">Živé</string>
     <string name="color_preset_warm">Teplý</string>
@@ -536,7 +536,7 @@
     <string name="str_libraries_hint">Všechny knihovny třetích stran používané touto aplikací</string>
     <string name="str_libraries_used">Open Source knihovny</string>
     <string name="str_licenses">licence</string>
-    <string name="str_project_license_desc">Spacewar je bezplatný a open-source software, vydaný pod licencí Apache 2.0.</string>
+    <string name="str_project_license_desc">Spacewar Tuner je bezplatný a open-source software, vydaný pod licencí Apache 2.0.</string>
     <string name="str_update_channel">Aktualizovat kanál</string>
     <string name="str_view_full_license">Zobrazit plnou licenci</string>
     <string name="str_view_on_github">Zobrazit na GitHubu</string>
@@ -612,11 +612,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Neúplné (obnoveno)</string>
     <string name="gamespace_active_profiles">Aktivní profily</string>
     <string name="gamespace_all_apps">Všechny aplikace</string>
-    <string name="gamespace_boost_desc">Spustit přímo s governorem Spacewar, thermalcore a plánováním FPSGO</string>
-    <string name="gamespace_boost_title">Spacewar Game Boost</string>
-    <string name="gamespace_engine_store">Spacewar Engine</string>
-    <string name="launch_spacewar_space">Spustit Spacewar Space</string>
-    <string name="launch_spacewar_space_desc">Spusťte Spacewar Space pro herní centrum ve stylu konzole, rychlé profily a ovládání gamepadem.</string>
+    <string name="gamespace_boost_desc">Spustit přímo s governorem Spacewar Tuner, thermalcore a plánováním FPSGO</string>
+    <string name="gamespace_boost_title">Spacewar Tuner Game Boost</string>
+    <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
+    <string name="launch_spacewar_space">Spustit Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Spusťte Spacewar Tuner Space pro herní centrum ve stylu konzole, rychlé profily a ovládání gamepadem.</string>
     <string name="gamespace_hint_select">Vybrat</string>
     <string name="gamespace_hint_play">Hrát</string>
     <string name="gamespace_hint_open">Otevřít</string>
@@ -626,7 +626,7 @@
     <string name="gamespace_hint_tuning">Nastavení</string>
     <string name="gamespace_hint_wallpaper">Tapeta</string>
     <string name="gamespace_perf_thermal">Výkon a teplota</string>
-    <string name="gamespace_perf_thermal_desc">Nechte Spacewar automaticky ladit FPSGO, GPU a teplotní limity.</string>
+    <string name="gamespace_perf_thermal_desc">Nechte Spacewar Tuner automaticky ladit FPSGO, GPU a teplotní limity.</string>
     <string name="gamespace_play_game">Hrát hru</string>
     <string name="gamespace_spotlight">Vybíráme</string>
     <string name="gamespace_tab_games">Hry</string>
@@ -636,12 +636,12 @@
     <string name="gamespace_tuned">Povoleno</string>
     <string name="gamespace_untuned">Zakázáno</string>
     <string name="gamespace_exit_title">Opustit Game Space?</string>
-    <string name="gamespace_exit_desc">Zavřít rozhraní Game Space a vrátit se do Spacewar, nebo zavřít i Spacewar.</string>
-    <string name="zx_gamespace_name">Spacewar Space</string>
+    <string name="gamespace_exit_desc">Zavřít rozhraní Game Space a vrátit se do Spacewar Tuner, nebo zavřít i Spacewar.</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Ukončit Game Space</string>
     <string name="gamespace_exit_shell_subtitle">Vrátit se do běžného zobrazení aplikace</string>
-    <string name="gamespace_exit_app">Ukončit Spacewar</string>
-    <string name="gamespace_exit_app_subtitle">Úplně zavřít Spacewar</string>
+    <string name="gamespace_exit_app">Ukončit Spacewar Tuner</string>
+    <string name="gamespace_exit_app_subtitle">Úplně zavřít Spacewar Tuner</string>
     <string name="gamespace_info_module">Stav modulu</string>
     <string name="gamespace_info_pid">PID služby</string>
     <string name="gamespace_info_battery">Baterie</string>
@@ -656,7 +656,7 @@
     <string name="gamespace_library_close">Zavřít knihovnu</string>
     <string name="gamespace_library_loading">Načítání aplikací…</string>
     <string name="gamespace_library_no_enabled">Zatím žádné povolené aplikace</string>
-    <string name="gamespace_library_no_enabled_desc">Povolte ladění výkonu Spacewar u libovolné aplikace, aby se zde zobrazila.</string>
+    <string name="gamespace_library_no_enabled_desc">Povolte ladění výkonu Spacewar Tuner u libovolné aplikace, aby se zde zobrazila.</string>
     <string name="gamespace_library_clear_filter">Zobrazit všechny aplikace</string>
     <string name="gamespace_library_browse_all">Procházet všechny aplikace</string>
     <string name="gamespace_search_hint">Pište pro hledání aplikací v Game Space</string>
@@ -760,7 +760,7 @@
     <string name="bgm_playlist_desc">Spravujte skladby, přidávejte zvukové soubory (OGG, MP3, FLAC) nebo přepněte aktivní hudbu</string>
     <string name="bgm_add_track">Přidat hudbu</string>
     <string name="bgm_reset_playlist">Obnovit výchozí</string>
-    <string name="bgm_default_track_name">Motiv Spacewar</string>
+    <string name="bgm_default_track_name">Motiv Spacewar Tuner</string>
     <string name="bgm_delete_track">Odebrat skladbu</string>
     <string name="bgm_playing">Přehrává se</string>
     <string name="bgm_stopped">Pozastaveno</string>
@@ -857,7 +857,7 @@
     <string name="thermalcore_learn_more">Další informace</string>
     <string name="thermalcore_vendor_handoff_title">Předání tepelného řízení</string>
     <string name="thermalcore_vendor_handoff_info">Zapnutí ThermalCore bezpečně zastaví konfliktní tepelné démony výrobce a přepne politiku tepelných zón na user_space při zachování čitelnosti senzorů thermal_zone. Vypnutí obnoví politiky jádra a restartuje služby výrobce; pokud byly tepelné vlastnosti výrobce pozastaveny, doporučuje se restart.</string>
-    <string name="uninstall_desc">Odebrat modul Spacewar a jeho soubory z tohoto zařízení</string>
+    <string name="uninstall_desc">Odebrat modul Spacewar Tuner a jeho soubory z tohoto zařízení</string>
     <string name="pers_corner_rounded">Zaoblené</string>
     <string name="pers_corner_smooth">Plynulé</string>
     <string name="pers_corner_soft">Jemné</string>
@@ -903,7 +903,7 @@
     <string name="gamespace_settings_haptic_desc">Hmatová odezva při klepání a přepínání prvků</string>
     <string name="gamespace_settings_toast_desc">Zobrazovat krátká vyskakovací upozornění při změně profilu a stavu</string>
     <string name="gamespace_settings_verbose_log_desc">Zapisovat rozšířenou ladicí diagnostiku do /data/adb/.config/Spacewar</string>
-    <string name="gamespace_settings_show_icon_desc">Zobrazit ikonu spouštěče Spacewar na domovské obrazovce</string>
+    <string name="gamespace_settings_show_icon_desc">Zobrazit ikonu spouštěče Spacewar Tuner na domovské obrazovce</string>
     <string name="gamespace_restart_failed">Restart selhal</string>
     <string name="gamespace_saving">Ukládání…</string>
     <string name="gamespace_saved">Uloženo</string>
@@ -1063,7 +1063,7 @@
     <string name="gamespace_app_configuration">Konfigurace aplikace</string>
     <string name="gamespace_app_configuration_desc">Přepisy výkonu, displeje a vykreslování pro jednotlivé aplikace</string>
     <string name="gamespace_reset_overrides">Resetovat přepisy</string>
-    <string name="gamespace_spacewar_service">Služba Spacewar</string>
+    <string name="gamespace_spacewar_service">Služba Spacewar Tuner</string>
     <string name="gamespace_active_profile_hooks">Aktivní háky profilu</string>
     <string name="cd_crosshair_dot">Vrstva středového bodu</string>
     <string name="cd_crosshair_cross">Vrstva křížových čar</string>
@@ -1366,7 +1366,7 @@
     <string name="sidepanel_toast_no_active_game">Žádná aktivní hra</string>
     <string name="sidepanel_toast_cannot_float_current_game">Aktuální hru nelze otevřít v plovoucím okně</string>
     <string name="sidepanel_toast_recording_saved">Záznam uložen</string>
-    <string name="sidepanel_toast_daemon_not_running">Démon Spacewar neběží</string>
+    <string name="sidepanel_toast_daemon_not_running">Démon Spacewar Tuner neběží</string>
     <string name="sidepanel_toast_screenrec_requires_root">Záznam obrazovky vyžaduje root</string>
     <string name="sidepanel_toast_recording_started">Nahrávání spuštěno</string>
     <string name="sidepanel_toast_touchrec_requires_root">Pro záznam dotyků je vyžadován root přístup</string>

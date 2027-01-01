@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="about_spacewar">Spacewar туралы</string>
+    <string name="about_spacewar">Spacewar Tuner туралы</string>
     <string name="about_source_code">%1$s бастапқы кодты қарау&lt;br/&gt;%2$s арнамызға қосылыңыз</string>
     <string name="accent_color">Негізгі түс</string>
     <string name="all_checks_finished">Барлық тексерулер аяқталды</string>
-    <string name="all_set">Барлығы дайын, енді Spacewar қолдануға болады</string>
+    <string name="all_set">Барлығы дайын, енді Spacewar Tuner қолдануға болады</string>
     <string name="allow_verbose_log">Фондық процесс егжей-тегжейлі журнал шығарсын</string>
     <string name="android_version">Android нұсқасы</string>
-    <string name="app_name">Spacewar</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">Қолданба атауы</string>
     <string name="app_priority">Қолданба басымдығы</string>
     <string name="app_priority_control">Қолданба басымдығын басқару</string>
@@ -16,14 +16,14 @@
     <string name="app_settings_title">Қолданба параметрлері</string>
     <string name="appearance">Сыртқы түрі</string>
     <string name="applist_title">Қолданбалар тізімі</string>
-    <string name="spacewar_version">Spacewar нұсқасы</string>
+    <string name="spacewar_version">Spacewar Tuner нұсқасы</string>
     <string name="balanced_io_scheduler">Теңдестірілген I/O жоспарлаушысы</string>
     <string name="balanced_io_scheduler_desc">Теңдестірілген конфигурация схемасында қолданылатын жоспарлаушы</string>
     <string name="balanced_mali_gov">Теңдестірілген Mali GPU реттегіші</string>
     <string name="balanced_mali_gov_desc">Теңдестірілген конфигурация схемасында қолданылатын GPU реттегіші</string>
     <string name="banner">Баннер</string>
     <string name="bcharging">Айналма қуаттандыру</string>
-    <string name="bcharging_desc">Spacewar айналма қуаттандыру функциясын конфигурациялау</string>
+    <string name="bcharging_desc">Spacewar Tuner айналма қуаттандыру функциясын конфигурациялау</string>
     <string name="bypass_not_supported">Ағымдағы құрылғы бұл функцияны қолдамайды</string>
     <string name="cd_app_icon">Қолданба белгішесі</string>
     <string name="cd_back">Артқа</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Қайта жүктеу қажет</string>
     <string name="dialog_restore_confirm">Қалпына келтіру</string>
     <string name="dialog_restore_fail_title">Қалпына келтіру сәтсіз аяқталды</string>
-    <string name="dialog_start_hw_test_content">Spacewar орнатылған батарея түйінінде ток кернеуінің төмендеу сынағын жүргізеді, диагностика қауіпсіз, бірнеше секундқа созылады</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner орнатылған батарея түйінінде ток кернеуінің төмендеу сынағын жүргізеді, диагностика қауіпсіз, бірнеше секундқа созылады</string>
     <string name="dialog_start_hw_test_title">Аппараттық сынақты бастау керек пе?</string>
     <string name="dialog_switch_node_content">Айналма конфигурация мақсатын [%1$s] түйініне мәжбүрлі түрде ауыстыру керек пе?</string>
     <string name="dialog_switch_node_title">Басқару түйінін ауыстыру керек пе?</string>
@@ -120,20 +120,20 @@
     <string name="filter_sheet_subtitle">Қолданбалар тізімін тарылту үшін сүзгілерді біріктіріңіз</string>
     <string name="filter_sheet_count">%1$d қолданба көрсетілді</string>
     <string name="filter_group_type">Қолданба түрі</string>
-    <string name="filter_group_service">Spacewar қызметі</string>
+    <string name="filter_group_service">Spacewar Tuner қызметі</string>
     <string name="filter_group_system">Жүйелік қолданбалар</string>
     <string name="filter_system_show">Барлығы</string>
     <string name="filter_system_only">Тек</string>
     <string name="filter_system_hide">Жасыру</string>
     <string name="game_preload">Ойынды алдын ала жүктеу</string>
     <string name="game_preload_desc">Ойын іске қосылғанда іске қосу кітапханаларын алдын ала жүктеу</string>
-    <string name="gamespace_boot_link">Spacewar демонына қосылуда</string>
+    <string name="gamespace_boot_link">Spacewar Tuner демонына қосылуда</string>
     <string name="gamespace_boot_ready">Дайын</string>
     <string name="gamespace_boot_scan">Ойын кітапханасы сканерленуде</string>
     <string name="gamespace_boot_tune">Өнімділік профилі қолданылуда</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar</string>
-    <string name="gamespace_enable">Лаунчерде Spacewar Space көрсету</string>
-    <string name="gamespace_enable_desc">Лаунчерге Spacewar Space таңбашасын қосу</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Лаунчерде Spacewar Tuner Space көрсету</string>
+    <string name="gamespace_enable_desc">Лаунчерге Spacewar Tuner Space таңбашасын қосу</string>
     <string name="gamespace_enter">Ойын кеңістігіне кіру</string>
     <string name="gamespace_enter_desc">Қабықшаға дәл қазір ауысу</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -166,7 +166,7 @@
     <string name="label_recommended">Ұсынылады</string>
     <string name="label_system">Жүйе</string>
     <string name="learn_more">Көбірек білу</string>
-    <string name="learn_more_desc">Құжаттама, бастапқы код, жаңарту журналы және Spacewar негізгі принциптерінің түсіндірмесі, функцияларды іске асыру тәсілдері мен қауіпсіз теңшеу әдістерімен танысыңыз</string>
+    <string name="learn_more_desc">Құжаттама, бастапқы код, жаңарту журналы және Spacewar Tuner негізгі принциптерінің түсіндірмесі, функцияларды іске асыру тәсілдері мен қауіпсіз теңшеу әдістерімен танысыңыз</string>
     <string name="lets_go">Қолдануды бастау</string>
     <string name="master_switch">Бас қосқыш</string>
     <string name="master_switch_desc">Spacewar-ке бұл қолданбаны баптауға рұқсат беру</string>
@@ -183,8 +183,8 @@
     <string name="nav_tweaks">Конфигурация</string>
     <string name="next">Келесі</string>
     <string name="no">Жоқ</string>
-    <string name="notif_ch_profiles">Spacewar конфигурация схемалары</string>
-    <string name="notif_ch_system">Spacewar жүйесі</string>
+    <string name="notif_ch_profiles">Spacewar Tuner конфигурация схемалары</string>
+    <string name="notif_ch_system">Spacewar Tuner жүйесі</string>
     <string name="off_label">Өшірулі</string>
     <string name="on_label">Қосулы</string>
     <string name="perf_lite_mode">Жеңіл өнімділік режимі</string>
@@ -275,7 +275,7 @@
     <string name="selinux_enforcing">Мәжбүрлеу режимі</string>
     <string name="selinux_permissive">Кеңшілік режимі</string>
     <string name="selinux_status">SELinux күйі</string>
-    <string name="setting_up">Spacewar орнатылып жатыр…</string>
+    <string name="setting_up">Spacewar Tuner орнатылып жатыр…</string>
     <string name="settings">Параметрлер</string>
     <string name="sfl_latency">SurfaceFlinger кідірісі</string>
     <string name="sfl_latency_desc">SurfaceFlinger параметрлерін оңтайландырып, дисплей кідірісін азайтып, сенсорлық жауап беру жылдамдығын арттыру</string>
@@ -301,14 +301,14 @@
     <string name="str_author">Автор</string>
     <string name="str_auto_mode">Автоматты режим</string>
     <string name="str_available_nodes">Қолжетімді мақсатты түйіндер (%1$d)</string>
-    <string name="str_spacewar_is_now_ready_to_go">Spacewar дайын!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner дайын!</string>
     <string name="str_backup_configuration">Конфигурацияны сақтық көшірмеге алу</string>
     <string name="str_backup_content_detected_select">Сақтық көшірме мазмұны анықталды, қалпына келтіретін элементтерді таңдаңыз:</string>
     <string name="str_backup_restore">Сақтық көшірме және қалпына келтіру</string>
     <string name="str_banner_updated">Сурет жаңартылды</string>
     <string name="str_bannergradientalpha_100_toint">%1$d%%</string>
     <string name="str_build_date">Құрастырылған күні</string>
-    <string name="str_by_using_per_app_refresh_rate">Осы қолданбаның жаңарту жиілігін қосқаннан кейін экран жаңарту жиілігін толығымен Spacewar басқарады</string>
+    <string name="str_by_using_per_app_refresh_rate">Осы қолданбаның жаңарту жиілігін қосқаннан кейін экран жаңарту жиілігін толығымен Spacewar Tuner басқарады</string>
     <string name="str_changelog">Жаңарту журналы</string>
     <string name="str_channel">Арна</string>
     <string name="str_check_environment">Орындау ортасын тексеру</string>
@@ -364,7 +364,7 @@
     <string name="str_preview">Алдын ала қарау</string>
     <string name="str_restore_configuration">Конфигурацияны қалпына келтіру</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Root рұқсаты қабылданбады, Spacewar жұмыс істеу үшін Root рұқсаты қажет</string>
+    <string name="str_root_access_denied">Root рұқсаты қабылданбады, Spacewar Tuner жұмыс істеу үшін Root рұқсаты қажет</string>
     <string name="str_root_access_granted">Root рұқсаты алынды, бәрі дайын!</string>
     <string name="str_run_diagnostics_above_or_check">Жоғарыдағы диагностиканы орындаңыз немесе ядрода айналма қуаттандыру түйінінің бар-жоғын тексеріңіз</string>
     <string name="str_safely_test">Құрылғы үйлесімділігін қауіпсіз тексеру</string>
@@ -411,7 +411,7 @@
     <string name="trim_filesystem">Файлдық жүйені Trim оңтайландыру</string>
     <string name="trim_filesystem_desc">Жүйелік бөлімнің бос флэш блоктарын қайтарып, I/O оқу/жазу өнімділігін арттыру</string>
     <string name="uninstall">Жою</string>
-    <string name="uninstall_confirm_content">Модульді жою барлық Spacewar файлдарын жояды, құрылғыны қайта жүктеу қажет, жалғастыру керек пе?</string>
+    <string name="uninstall_confirm_content">Модульді жою барлық Spacewar Tuner файлдарын жояды, құрылғыны қайта жүктеу қажет, жалғастыру керек пе?</string>
     <string name="unknown_app">Белгісіз қолданба</string>
     <string name="unknown_package">Белгісіз пакет</string>
     <string name="version_format">Нұсқа %1$s</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">Профиль түзетулерін, CPU реттегішін және I/O жоспарлаушысын уақытша тоқтату</string>
     <string name="gov_settings">Реттеуіш параметрлері</string>
     <string name="gov_settingsdesc">Реттеуіш пен жоспарлағыштарды баптау</string>
-    <string name="gov_settingsdesc2">Әрбір Spacewar профиліне қолданылатын CPU мен GPU реттегіштерін және I/O жоспарлаушыларын баптаңыз.</string>
+    <string name="gov_settingsdesc2">Әрбір Spacewar Tuner профиліне қолданылатын CPU мен GPU реттегіштерін және I/O жоспарлаушыларын баптаңыз.</string>
     <string name="presets">Алдын ала орнатулар</string>
     <string name="str_bypass_need_setup">Айналмалы зарядтау жолы әлі орнатылмаған. Алдымен Үйлесімділікті тексеру арқылы орнатуды аяқтаңыз.</string>
     <string name="reboot_required_content">Бұл опцияны қолдану үшін қайта жүктеу қажет. Жалғастыру керек пе?</string>
@@ -446,7 +446,7 @@
     <string name="personalization_title">Жекелендіру</string>
     <string name="personalization_desc">Акцент түсі, баннер кескіні және интерфейс әсерлері</string>
     <string name="show_notifications">Ағымдағы профиль хабарландыруларын көрсету</string>
-    <string name="dialog_exit_confirm_title">Close Spacewar?</string>
+    <string name="dialog_exit_confirm_title">Close Spacewar Tuner?</string>
     <string name="dialog_exit_confirm_content">Қолданбадан шынымен шыққыңыз келе ме?</string>
     <string name="dialog_exit_confirm_button">Шығу</string>
     <string name="spec_material_you">Material You</string>
@@ -520,7 +520,7 @@
     <string name="cd_selected">Таңдалған</string>
     <string name="str_unavailable_snapdragon">Бұл опция тек Snapdragon құрылғыларында қол жетімді.</string>
     <string name="str_unavailable_mediatek">Бұл опция тек MediaTek құрылғыларында қол жетімді.</string>
-    <string name="send_logs_title">Spacewar журналдарын жіберіңіз</string>
+    <string name="send_logs_title">Spacewar Tuner журналдарын жіберіңіз</string>
     <string name="str_unknown_soc">Белгісіз (%1$s)</string>
     <string name="color_preset_vivid">Ашық</string>
     <string name="color_preset_warm">Жылы</string>
@@ -535,7 +535,7 @@
     <string name="str_libraries_hint">Осы қолданба пайдаланатын барлық үшінші тарап кітапханалары</string>
     <string name="str_libraries_used">Ашық бастапқы кітапханалар</string>
     <string name="str_licenses">Лицензиялар</string>
-    <string name="str_project_license_desc">Spacewar – Apache 2.0 лицензиясы бойынша шығарылған тегін және бастапқы көзі ашық бағдарламалық құрал.</string>
+    <string name="str_project_license_desc">Spacewar Tuner – Apache 2.0 лицензиясы бойынша шығарылған тегін және бастапқы көзі ашық бағдарламалық құрал.</string>
     <string name="str_update_channel">Арнаны жаңарту</string>
     <string name="str_view_full_license">Толық лицензияны көру</string>
     <string name="str_view_on_github">GitHub сайтында көру</string>
@@ -611,11 +611,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Толық емес (қалпына келтірілді)</string>
     <string name="gamespace_active_profiles">Белсенді профильдер</string>
     <string name="gamespace_all_apps">Барлық қолданбалар</string>
-    <string name="gamespace_boost_desc">Spacewar реттегіші, ThermalCore және FPSGO жоспарлауымен тікелей іске қосу</string>
-    <string name="gamespace_boost_title">Spacewar ойын үдеткіші</string>
-    <string name="gamespace_engine_store">Spacewar қозғалтқышы</string>
-    <string name="launch_spacewar_space">Spacewar Space іске қосу</string>
-    <string name="launch_spacewar_space_desc">Консоль стиліндегі ойын хабы, жылдам профильдер және геймпадқа арналған басқару үшін Spacewar Space іске қосыңыз.</string>
+    <string name="gamespace_boost_desc">Spacewar Tuner реттегіші, ThermalCore және FPSGO жоспарлауымен тікелей іске қосу</string>
+    <string name="gamespace_boost_title">Spacewar Tuner ойын үдеткіші</string>
+    <string name="gamespace_engine_store">Spacewar Tuner қозғалтқышы</string>
+    <string name="launch_spacewar_space">Spacewar Tuner Space іске қосу</string>
+    <string name="launch_spacewar_space_desc">Консоль стиліндегі ойын хабы, жылдам профильдер және геймпадқа арналған басқару үшін Spacewar Tuner Space іске қосыңыз.</string>
     <string name="gamespace_hint_select">Таңдау</string>
     <string name="gamespace_hint_play">Ойнау</string>
     <string name="gamespace_hint_open">Ашу</string>
@@ -625,7 +625,7 @@
     <string name="gamespace_hint_tuning">Баптаулар</string>
     <string name="gamespace_hint_wallpaper">Тұсқағаз</string>
     <string name="gamespace_perf_thermal">Өнімділік және қызу</string>
-    <string name="gamespace_perf_thermal_desc">Spacewar сіз үшін FPSGO, GPU және қызу шектерін баптасын.</string>
+    <string name="gamespace_perf_thermal_desc">Spacewar Tuner сіз үшін FPSGO, GPU және қызу шектерін баптасын.</string>
     <string name="gamespace_play_game">Ойынды бастау</string>
     <string name="gamespace_spotlight">Назарда</string>
     <string name="gamespace_tab_games">Ойындар</string>
@@ -636,7 +636,7 @@
     <string name="gamespace_untuned">Өшірулі</string>
     <string name="gamespace_exit_title">Game Space-тен шығу керек пе?</string>
     <string name="gamespace_exit_desc">Game Space қабығын жауып Spacewar-ке оралыңыз немесе Spacewar-ті де жабыңыз.</string>
-    <string name="zx_gamespace_name">Spacewar Space</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Game Space-тен шығу</string>
     <string name="gamespace_exit_shell_subtitle">Қалыпты қолданба көрінісіне оралу</string>
     <string name="gamespace_exit_app">Spacewar-тен шығу</string>
@@ -655,7 +655,7 @@
     <string name="gamespace_library_close">Кітапхананы жабу</string>
     <string name="gamespace_library_loading">Қолданбалар жүктелуде…</string>
     <string name="gamespace_library_no_enabled">Әзірге қосылған қолданбалар жоқ</string>
-    <string name="gamespace_library_no_enabled_desc">Кез келген қолданбаны осында көру үшін Spacewar өнімділік баптауын қосыңыз.</string>
+    <string name="gamespace_library_no_enabled_desc">Кез келген қолданбаны осында көру үшін Spacewar Tuner өнімділік баптауын қосыңыз.</string>
     <string name="gamespace_library_clear_filter">Барлық қолданбаларды көрсету</string>
     <string name="gamespace_library_browse_all">Барлығын шолу</string>
     <string name="gamespace_search_hint">Game Space-тегі қолданбаларды іздеу үшін теріңіз</string>
@@ -759,7 +759,7 @@
     <string name="bgm_playlist_desc">Тректерді басқару, аудио файлдар қосу (OGG, MP3, FLAC) немесе белсенді музыканы ауыстыру</string>
     <string name="bgm_add_track">Музыка қосу</string>
     <string name="bgm_reset_playlist">Әдепкіге қалпына келтіру</string>
-    <string name="bgm_default_track_name">Spacewar әуені</string>
+    <string name="bgm_default_track_name">Spacewar Tuner әуені</string>
     <string name="bgm_delete_track">Тректі жою</string>
     <string name="bgm_playing">Ойнауда</string>
     <string name="bgm_stopped">Кідіртілді</string>
@@ -856,7 +856,7 @@
     <string name="thermalcore_learn_more">Толығырақ</string>
     <string name="thermalcore_vendor_handoff_title">Қызу бақылауын табыстау</string>
     <string name="thermalcore_vendor_handoff_info">ThermalCore қосу қайшы келетін OEM қызу демондарын қауіпсіз тоқтатып, thermal_zone датчиктерін оқуға болатын күйде сақтай отырып, қызу аймағы саясатын user_space күйіне ауыстырады. Оны өшіру ядро саясаттарын қалпына келтіреді және өндірушінің қызу қызметтерін қайта іске қосады; OEM қызу сипаттары тоқтатылған болса, қайта жүктеу ұсынылады.</string>
-    <string name="uninstall_desc">Осы құрылғыдан Spacewar модулін және оның файлдарын жою</string>
+    <string name="uninstall_desc">Осы құрылғыдан Spacewar Tuner модулін және оның файлдарын жою</string>
     <string name="pers_corner_rounded">Дөңгелектелген</string>
     <string name="pers_corner_smooth">Тегіс</string>
     <string name="pers_corner_soft">Жұмсақ</string>
@@ -902,7 +902,7 @@
     <string name="gamespace_settings_haptic_desc">Түртулер мен ауыстырғыштар кезінде дірілдік жауап</string>
     <string name="gamespace_settings_toast_desc">Профиль мен күй ауысқанда қысқа қалқымалы хабарламаларды көрсету</string>
     <string name="gamespace_settings_verbose_log_desc">Кеңейтілген жөндеу диагностикасын /data/adb/.config/Spacewar ішіне жазу</string>
-    <string name="gamespace_settings_show_icon_desc">Негізгі экранда Spacewar белгішесін көрсету</string>
+    <string name="gamespace_settings_show_icon_desc">Негізгі экранда Spacewar Tuner белгішесін көрсету</string>
     <string name="gamespace_restart_failed">Қайта іске қосу сәтсіз аяқталды</string>
     <string name="gamespace_saving">Сақталуда…</string>
     <string name="gamespace_saved">Сақталды</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Қолданба баптауы</string>
     <string name="gamespace_app_configuration_desc">Қолданба бойынша өнімділік, экран және рендеринг баптаулары</string>
     <string name="gamespace_reset_overrides">Баптауларды тастау</string>
-    <string name="gamespace_spacewar_service">Spacewar қызметі</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner қызметі</string>
     <string name="gamespace_active_profile_hooks">Белсенді профиль ілмектері</string>
     <string name="cd_crosshair_dot">Орталық нүкте қабаты</string>
     <string name="cd_crosshair_cross">Айқас сызықтар қабаты</string>
@@ -1365,7 +1365,7 @@
     <string name="sidepanel_toast_no_active_game">Белсенді ойын жоқ</string>
     <string name="sidepanel_toast_cannot_float_current_game">Ағымдағы ойынды қалқымалы терезеде ашу мүмкін емес</string>
     <string name="sidepanel_toast_recording_saved">Жазба сақталды</string>
-    <string name="sidepanel_toast_daemon_not_running">Spacewar демоны іске қосылмаған</string>
+    <string name="sidepanel_toast_daemon_not_running">Spacewar Tuner демоны іске қосылмаған</string>
     <string name="sidepanel_toast_screenrec_requires_root">Экранды жазу үшін root қажет</string>
     <string name="sidepanel_toast_recording_started">Жазу басталды</string>
     <string name="sidepanel_toast_touchrec_requires_root">Түрту жазбасы үшін root қажет</string>

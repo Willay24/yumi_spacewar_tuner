@@ -272,7 +272,7 @@ pub fn update_module_description(pid: i32) {
         .collect();
 
     let new_desc = format!(
-        "description=[\u{2705}Spacewar is Alive with PID : {}] One, Two, Three! Spacewar has arrived!\n",
+        "description=[\u{2705}Spacewar is Alive with PID : {}] A simple Spacewar Kernel Tuner, fork of Azenith\n",
         pid
     );
 

@@ -7,7 +7,7 @@
     <string name="all_set">Kõik on valmis, saate nüüd kasutada Spacewari</string>
     <string name="allow_verbose_log">Taustprotsessi üksikasjalik logi</string>
     <string name="android_version">Androidi versioon</string>
-    <string name="app_name">Spacewar</string>
+    <string name="app_name">Spacewar Tuner</string>
     <string name="app_name_settings">Rakenduse nimi</string>
     <string name="app_priority">Rakenduse prioriteet</string>
     <string name="app_priority_control">Rakenduse prioriteedi juhtimine</string>
@@ -81,7 +81,7 @@
     <string name="dialog_reboot_required_title">Vajalik taaskäivitus</string>
     <string name="dialog_restore_confirm">Taasta</string>
     <string name="dialog_restore_fail_title">Taastamine ebaõnnestus</string>
-    <string name="dialog_start_hw_test_content">Spacewar viib läbi aku sõlmede pingelanguse testi. Diagnostika on ohutu ja kestab mõne sekundi.</string>
+    <string name="dialog_start_hw_test_content">Spacewar Tuner viib läbi aku sõlmede pingelanguse testi. Diagnostika on ohutu ja kestab mõne sekundi.</string>
     <string name="dialog_start_hw_test_title">Alustada riistvara testi?</string>
     <string name="dialog_switch_node_content">Kas sundida möödaviiklaadimise sihtmärk ümber sõlmele [%1$s]?</string>
     <string name="dialog_switch_node_title">Vaheta juhtsõlme?</string>
@@ -127,13 +127,13 @@
     <string name="filter_system_hide">Peida</string>
     <string name="game_preload">Mängu eellaadimine</string>
     <string name="game_preload_desc">Mängu käivitamisel eellaadi käitusajateegid</string>
-    <string name="gamespace_boot_link">Ühendamine Spacewar taustateenusega</string>
+    <string name="gamespace_boot_link">Ühendamine Spacewar Tuner taustateenusega</string>
     <string name="gamespace_boot_ready">Valmis</string>
     <string name="gamespace_boot_scan">Mänguteegi skannimine</string>
     <string name="gamespace_boot_tune">Jõudlusprofiili rakendamine</string>
-    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar</string>
-    <string name="gamespace_enable">Kuva Spacewar Space käivitajas</string>
-    <string name="gamespace_enable_desc">Lisa Spacewar Space otsetee oma käivitajasse</string>
+    <string name="gamespace_desc">A landscape, gamepad-first shell for Spacewar Tuner</string>
+    <string name="gamespace_enable">Kuva Spacewar Tuner Space käivitajas</string>
+    <string name="gamespace_enable_desc">Lisa Spacewar Tuner Space otsetee oma käivitajasse</string>
     <string name="gamespace_enter">Sisene Mänguruumi</string>
     <string name="gamespace_enter_desc">Lülitu kohe keskkonda</string>
     <string name="gamespace_hint">D-Pad Navigate · A Select · B Back</string>
@@ -301,7 +301,7 @@
     <string name="str_author">Autor</string>
     <string name="str_auto_mode">Automaatrežiim</string>
     <string name="str_available_nodes">Saadaval olevad sihtsõlmed (%1$d)</string>
-    <string name="str_spacewar_is_now_ready_to_go">Spacewar on nüüd valmis!</string>
+    <string name="str_spacewar_is_now_ready_to_go">Spacewar Tuner on nüüd valmis!</string>
     <string name="str_backup_configuration">Varunda konfiguratsioon</string>
     <string name="str_backup_content_detected_select">Tuvastati varukoopia sisu. Palun vali, mida taastada:</string>
     <string name="str_backup_restore">Varundamine ja taastamine</string>
@@ -364,7 +364,7 @@
     <string name="str_preview">Eelvaade</string>
     <string name="str_restore_configuration">Taasta konfiguratsioon</string>
     <string name="str_rianixia">Rianixia</string>
-    <string name="str_root_access_denied">Root õigused keelati; Spacewar vajab töötamiseks Root õigusi</string>
+    <string name="str_root_access_denied">Root õigused keelati; Spacewar Tuner vajab töötamiseks Root õigusi</string>
     <string name="str_root_access_granted">Root õigused saadud; kõik on valmis!</string>
     <string name="str_run_diagnostics_above_or_check">Käivita ülaltoodud diagnostika või kontrolli, kas kernel sisaldab möödaviiklaadimise sõlme</string>
     <string name="str_safely_test">Ohutu seadme ühilduvuse test</string>
@@ -390,7 +390,7 @@
     <string name="str_welcome_to">Tere tulemast</string>
     <string name="str_you_re_all_set">Seadistamine lõpetatud</string>
     <string name="support_us">Toeta meid</string>
-    <string name="support_us_desc">Aita arendust, et Spacewar pidevalt täiustuks</string>
+    <string name="support_us_desc">Aita arendust, et Spacewar Tuner pidevalt täiustuks</string>
     <string name="tap_haptic_feedback">Haptiline tagasiside</string>
     <string name="theme">Teema</string>
     <string name="theme_desc">Kohandatud teema ja aktsentvärv</string>
@@ -425,7 +425,7 @@
     <string name="disable_tweak_desc">Peata profiiliseaded, CPU regulaator ja I/O ajastaja muudatused</string>
     <string name="gov_settings">Regulaatori seaded</string>
     <string name="gov_settingsdesc">Seadista regulaator ja plaanurid</string>
-    <string name="gov_settingsdesc2">Seadista iga Spacewar profiili jaoks rakendatavad CPU ja GPU regulaatorid ning I/O ajastajad.</string>
+    <string name="gov_settingsdesc2">Seadista iga Spacewar Tuner profiili jaoks rakendatavad CPU ja GPU regulaatorid ning I/O ajastajad.</string>
     <string name="presets">Eelseadistused</string>
     <string name="str_bypass_need_setup">Möödaviiklaadimise rada pole veel seadistatud. Palun viige esmalt seadistamine lõpule ühilduvuskontrolli kaudu.</string>
     <string name="reboot_required_content">Selle valiku rakendamiseks on vaja taaskäivitust. Kas jätkata?</string>
@@ -446,7 +446,7 @@
     <string name="personalization_title">Isikupärastamine</string>
     <string name="personalization_desc">Aktsentvärv, bännerpilt ja liideseefektid</string>
     <string name="show_notifications">Kuva praeguse profiili märguanded</string>
-    <string name="dialog_exit_confirm_title">Kas sulgeda Spacewar?</string>
+    <string name="dialog_exit_confirm_title">Kas sulgeda Spacewar Tuner?</string>
     <string name="dialog_exit_confirm_content">Kas olete kindel, et soovite rakendusest väljuda?</string>
     <string name="dialog_exit_confirm_button">Välju</string>
     <string name="spec_material_you">Materjal Sina</string>
@@ -535,7 +535,7 @@
     <string name="str_libraries_hint">Kõik selle rakenduse kasutatavad kolmandate osapoolte raamatukogud</string>
     <string name="str_libraries_used">Avatud lähtekoodiga raamatukogud</string>
     <string name="str_licenses">Litsentsid</string>
-    <string name="str_project_license_desc">Spacewar on tasuta ja avatud lähtekoodiga tarkvara, mis on välja antud Apache License 2.0 all.</string>
+    <string name="str_project_license_desc">Spacewar Tuner on tasuta ja avatud lähtekoodiga tarkvara, mis on välja antud Apache License 2.0 all.</string>
     <string name="str_update_channel">Värskenda kanalit</string>
     <string name="str_view_full_license">Vaadake täielikku litsentsi</string>
     <string name="str_view_on_github">Vaadake GitHubis</string>
@@ -611,11 +611,11 @@
     <string name="fps_telemetry_metric_status_incomplete">Poolik (taastatud)</string>
     <string name="gamespace_active_profiles">Aktiivsed profiilid</string>
     <string name="gamespace_all_apps">Kõik rakendused</string>
-    <string name="gamespace_boost_desc">Käivita otse Spacewar regulaatori, thermalcore ja FPSGO ajastusega</string>
-    <string name="gamespace_boost_title">Spacewar mänguvõimendus</string>
-    <string name="gamespace_engine_store">Spacewar Engine</string>
-    <string name="launch_spacewar_space">Käivita Spacewar Space</string>
-    <string name="launch_spacewar_space_desc">Käivita Spacewar Space, et kasutada konsoolilaadset mängukeskust, kiirprofiile ja puldikeskset juhtimist.</string>
+    <string name="gamespace_boost_desc">Käivita otse Spacewar Tuner regulaatori, thermalcore ja FPSGO ajastusega</string>
+    <string name="gamespace_boost_title">Spacewar Tuner mänguvõimendus</string>
+    <string name="gamespace_engine_store">Spacewar Tuner Engine</string>
+    <string name="launch_spacewar_space">Käivita Spacewar Tuner Space</string>
+    <string name="launch_spacewar_space_desc">Käivita Spacewar Tuner Space, et kasutada konsoolilaadset mängukeskust, kiirprofiile ja puldikeskset juhtimist.</string>
     <string name="gamespace_hint_select">Vali</string>
     <string name="gamespace_hint_play">Mängi</string>
     <string name="gamespace_hint_open">Ava</string>
@@ -636,11 +636,11 @@
     <string name="gamespace_untuned">Keelatud</string>
     <string name="gamespace_exit_title">Kas lahkuda Game Space\'ist?</string>
     <string name="gamespace_exit_desc">Sulge Game Space ja naase Spacewari või sulge ka Spacewar.</string>
-    <string name="zx_gamespace_name">Spacewar Space</string>
+    <string name="zx_gamespace_name">Spacewar Tuner Space</string>
     <string name="gamespace_exit_shell">Välju Game Space\'ist</string>
     <string name="gamespace_exit_shell_subtitle">Naase tavalisse rakendusevaatesse</string>
-    <string name="gamespace_exit_app">Sulge Spacewar</string>
-    <string name="gamespace_exit_app_subtitle">Sulge Spacewar täielikult</string>
+    <string name="gamespace_exit_app">Sulge Spacewar Tuner</string>
+    <string name="gamespace_exit_app_subtitle">Sulge Spacewar Tuner täielikult</string>
     <string name="gamespace_info_module">Mooduli olek</string>
     <string name="gamespace_info_pid">Teenuse PID</string>
     <string name="gamespace_info_battery">Aku</string>
@@ -759,7 +759,7 @@
     <string name="bgm_playlist_desc">Halda lugusid, lisa helifaile (OGG, MP3, FLAC) või vaheta aktiivset muusikat</string>
     <string name="bgm_add_track">Lisa muusikat</string>
     <string name="bgm_reset_playlist">Lähtesta vaikeseaded</string>
-    <string name="bgm_default_track_name">Spacewar teema</string>
+    <string name="bgm_default_track_name">Spacewar Tuner teema</string>
     <string name="bgm_delete_track">Eemalda lugu</string>
     <string name="bgm_playing">Mängib</string>
     <string name="bgm_stopped">Peatatud</string>
@@ -856,7 +856,7 @@
     <string name="thermalcore_learn_more">Lisateave</string>
     <string name="thermalcore_vendor_handoff_title">Temperatuurikontrolli üleandmine</string>
     <string name="thermalcore_vendor_handoff_info">ThermalCore lubamine peatab turvaliselt konfliktsed tootja temperatuuriteenused ja lülitab temperatuuritsoonide poliitika režiimile user_space, hoides samal ajal thermal_zone andurid loetavana. Keelamisel taastatakse tuuma poliitikad ja käivitatakse tootja temperatuuriteenused uuesti; kui tootja termoomadused peatati, on soovitatav seade taaskäivitada.</string>
-    <string name="uninstall_desc">Eemalda Spacewar moodul ja selle failid sellest seadmest</string>
+    <string name="uninstall_desc">Eemalda Spacewar Tuner moodul ja selle failid sellest seadmest</string>
     <string name="pers_corner_rounded">Ümardatud</string>
     <string name="pers_corner_smooth">Sujuv</string>
     <string name="pers_corner_soft">Pehme</string>
@@ -902,7 +902,7 @@
     <string name="gamespace_settings_haptic_desc">Haptiline tagasiside puudutustel ja lülititel</string>
     <string name="gamespace_settings_toast_desc">Kuva profiili ja oleku vahetamisel lühikesi hüpikteateid</string>
     <string name="gamespace_settings_verbose_log_desc">Kirjuta laiendatud silumisdiagnostika asukohta /data/adb/.config/Spacewar</string>
-    <string name="gamespace_settings_show_icon_desc">Kuva avaekraanil Spacewar käivitaja ikooni</string>
+    <string name="gamespace_settings_show_icon_desc">Kuva avaekraanil Spacewar Tuner käivitaja ikooni</string>
     <string name="gamespace_restart_failed">Taaskäivitamine ebaõnnestus</string>
     <string name="gamespace_saving">Salvestamine…</string>
     <string name="gamespace_saved">Salvestatud</string>
@@ -1062,7 +1062,7 @@
     <string name="gamespace_app_configuration">Rakenduse seadistus</string>
     <string name="gamespace_app_configuration_desc">Rakendusepõhised jõudluse, kuva ja renderdamise eriseaded</string>
     <string name="gamespace_reset_overrides">Lähtesta eriseaded</string>
-    <string name="gamespace_spacewar_service">Spacewar teenus</string>
+    <string name="gamespace_spacewar_service">Spacewar Tuner teenus</string>
     <string name="gamespace_active_profile_hooks">Aktiivsed profiilihaagid</string>
     <string name="cd_crosshair_dot">Keskpunkti kiht</string>
     <string name="cd_crosshair_cross">Ristjoonte kiht</string>
@@ -1365,7 +1365,7 @@
     <string name="sidepanel_toast_no_active_game">Aktiivset mängu pole</string>
     <string name="sidepanel_toast_cannot_float_current_game">Praegust mängu ei saa avada hõljuvas aknas</string>
     <string name="sidepanel_toast_recording_saved">Salvestis salvestatud</string>
-    <string name="sidepanel_toast_daemon_not_running">Spacewar teenus ei tööta</string>
+    <string name="sidepanel_toast_daemon_not_running">Spacewar Tuner teenus ei tööta</string>
     <string name="sidepanel_toast_screenrec_requires_root">Ekraanisalvestus nõuab root-õigusi</string>
     <string name="sidepanel_toast_recording_started">Salvestamine algas</string>
     <string name="sidepanel_toast_touchrec_requires_root">Puutesalvestus nõuab root-juurdepääsu</string>

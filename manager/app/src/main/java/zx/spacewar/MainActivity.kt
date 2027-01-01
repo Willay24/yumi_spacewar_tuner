@@ -927,6 +927,11 @@ fun MainScreen(fromTileType: String? = null) {
                             FasScreen(navController)
                         }
                     }
+                    composable("batterymonitor") {
+                        zx.spacewar.ui.component.ScreenWrapper(navController = navController, animatedVisibilityScope = this) {
+                            zx.spacewar.ui.subscreens.BatteryMonitorScreen(navController)
+                        }
+                    }
                     composable("bypasschg") {
                         zx.spacewar.ui.component.ScreenWrapper(navController = navController, animatedVisibilityScope = this) {
                             BypassChargeScreen(navController)

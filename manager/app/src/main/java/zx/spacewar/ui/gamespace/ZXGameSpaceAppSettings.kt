@@ -2205,7 +2205,7 @@ internal fun ZXGameSpaceWallpaperOverlay(
                                                         }
                                                     }
 
-                                                    val isAmoled = prefs.getInt("color_mode", ColorMode.SYSTEM.value) == ColorMode.DARKAMOLED.value
+                                                    val isAmoled = prefs.getInt("color_mode", ColorMode.DARKAMOLED.value) == ColorMode.DARKAMOLED.value
                                                     val previewBaseDim = if (isAmoled) Color.Black else scheme.surfaceContainerLowest
                                                     val effectiveDim = if (isHome) wallpaperDim else if (wallpaperDim >= 0) wallpaperDim else systemDim
                                                     val previewDimScale = (effectiveDim / 75f).coerceIn(0.15f, 1.45f)

@@ -189,7 +189,7 @@ object ThemeController {
     fun getAppSettings(context: Context): AppSettings {
         val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
         val colorMode = ColorMode.fromValue(
-            prefs.getInt("color_mode", ColorMode.SYSTEM.value)
+            prefs.getInt("color_mode", ColorMode.DARKAMOLED.value)
         )
         val keyColor = prefs.getInt("key_color", 0) 
         

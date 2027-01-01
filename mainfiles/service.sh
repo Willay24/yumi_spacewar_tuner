@@ -58,5 +58,9 @@ STATE=$(getprop sys.spacewar.state)
 # Exec Binder Companion Daemon
 "$BIN_MON"
 
+# Spacewar Tuner: restore touch and OEM unlock settings
+sh /data/adb/modules/Spacewar/scripts/touch.sh boot
+sh /data/adb/modules/Spacewar/scripts/oem_fix.sh boot
+
 # Run Spacewar service
 sleep 1 && exec "$BIN_SVC" --run

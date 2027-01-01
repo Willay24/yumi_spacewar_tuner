@@ -19,6 +19,8 @@ use std::fs;
 use std::process::Command;
 
 pub fn initialize() {
+    super::common::save_stock_cpusets();
+
     // Initial kernel panics & sync
     for param in &["panic", "panic_on_warn", "panic_on_oops", "softlockup_panic"] {
         write_lock("0", &format!("/proc/sys/kernel/{}", param));

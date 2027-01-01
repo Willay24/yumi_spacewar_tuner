@@ -291,7 +291,7 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
      * through the same writes Settings uses, so every observer (home state,
      * sidepanel, gamespace) converges via AutoModeBus / the modes file.
      */
-    fun toggleAutoMode() {
+    fun toggleAutoMode() =
         viewModelScope.launch(Dispatchers.IO) {
             val nextAuto = !ConfigUtils.load().autoMode
             val state = if (nextAuto) "1" else "0"
@@ -302,7 +302,6 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
             }
             _uiState.update { it.copy(autoMode = state) }
         }
-    }
 
 }
 
