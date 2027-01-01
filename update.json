@@ -1,6 +1,6 @@
 {
-  "version": "5.6.0",
-  "versionCode": 0,
-  "zipUrl": "https://github.com/Willay24/yumi_spacewar_tuner/releases",
+  "version": "5.6.1 (3645-039a1288-MoonShot)",
+  "versionCode": 3645,
+  "zipUrl": "https://raw.githubusercontent.com/Willay24/yumi_spacewar_tuner/ota/Spacewar-Tuner-5.6.1-3645-039a1288-MoonShot.zip",
   "changelog": "https://raw.githubusercontent.com/Willay24/yumi_spacewar_tuner/spacewar/changelog.md"
 }
