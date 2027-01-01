@@ -89,8 +89,11 @@ pub fn init_cpu_governor() {
         .trim()
         .to_string();
         
-    let performance_gov = "performance";
-    let powersave_gov = "powersave";
+    // Spacewar: every profile starts on schedutil, the kernel has no powersave governor
+    let performance_gov = "schedutil";
+    let powersave_gov = "schedutil";
+    let available = fs::read_to_string(format!("{}/scaling_available_governors", cpu_path))
+        .unwrap_or_default();
 
     let current_cfg = archconfig::load();
     log_info("cpu", &format!("default governor detected gov={}", default_gov));
@@ -126,10 +129,18 @@ pub fn init_cpu_governor() {
 
     let _ = archconfig::update(|c| {
         c.default_cpu_gov = detected_default_gov;
-        if c.custom_powersave_cpu_gov.is_empty() {
+        // Also replace a saved governor that this kernel does not offer
+        if c.custom_powersave_cpu_gov.is_empty()
+            || (!available.is_empty()
+                && !available.split_whitespace().any(|g| g == c.custom_powersave_cpu_gov))
+        {
             c.custom_powersave_cpu_gov = powersave_gov.to_string();
         }
-        if c.custom_performance_cpu_gov.is_empty() {
+        // Also replace a saved governor that this kernel does not offer
+        if c.custom_performance_cpu_gov.is_empty()
+            || (!available.is_empty()
+                && !available.split_whitespace().any(|g| g == c.custom_performance_cpu_gov))
+        {
             c.custom_performance_cpu_gov = performance_gov.to_string();
         }
     });
