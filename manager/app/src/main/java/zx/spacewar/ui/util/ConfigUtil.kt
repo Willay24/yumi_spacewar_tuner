@@ -76,7 +76,7 @@ data class SpacewarConfig(
     @SerialName("app_priority") val appPriority: Boolean = true,
     val dnd: Boolean = false,
     val fstrim: Boolean = false,
-    val thermalcore: Boolean = true,
+    val thermalcore: Boolean = false,
 
     // Preferences
     val schedtunes: Boolean = false,

@@ -1,0 +1,33 @@
+# Read-only check: nothing is committed, pushed or opened.
+# A red run means upstream has new commits; merge them on your own machine with
+#   bash .github/upstream/sync.sh
+name: Upstream check
+
+on:
+  schedule:
+    - cron: "0 3 * * 1" # Mondays 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Look for new upstream commits
+        env:
+          REPORT: ${{ runner.temp }}/report.md
+        run: |
+          rc=0
+          bash .github/upstream/sync.sh || rc=$?
+          if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
+          if [ ! -f "$REPORT" ]; then echo "Up to date with upstream" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::Upstream has new commits. Run .github/upstream/sync.sh locally (see the run summary)."
+          exit 1

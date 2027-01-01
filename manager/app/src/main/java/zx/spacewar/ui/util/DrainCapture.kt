@@ -2,7 +2,7 @@ package zx.spacewar.ui.util
 
 import android.content.Context
 import android.os.SystemClock
-import com.topjohnwu.superuser.Shell
+import zx.spacewar.ipc.SpacewarIpcClient
 import java.io.File
 import java.util.Date
 
@@ -21,8 +21,7 @@ object DrainCapture {
     private var startLevel = 0
 
     private fun wakeups(): Map<String, Long> =
-        Shell.cmd("for d in /sys/class/wakeup/*; do echo \"\$(cat \$d/name)|\$(cat \$d/total_time_ms)\"; done")
-            .exec().out
+        SpacewarIpcClient.spacewarExec("wakeups").second.lines()
             .mapNotNull { line ->
                 line.substringAfterLast('|').toLongOrNull()?.let { line.substringBeforeLast('|') to it }
             }

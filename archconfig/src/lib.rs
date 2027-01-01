@@ -128,8 +128,8 @@ impl Default for SpacewarConfig {
             // CPU Governors
             default_cpu_gov: String::new(),
             custom_default_cpu_gov: String::new(),
-            custom_powersave_cpu_gov: String::new(),
-            custom_performance_cpu_gov: String::new(),
+            custom_powersave_cpu_gov: "schedutil".to_string(),
+            custom_performance_cpu_gov: "schedutil".to_string(),
 
             // I/O Schedulers
             default_io: String::new(),
@@ -156,7 +156,7 @@ impl Default for SpacewarConfig {
             app_priority: true,
             dnd: false,
             fstrim: false,
-            thermalcore: true,
+            thermalcore: false,
 
             // Preferences
             schedtunes: false,

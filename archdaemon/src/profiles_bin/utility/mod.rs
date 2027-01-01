@@ -23,6 +23,7 @@ use std::thread;
 use std::time::Duration;
 
 pub fn setsgov(gov: &str) {
+    let gov = crate::profiles_bin::utils::governor::allowed_gov(gov);
     match glob("/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor") {
         Ok(paths) => {
             let mut applied = false;

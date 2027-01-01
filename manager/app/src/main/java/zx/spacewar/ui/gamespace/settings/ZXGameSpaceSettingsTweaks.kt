@@ -2014,6 +2014,8 @@ private fun PreferencedTweaksSubPane(
     val socVendor = remember { getChipsetVendor(context) }
     val isMediaTek = socVendor == "mediatek"
     val isSnapdragon = socVendor == "qualcomm"
+    val hasWalt by produceState(false) { value = withContext(Dispatchers.IO) { zx.spacewar.ui.util.WaltSupport.available() } }
+    val waltUsable = isSnapdragon && hasWalt
 
     var isFullModeEnabled by remember { mutableStateOf(false) }
     var schedTunes by remember { mutableStateOf(false) }
@@ -2077,9 +2079,9 @@ private fun PreferencedTweaksSubPane(
         SettingsSwitchCard(
             icon = Icons.Rounded.Timeline,
             title = stringResource(R.string.walt_tunes),
-            summary = if (isSnapdragon) stringResource(R.string.walt_tunes_desc) else stringResource(R.string.str_unavailable_snapdragon),
-            checked = waltTunes,
-            enabled = isSnapdragon,
+            summary = stringResource(if (waltUsable) R.string.walt_tunes_desc else R.string.str_unavailable_walt),
+            checked = waltUsable && waltTunes,
+            enabled = waltUsable,
             onCheckedChange = { isChecked ->
                 waltTunes = isChecked
                 ConfigUtils.setBool("walttunes", isChecked)

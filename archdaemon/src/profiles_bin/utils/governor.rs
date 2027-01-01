@@ -21,7 +21,16 @@ use crate::profiles_bin::utils::sysfs::{chmod, write_lock};
 use std::fs;
 use std::path::Path;
 
+/// Spacewar runs schedutil only: saved or requested performance/powersave map to it.
+pub fn allowed_gov(gov: &str) -> &str {
+    match gov {
+        "performance" | "powersave" => "schedutil",
+        other => other,
+    }
+}
+
 pub fn setgov(gov: &str) {
+    let gov = allowed_gov(gov);
     if let Ok(paths) = glob::glob("/sys/devices/system/cpu/cpu*/cpufreq/scaling_governor") {
         for path in paths.flatten() {
             let p_str = path.to_str().unwrap();
@@ -131,6 +140,7 @@ pub fn init_cpu_governor() {
         c.default_cpu_gov = detected_default_gov;
         // Also replace a saved governor that this kernel does not offer
         if c.custom_powersave_cpu_gov.is_empty()
+            || allowed_gov(&c.custom_powersave_cpu_gov) != c.custom_powersave_cpu_gov
             || (!available.is_empty()
                 && !available.split_whitespace().any(|g| g == c.custom_powersave_cpu_gov))
         {
@@ -138,6 +148,7 @@ pub fn init_cpu_governor() {
         }
         // Also replace a saved governor that this kernel does not offer
         if c.custom_performance_cpu_gov.is_empty()
+            || allowed_gov(&c.custom_performance_cpu_gov) != c.custom_performance_cpu_gov
             || (!available.is_empty()
                 && !available.split_whitespace().any(|g| g == c.custom_performance_cpu_gov))
         {

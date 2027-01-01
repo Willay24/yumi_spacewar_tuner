@@ -1,6 +1,6 @@
 package zx.spacewar.ui.util
 
-import com.topjohnwu.superuser.Shell
+import zx.spacewar.ipc.SpacewarIpcClient
 
 /**
  * Read-only view of Spacewar's qti_battery_charger nodes. Every read is a round trip
@@ -28,11 +28,11 @@ object BatteryNodes {
 
     fun spacewar() = read(spacewarNodes)
 
-    fun setSlowCharge(on: Boolean) = write("$QC/slowcharge_en", on)
-    fun setPowerShare(on: Boolean) = write("$QC/wireless_boost_en", on)
+    fun setSlowCharge(on: Boolean) = write("slowcharge", on)
+    fun setPowerShare(on: Boolean) = write("powershare", on)
 
-    private fun write(path: String, on: Boolean) {
-        Shell.cmd("echo ${if (on) 1 else 0} > $path").exec()
+    private fun write(op: String, on: Boolean) {
+        SpacewarIpcClient.spacewarExec(op, if (on) "1" else "0")
     }
 
     private val healthNodes = mapOf(
@@ -43,12 +43,8 @@ object BatteryNodes {
     fun live() = read(liveNodes)
     fun health() = read(healthNodes)
 
-    private fun read(nodes: Map<String, String>): Map<String, String> {
-        val script = nodes.entries.joinToString("; ") { (key, path) ->
-            "[ -r $path ] && echo \"$key=$(cat $path 2>/dev/null)\""
-        }
-        return Shell.cmd(script).exec().out
-            .associate { it.substringBefore('=') to it.substringAfter('=').trim() }
-            .filterValues { it.isNotEmpty() }
-    }
+    private fun read(nodes: Map<String, String>): Map<String, String> =
+        nodes.mapNotNull { (key, path) ->
+            SpacewarIpcClient.readSysfsFile(path)?.trim()?.takeIf { it.isNotEmpty() }?.let { key to it }
+        }.toMap()
 }

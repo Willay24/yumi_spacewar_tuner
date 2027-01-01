@@ -210,6 +210,8 @@ fun PreferenceTweakScreen(navController: NavController) {
 
                                 val isMediaTek   = socType == "mediatek"
                                 val isSnapdragon = socType == "qualcomm"
+                                val hasWalt by produceState(false) { value = withContext(Dispatchers.IO) { zx.spacewar.ui.util.WaltSupport.available() } }
+                                val waltUsable = isSnapdragon && hasWalt
 
                                 ExpressiveList(
                         content = buildList {
@@ -235,14 +237,14 @@ fun PreferenceTweakScreen(navController: NavController) {
                                 }
                             }
                             add {
-                                Box(modifier = Modifier.alpha(if (isSnapdragon) 1f else 0.4f)) {
+                                Box(modifier = Modifier.alpha(if (waltUsable) 1f else 0.4f)) {
                                     JumpRow(activeId = jumpPulse, entryId = "prefs.walt_tunes") {
                                         ExpressiveSwitchItem(
                                                                                 icon = Icons.Rounded.Timeline,
                                                                                 title = stringResource(R.string.walt_tunes),
-                                                                                summary = if (isSnapdragon) stringResource(R.string.walt_tunes_desc) else stringResource(R.string.str_unavailable_snapdragon),
-                                                                                checked = waltTunes!!,
-                                                                                enabled = isSnapdragon,
+                                                                                summary = stringResource(if (waltUsable) R.string.walt_tunes_desc else R.string.str_unavailable_walt),
+                                                                                checked = waltUsable && waltTunes!!,
+                                                                                enabled = waltUsable,
                                                                                 onCheckedChange = { isChecked ->
                                                                                     waltTunes = isChecked
                                                                                     ConfigUtils.setBool("walttunes", isChecked)

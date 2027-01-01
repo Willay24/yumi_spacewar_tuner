@@ -356,16 +356,20 @@ class TweakViewModel : ViewModel() {
             ?.takeIf { it.isNotEmpty() }
             ?: RootUtils.readRootFile("/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors")
                 ?.let { parseNodeTokens(it) } ?: emptyList()
-        if (govs.isNotEmpty()) {
+        // Spacewar: schedutil only, so performance and powersave are not offered
+        val offered = govs.filterNot { it == "performance" || it == "powersave" }
+        if (offered.isNotEmpty()) {
             val cfg = ConfigUtils.load()
+            val fallback = offered.indexOf("schedutil").coerceAtLeast(0)
             val currentDefault = cfg.customDefaultCpuGov.ifEmpty { cfg.defaultCpuGov }
             val currentPowersave = cfg.customPowersaveCpuGov
             val currentPerformance = cfg.customPerformanceCpuGov
 
-            availableGovernors = govs
-            defaultGovIndex = govs.indexOf(currentDefault).coerceAtLeast(0)
-            powersaveGovIndex = govs.indexOf(currentPowersave).coerceAtLeast(0)
-            performanceGovIndex = govs.indexOf(currentPerformance).coerceAtLeast(0)
+            fun pick(gov: String) = offered.indexOf(gov).takeIf { it >= 0 } ?: fallback
+            availableGovernors = offered
+            defaultGovIndex = pick(currentDefault)
+            powersaveGovIndex = pick(currentPowersave)
+            performanceGovIndex = pick(currentPerformance)
         } else {
             availableGovernors = emptyList()
         }
@@ -398,10 +402,17 @@ class TweakViewModel : ViewModel() {
             val currentPerf = cfg.customPerformanceIo
             val currentEco = cfg.customPowersaveIo
 
+            // Nothing saved yet: show the scheduler the kernel is using, not the first in the list
+            val active = listOf("sda", "mmcblk0").firstNotNullOfOrNull {
+                RootUtils.readRootFile("/sys/block/$it/queue/scheduler")
+                    ?.substringAfter('[', "")?.substringBefore(']')?.takeIf { s -> s.isNotEmpty() }
+            }
+            val fallback = schedulers.indexOf(active).coerceAtLeast(0)
+            fun pick(io: String) = schedulers.indexOf(io).takeIf { it >= 0 } ?: fallback
             availableIOSchedulers = schedulers
-            balancedIOIndex = schedulers.indexOf(currentBal).coerceAtLeast(0)
-            performanceIOIndex = schedulers.indexOf(currentPerf).coerceAtLeast(0)
-            powersaveIOIndex = schedulers.indexOf(currentEco).coerceAtLeast(0)
+            balancedIOIndex = pick(currentBal)
+            performanceIOIndex = pick(currentPerf)
+            powersaveIOIndex = pick(currentEco)
         } else {
             availableIOSchedulers = emptyList()
         }
