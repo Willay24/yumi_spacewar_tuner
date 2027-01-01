@@ -87,7 +87,7 @@ private fun probeNtDrivers(zoneFound: Boolean): NtDriverStatus {
         },
         virtualNtc = when {
             shellMilliC == null || !zoneFound -> NtDriverState.NotDetected
-            // The driver reads 0 until userspace writes a temperature to it.
+            // Registered, but reads 0 until userspace writes a temperature.
             shellMilliC > 0 -> NtDriverState.Connected
             else -> NtDriverState.Waiting
         }
@@ -126,7 +126,8 @@ internal fun NtDriverStatusRow() {
 private fun NtDriverTile(name: String, state: NtDriverState, modifier: Modifier) {
     val colorScheme = MaterialTheme.colorScheme
     val dark = colorScheme.surface.luminance() < 0.5f
-    val connected = state == NtDriverState.Connected
+    // Waiting means the driver is up but nothing has written a temperature yet.
+    val connected = state == NtDriverState.Connected || state == NtDriverState.Waiting
 
     val panel = when {
         connected -> if (dark) Color(0xFF4A2E12) else Color(0xFFFFDDB8)

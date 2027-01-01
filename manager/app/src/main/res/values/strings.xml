@@ -695,7 +695,7 @@
     <string name="thermalcore_service_merged_desc">Adaptive profile-aware thermal controller</string>
     <string name="thermalcore_nt_checking">Checking…</string>
     <string name="thermalcore_nt_connected">Connected</string>
-    <string name="thermalcore_nt_waiting">No data yet</string>
+    <string name="thermalcore_nt_waiting">Connected · no data</string>
     <string name="thermalcore_nt_not_detected">Not detected</string>
     <string name="thermalcore_status_running">Running</string>
     <string name="thermalcore_status_stopped">Inactive · Vendor thermal control active</string>
