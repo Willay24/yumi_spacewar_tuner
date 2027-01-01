@@ -680,6 +680,11 @@ private fun LazyListScope.thermalMasterToggleItem(
             SkeletonSettingsList(rowCount = 1)
         }
     }
+
+    // Nothing kernel thermal driver status
+    item {
+        NtDriverStatusRow()
+    }
 }
 
 private fun LazyListScope.thermalDetailsPaneItems(
