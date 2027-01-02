@@ -1,14 +1,24 @@
 ## Spacewar 5.6.1
 ### • Changelog
-- **Zero-`libsu` Manager (100% AIDL / Binder)**: Removed `libsu` completely — Spacewar Manager, Game Space, Sidepanel, and Floating Apps now communicate exclusively with `spacewar.daemon` & `spacewar.sysdaemon` over Binder IPC (no root grant required for the Manager app), with reactive `IPC Bridge` & daemon banner status UI across all 84 locales and AIDL-backed `fullMode` detection.
-- **Auto-Add Games**: Newly installed games are now automatically detected and added to the Spacewar gamelist by `archdaemon` via `/data/system/packages.list` `inotify` watching.
-- **Smart Sidepanel RAM Cleaner**: Replaced the legacy cleaner with a native 3-stage cleaner in `archdaemon` (direct Binder force-stop of invisible non-protected tasks with a smart whitelist, `am kill-all`, and `/proc/sys/vm/compact_memory` without stutter-inducing `drop_caches`), plus Sidepanel debounce and more accurate freed-RAM measurement.
-- **Auto DND & Sidepanel DND Fixes**: Automatically restores in-game Sidepanel DND toggles on game exit when pre-game DND was off, disables DND when switching directly to a game with DND off, and uses zero-fork Binder shell commands for DND toggles.
-- **Exynos / Tensor / Unisoc & Xclipse Fixes**: Replaced recursive `**` sysfs globs with fixed-depth lookups to fix `--profiles-run` hanging at 100% CPU on non-Mali Exynos (e.g., Exynos 2200 / Xclipse 920), Tensor, and Unisoc devices, and removed legacy `devfreq` `chmod` calls that broke Vulkan on Xclipse GPUs.
-- **MediaTek Performance Tuning**: Added MediaTek GPUFreqV2, Cobra, FPSGO, and GED tuning for stronger performance with clean Balanced/ECO restoration.
-- **Android 17 & Legacy Kernel Fixes**: Added DEX `041` / ZIP DEFLATE / ART VDEX support for Android 17 (API 37), and preferred `/dev/binder` over `binderfs` in `rsbinder` to fix ServiceManager registration on kernel 4.14 devices.
-- **Sidepanel & Telemetry Fixes**: Protected Sidepanel against OOM kills with automatic respawn, fixed edit mode clipping and floating app sidebar persistence, improved FPS source fallback when binder/uprobe goes silent, filtered refresh rate modes by active resolution, and fixed false `"incomplete"` FPS record toasts.
-- **ThermalCore Reliability**: Guarded against bogus SoC thermal zones and CPU isolation cdevs, released all cooling actuators cleanly on exit, and flushed config synchronously on toggle.
+- Switch to full AIDL / Binder IPC support across Manager, Game Space, Sidepanel, and Floating Apps — **Spacewar Manager no longer requires root access**
+- Re-added Profile and Standby Charge Quick Settings tiles
+- Added automatic applist sync to auto-add newly installed games and auto-remove uninstalled games
+- Added MediaTek GPUFreqV2, Cobra, FPSGO, and GED tuning
+- Added Android 17 (API 37) DEX 041 and ART VDEX support
+- Improved Sidepanel RAM Cleaner
+- Improved Sidepanel edge handle pull-out
+- Fixed an issue where Sidepanel got killed by LMK
+- Fixed an issue where Screen Recorder audio stuttered at startup or went out of sync with video
+- Fixed an issue where Sidepanel media play/pause failed to toggle playback on some devices
+- Fixed an issue where Floating Apps failed to open in release builds
+- Fixed an issue where in-game elapsed time showed stale or incorrect values
+- Fixed an issue where DND failed to restore on game exit or turn off when switching games
+- Fixed an issue where Exynos (Xclipse), Tensor, and Unisoc devices hung at 100% CPU or broke Vulkan on Xclipse GPUs
+- Fixed an issue where kernel 4.14 devices failed to register Binder IPC services
+- Fixed an issue where missing gamelists could stall daemon startup on boot
+- Fixed an issue where Sidepanel still showed Standby Charge when unsupported or unconfigured
+- Fixed an issue where ThermalCore misread bogus SoC thermal zones or left cooling active on exit
+- Experimental: Added a Lock Gesture feature in Sidepanel via the standalone Spacewar Gesture LSPosed companion module
 
 
 ## Spacewar 5.6.0

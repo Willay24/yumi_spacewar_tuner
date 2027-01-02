@@ -542,6 +542,9 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
             }
             "gs_rec_floating_indicator" -> panelState.screenRecFloatingIndicator =
                 prefs.getBoolean("gs_rec_floating_indicator", true)
+            zx.spacewar.ui.subscreens.PREF_EXP_GESTURE_LOCK_ENABLED -> {
+                refreshGestureLockFeatureEnabled()
+            }
             ZXSidePanelConfigStore.PREF_ACTIVE_WIDGETS,
             ZXSidePanelConfigStore.PREF_LIBRARY_WIDGETS -> {
                 serviceScope.launch(Dispatchers.Main) {
@@ -597,6 +600,7 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
 
         sideSetting = prefs.getString("gamespace_sidepanel_side", "left") ?: "left"
         barLengthPref = snapSidePanelLength(prefs.getInt("gamespace_sidepanel_length", 50))
+        refreshGestureLockFeatureEnabled()
         prefs.registerOnSharedPreferenceChangeListener(prefListener)
 
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
@@ -731,6 +735,7 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
                 val label = intent?.getStringExtra(EXTRA_APP_LABEL)
                 sideSetting = prefs.getString("gamespace_sidepanel_side", "left") ?: "left"
                 barLengthPref = snapSidePanelLength(prefs.getInt("gamespace_sidepanel_length", 50))
+                refreshGestureLockFeatureEnabled()
 
                 if (pkg != null) {
                     registerAppOpenedFromSpacewar(pkg)
@@ -855,6 +860,7 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
         monitorJob?.cancel()
         telemetryJob?.cancel()
         windowTransitionJob?.cancel()
+        gestureLockApplyJob?.cancel()
         if (panelState.isScreenRecording) {
             stopScreenRecording(showToast = false)
         }
@@ -1968,6 +1974,7 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
         isHandleVisible = false
         isPanelExpanded = false
         isWindowFullScreen = false
+        resetGestureLockIfActive()
         if (panelState.isScreenRecording) {
             stopScreenRecording(showToast = false)
         }
@@ -2157,6 +2164,7 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
 
     private fun expandPanel() {
         if (isPanelExpanded) return
+        refreshGestureLockFeatureEnabled()
         syncInitialAudioAndBrightness()
         panelState.blurSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             windowManager?.isCrossWindowBlurEnabled == true
@@ -2683,6 +2691,50 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
 
     private var volumeReceiver: BroadcastReceiver? = null
     private var brightnessObserver: ContentObserver? = null
+    private var gestureLockObserver: ContentObserver? = null
+    private var gestureLockApplyJob: Job? = null
+    private val gestureLockIpcLock = Any()
+
+    private fun refreshGestureLockFeatureEnabled() {
+        val enabled = zx.spacewar.ui.subscreens.isGestureHookInstalled(this) &&
+            prefs.getBoolean(zx.spacewar.ui.subscreens.PREF_EXP_GESTURE_LOCK_ENABLED, false)
+        val wasEnabled = panelState.isGestureLockFeatureEnabled
+        panelState.isGestureLockFeatureEnabled = enabled
+        if (!enabled && (wasEnabled || panelState.antiInterference.any { it.id == "gesture_lock" && it.active })) {
+            resetGestureLockIfActive()
+        }
+    }
+
+    private fun readSystemGestureLockOn(): Boolean {
+        val globalOn = runCatching {
+            Settings.Global.getInt(contentResolver, "zx_gaming_gesture_lock", 0) == 1
+        }.getOrDefault(false)
+        if (globalOn) return true
+        return runCatching {
+            Settings.Secure.getInt(contentResolver, "zx_gaming_gesture_lock", 0) == 1
+        }.getOrDefault(false)
+    }
+
+    private fun resetGestureLockIfActive() {
+        val isActiveUi = panelState.antiInterference.any { it.id == "gesture_lock" && it.active }
+        val wasSelf = gestureLockAppliedBySelf
+        desiredGestureLockState = false
+        gestureLockAppliedBySelf = false
+        if (isActiveUi) {
+            panelState.setAntiInterferenceActive("gesture_lock", false)
+        }
+        if (!isActiveUi && !wasSelf) return
+        lastSelfGestureLockWriteMs = android.os.SystemClock.uptimeMillis()
+        gestureLockApplyJob?.cancel()
+        gestureLockApplyJob = null
+        Thread {
+            synchronized(gestureLockIpcLock) {
+                if (!desiredGestureLockState) {
+                    SpacewarIpcClient.setGestureLock(false)
+                }
+            }
+        }.start()
+    }
 
     private fun registerHardwareSyncObservers() {
         if (volumeReceiver == null) {
@@ -2704,12 +2756,16 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
                             if (android.os.SystemClock.uptimeMillis() - lastSelfDndWriteMs < 1500L) return
                             panelState.syncSystemDndState(readSystemDndOn())
                         }
+                        Intent.ACTION_SCREEN_OFF -> {
+                            resetGestureLockIfActive()
+                        }
                     }
                 }
             }
             val filter = IntentFilter().apply {
                 addAction("android.media.VOLUME_CHANGED_ACTION")
                 addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
+                addAction(Intent.ACTION_SCREEN_OFF)
             }
             runCatching {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -2740,6 +2796,33 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
                 )
             }
         }
+
+        if (gestureLockObserver == null) {
+            gestureLockObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    super.onChange(selfChange)
+                    if (android.os.SystemClock.uptimeMillis() - lastSelfGestureLockWriteMs < 350L) return
+                    val actual = readSystemGestureLockOn()
+                    desiredGestureLockState = actual
+                    gestureLockAppliedBySelf = actual
+                    panelState.setAntiInterferenceActive("gesture_lock", actual)
+                }
+            }
+            runCatching {
+                contentResolver.registerContentObserver(
+                    Settings.Global.getUriFor("zx_gaming_gesture_lock"),
+                    false,
+                    gestureLockObserver!!
+                )
+            }
+            runCatching {
+                contentResolver.registerContentObserver(
+                    Settings.Secure.getUriFor("zx_gaming_gesture_lock"),
+                    false,
+                    gestureLockObserver!!
+                )
+            }
+        }
     }
 
     private fun unregisterHardwareSyncObservers() {
@@ -2750,6 +2833,10 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
         brightnessObserver?.let {
             runCatching { contentResolver.unregisterContentObserver(it) }
             brightnessObserver = null
+        }
+        gestureLockObserver?.let {
+            runCatching { contentResolver.unregisterContentObserver(it) }
+            gestureLockObserver = null
         }
     }
 
@@ -2923,34 +3010,64 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
             attachMediaSessionsListener()
         }
 
-        val controller = activeMediaController
-        if (controller != null) {
-            runCatching {
-                when (action) {
-                    "prev" -> controller.transportControls.skipToPrevious()
-                    "play_pause" -> {
-                        val playing = controller.playbackState?.state == PlaybackState.STATE_PLAYING
-                        if (playing) controller.transportControls.pause()
-                        else controller.transportControls.play()
-                    }
-                    "next" -> controller.transportControls.skipToNext()
-                }
-            }
-            return
-        }
-
         val keyCode = when (action) {
             "prev" -> KeyEvent.KEYCODE_MEDIA_PREVIOUS
             "play_pause" -> KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
             "next" -> KeyEvent.KEYCODE_MEDIA_NEXT
             else -> return
         }
-        val am = audioManager ?: return
-        runCatching {
+
+        fun dispatchViaControllerOrAudio(ctrl: MediaController?) {
             val now = android.os.SystemClock.uptimeMillis()
-            am.dispatchMediaKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0))
-            am.dispatchMediaKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0))
+            val down = KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0)
+            val up = KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0)
+            val handledByController = ctrl != null && runCatching {
+                ctrl.dispatchMediaButtonEvent(down) && ctrl.dispatchMediaButtonEvent(up)
+            }.getOrDefault(false)
+            if (!handledByController) {
+                val am = audioManager ?: return
+                runCatching {
+                    am.dispatchMediaKeyEvent(down)
+                    am.dispatchMediaKeyEvent(up)
+                }
+            }
         }
+
+        val controller = activeMediaController
+        if (controller != null) {
+            val beforeState = controller.playbackState?.state ?: PlaybackState.STATE_NONE
+            val wasPlaying = beforeState == PlaybackState.STATE_PLAYING ||
+                beforeState == PlaybackState.STATE_BUFFERING
+            val invoked = runCatching {
+                when (action) {
+                    "prev" -> controller.transportControls.skipToPrevious()
+                    "play_pause" -> {
+                        if (wasPlaying) controller.transportControls.pause()
+                        else controller.transportControls.play()
+                    }
+                    "next" -> controller.transportControls.skipToNext()
+                }
+                true
+            }.getOrDefault(false)
+
+            if (!invoked) {
+                dispatchViaControllerOrAudio(controller)
+            } else if (action == "play_pause") {
+                serviceScope.launch(Dispatchers.Main) {
+                    delay(220L)
+                    val curCtrl = activeMediaController ?: controller
+                    val afterState = curCtrl.playbackState?.state ?: PlaybackState.STATE_NONE
+                    val stillSame = (afterState == PlaybackState.STATE_PLAYING ||
+                        afterState == PlaybackState.STATE_BUFFERING) == wasPlaying
+                    if (stillSame) {
+                        dispatchViaControllerOrAudio(curCtrl)
+                    }
+                }
+            }
+            return
+        }
+
+        dispatchViaControllerOrAudio(null)
     }
 
     private fun handleMediaSeek(posMs: Long) {
@@ -3086,6 +3203,12 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
     private var lastSelfVolumeWriteMs: Long = 0L
     @Volatile
     private var lastSelfDndWriteMs: Long = 0L
+    @Volatile
+    private var lastSelfGestureLockWriteMs: Long = 0L
+    @Volatile
+    private var gestureLockAppliedBySelf: Boolean = false
+    @Volatile
+    private var desiredGestureLockState: Boolean = false
 
     private fun readSystemDndOn(): Boolean {
         return runCatching {
@@ -3157,6 +3280,10 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
             panelState.muted = curVol == 0
         }
         panelState.syncSystemDndState(readSystemDndOn())
+        val gestureLockOn = readSystemGestureLockOn()
+        desiredGestureLockState = gestureLockOn
+        gestureLockAppliedBySelf = gestureLockOn
+        panelState.setAntiInterferenceActive("gesture_lock", gestureLockOn)
     }
 
     private var brightnessApplyJob: Job? = null
@@ -3375,6 +3502,31 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
                     }
                 }
             }
+            "gesture_lock" -> {
+                desiredGestureLockState = active
+                lastSelfGestureLockWriteMs = android.os.SystemClock.uptimeMillis()
+                gestureLockApplyJob?.cancel()
+                gestureLockApplyJob = serviceScope.launch(Dispatchers.IO) {
+                    val (target, ok) = synchronized(gestureLockIpcLock) {
+                        val currentTarget = desiredGestureLockState
+                        currentTarget to SpacewarIpcClient.setGestureLock(currentTarget)
+                    }
+                    if (ok) {
+                        gestureLockAppliedBySelf = target
+                    } else if (desiredGestureLockState == target) {
+                        val actual = readSystemGestureLockOn()
+                        desiredGestureLockState = actual
+                        gestureLockAppliedBySelf = actual
+                        withContext(Dispatchers.Main) {
+                            panelState.setAntiInterferenceActive("gesture_lock", actual)
+                            panelState.showToast(
+                                getString(R.string.sidepanel_toast_gesture_lock_failed),
+                                "warning"
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -3463,6 +3615,7 @@ class ZXSidePanelService : Service(), LifecycleOwner, ViewModelStoreOwner, Saved
     private fun restoreSystemOverrides() {
         displayFilterJob?.cancel()
         displayFilterJob = null
+        resetGestureLockIfActive()
 
         val brightnessModeToRestore = savedBrightnessMode
         savedBrightnessMode = null

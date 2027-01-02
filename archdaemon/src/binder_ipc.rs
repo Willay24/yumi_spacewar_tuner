@@ -138,7 +138,8 @@ const TX_STOP_FLOATING_DISPLAY: TransactionCode = rsbinder::FIRST_CALL_TRANSACTI
 const TX_RERUN_DAEMON: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 67;
 const TX_UNINSTALL_MODULE: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 68;
 const TX_GET_BLUETOOTH_MANAGER_DUMP: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 69;
-const TX_SPACEWAR_EXEC: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 70;
+const TX_SET_GESTURE_LOCK: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 70;
+const TX_SPACEWAR_EXEC: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION + 71;
 
 // ISpacewarCallback oneway transaction codes (must match SpacewarIpcClient.kt).
 const CB_ON_SNAPSHOT: TransactionCode = rsbinder::FIRST_CALL_TRANSACTION;
@@ -829,6 +830,13 @@ impl Remotable for DaemonStub {
                     .unwrap_or_default();
                 reply.write(&Status::ok())?;
                 reply.write(dump.as_str())?;
+                Ok(())
+            }
+            TX_SET_GESTURE_LOCK => {
+                let enabled = reader.read_i32()? != 0;
+                let ok = crate::profile::set_gesture_lock_setting(enabled);
+                reply.write(&Status::ok())?;
+                reply.write_i32(if ok { 1 } else { 0 })?;
                 Ok(())
             }
             TX_SPACEWAR_EXEC => {
@@ -1706,7 +1714,7 @@ fn handle_rpc_start_macro_play(
     let _ = fs::remove_file(stop_path);
     let exe = std::env::current_exe()
         .unwrap_or_else(|_| std::path::PathBuf::from("/data/adb/modules/Spacewar/system/bin/sys.spacewar-service"));
-    let speed_str = format!("{:.2}", speed.clamp(0.5, 2.0));
+    let speed_str = format!("{:.2}", speed.clamp(0.25, 4.0));
     let loop_arg = if loop_mode { "0" } else { "1" };
     let mut guard = hub.macro_play.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(mut prev) = guard.child.take() {
@@ -2050,6 +2058,8 @@ fn is_allowed_wallpaper_src(path: &str) -> bool {
     p.starts_with("/data/system/users/") || p.starts_with("/data/user/") || p.starts_with("/data/data/")
 }
 
+static LOG_COLLECT_LOCK: Mutex<()> = Mutex::new(());
+
 fn handle_rpc_collect_logs(
     target_path: &str,
     device_name: &str,
@@ -2058,6 +2068,7 @@ fn handle_rpc_collect_logs(
     save_to_downloads: bool,
     caller_uid: u32,
 ) -> bool {
+    let _guard = LOG_COLLECT_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let target = target_path.trim();
     if target.is_empty() || target.contains("..") || target.contains('\0') {
         return false;

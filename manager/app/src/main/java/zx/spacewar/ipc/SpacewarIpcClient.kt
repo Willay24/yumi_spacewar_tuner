@@ -561,6 +561,9 @@ object SpacewarIpcClient {
         callDaemonString("getBluetoothManagerDump") { it.getBluetoothManagerDump() }
             ?.takeIf { it.isNotBlank() }
 
+    fun setGestureLock(enabled: Boolean): Boolean =
+        callDaemonBool("setGestureLock($enabled)") { it.setGestureLock(enabled) }
+
     private inline fun callDaemonBool(label: String, block: (ISpacewarDaemon) -> Boolean): Boolean {
         val proxy = getOrConnectDaemon() ?: return false
         return try {

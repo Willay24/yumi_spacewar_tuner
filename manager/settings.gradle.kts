@@ -23,3 +23,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Spacewar"
 include(":app")
+include(":gesturehook")
