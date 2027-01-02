@@ -25,7 +25,7 @@ const APPS: &str = "/data/adb/.config/Spacewar/affinity_apps";
 
 /// True when the kernel's performance and affinity driver is there.
 pub fn available() -> bool {
-    ["target_pid", "target_named_thread_affinity", "reset"]
+    ["pid", "named_thread_affinity", "reset"]
         .iter()
         .all(|n| Path::new(&format!("{NODE}/{n}")).exists())
 }
@@ -120,13 +120,13 @@ pub fn sync(session: Option<(&str, i32)>) {
     }
     let rules = rules_for(pkg);
     // The PID goes first: writing it clears any earlier rules
-    if rules.is_empty() || fs::write(format!("{NODE}/target_pid"), pid.to_string()).is_err() {
+    if rules.is_empty() || fs::write(format!("{NODE}/pid"), pid.to_string()).is_err() {
         return;
     }
     let count = rules
         .iter()
         .filter(|(name, cpus)| {
-            fs::write(format!("{NODE}/target_named_thread_affinity"), format!("{name} {cpus}"))
+            fs::write(format!("{NODE}/named_thread_affinity"), format!("{name} {cpus}"))
                 .is_ok()
         })
         .count();
