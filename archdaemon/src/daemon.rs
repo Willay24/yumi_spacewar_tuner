@@ -333,6 +333,7 @@ pub fn main_daemon() -> c_int {
             // Prelaunch stays the local fallback until the game window
             // focuses and sysdaemon latches the session.
             let session = crate::profile::read_gameinfo_session();
+            crate::spacewar_affinity::sync(session.as_ref().map(|(pkg, pid, _)| (pkg.as_str(), *pid)));
             let current_game: Option<(String, i32)> = match &session {
                 Some((pkg, pid, _uid)) => {
                     crate::profile::load_game_config_for_pkg(pkg, &mut ctx.opts);

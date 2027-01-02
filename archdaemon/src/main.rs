@@ -47,6 +47,7 @@ mod thermalcore_bin;
 mod touchrec;
 mod util;
 mod version;
+mod spacewar_affinity;
 
 use crate::core::init_globals;
 use crate::bypass::{

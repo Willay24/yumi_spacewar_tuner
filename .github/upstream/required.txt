@@ -24,3 +24,5 @@ archconfig/src/lib.rs | thermalcore: false,
 manager/app/src/main/java/zx/spacewar/ui/subscreens/PreferencedTweakScreen.kt | WaltSupport.available()
 manager/app/src/main/java/zx/spacewar/ui/gamespace/settings/ZXGameSpaceSettingsTweaks.kt | WaltSupport.available()
 manager/app/src/main/java/zx/spacewar/ui/util/BatteryLog.kt | fun sinceCharge(
+archdaemon/src/daemon.rs | spacewar_affinity::sync
+archdaemon/src/main.rs | mod spacewar_affinity;
