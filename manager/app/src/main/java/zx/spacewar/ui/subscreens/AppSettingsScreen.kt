@@ -358,6 +358,9 @@ fun AppSettingsScreen(
                                     }
                                 )
                             }
+                            packageName?.let { pkg ->
+                                add { zx.spacewar.ui.component.NtPerformanceDropdown(pkg) }
+                            }
                         }
                     )
                 

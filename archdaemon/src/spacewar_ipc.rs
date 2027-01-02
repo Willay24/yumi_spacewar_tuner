@@ -15,6 +15,17 @@ pub fn exec(op: &str, args: &str) -> String {
         "slowcharge" => write_flag("slowcharge_en", args),
         "powershare" => write_flag("wireless_boost_en", args),
         "wakeups" => (0, wakeups()),
+        // "<driver present> <saved setting>" for a package or "*"
+        "nt_get" => {
+            let present = u8::from(crate::spacewar_affinity::available());
+            (0, format!("{present} {}", crate::spacewar_affinity::setting(args)))
+        }
+        "nt_set" => {
+            let ok = args
+                .split_once(' ')
+                .is_some_and(|(k, v)| crate::spacewar_affinity::set_setting(k, v));
+            (i32::from(!ok), String::new())
+        }
         "exists" => {
             let ok = (args.starts_with("/sys/") || args.starts_with("/proc/"))
                 && !args.contains("..")

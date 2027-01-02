@@ -20,6 +20,58 @@ const DEFAULT_RULES: &str = "\
 * RHIThread 4-7
 ";
 
+/// "<key> <on|off>" lines. The key is a package name, or "*" for the global switch.
+const APPS: &str = "/data/adb/.config/Spacewar/affinity_apps";
+
+/// True when the kernel's performance and affinity driver is there.
+pub fn available() -> bool {
+    ["target_pid", "target_named_thread_affinity", "reset"]
+        .iter()
+        .all(|n| Path::new(&format!("{NODE}/{n}")).exists())
+}
+
+/// "on", "off", or "default" when nothing is saved for the key.
+pub fn setting(key: &str) -> &'static str {
+    let text = fs::read_to_string(APPS).unwrap_or_default();
+    match text.lines().find_map(|l| l.split_once(' ').filter(|(k, _)| *k == key)) {
+        Some((_, "on")) => "on",
+        Some((_, "off")) => "off",
+        _ => "default",
+    }
+}
+
+/// Saves a setting. Refused without the driver, so it cannot be switched on blind.
+pub fn set_setting(key: &str, value: &str) -> bool {
+    let valid_key = key == "*"
+        || (!key.is_empty() && key.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '_'));
+    if !available() || !valid_key || !["on", "off", "default"].contains(&value) {
+        return false;
+    }
+    let mut text: String = fs::read_to_string(APPS)
+        .unwrap_or_default()
+        .lines()
+        .filter(|l| l.split_once(' ').is_some_and(|(k, _)| k != key))
+        .map(|l| format!("{l}\n"))
+        .collect();
+    if value != "default" {
+        text.push_str(&format!("{key} {value}\n"));
+    }
+    let ok = fs::write(APPS, text).is_ok();
+    // Re-evaluate a running game on the next loop
+    if let Ok(mut applied) = APPLIED.lock() {
+        *applied = -1;
+    }
+    ok
+}
+
+/// The app's own choice wins over the global switch, which starts off.
+fn enabled_for(pkg: &str) -> bool {
+    match setting(pkg) {
+        "default" => setting("*") == "on",
+        own => own == "on",
+    }
+}
+
 /// PID last written to the kernel: -1 = unknown (daemon just started), 0 = none.
 static APPLIED: Mutex<i32> = Mutex::new(-1);
 
@@ -47,7 +99,7 @@ fn rules_for(pkg: &str) -> Vec<(String, String)> {
 }
 
 pub fn sync(session: Option<(&str, i32)>) {
-    if !Path::new(NODE).exists() {
+    if !available() {
         return;
     }
     let (pkg, pid) = match session {
@@ -61,8 +113,9 @@ pub fn sync(session: Option<(&str, i32)>) {
         return;
     }
     let _ = fs::write(format!("{NODE}/reset"), "1");
-    *applied = 0;
-    if pid == 0 {
+    // Remember the session even when it is not pinned, so it is handled once
+    *applied = pid;
+    if pid == 0 || !enabled_for(pkg) {
         return;
     }
     let rules = rules_for(pkg);
@@ -77,6 +130,5 @@ pub fn sync(session: Option<(&str, i32)>) {
                 .is_ok()
         })
         .count();
-    *applied = pid;
     log_info!("affinity", "pkg={pkg} pid={pid} rules={count}");
 }

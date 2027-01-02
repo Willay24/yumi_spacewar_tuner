@@ -26,3 +26,5 @@ manager/app/src/main/java/zx/spacewar/ui/gamespace/settings/ZXGameSpaceSettingsT
 manager/app/src/main/java/zx/spacewar/ui/util/BatteryLog.kt | fun sinceCharge(
 archdaemon/src/daemon.rs | spacewar_affinity::sync
 archdaemon/src/main.rs | mod spacewar_affinity;
+manager/app/src/main/java/zx/spacewar/ui/mainscreens/TweakScreen.kt | NtPerformanceSwitch()
+manager/app/src/main/java/zx/spacewar/ui/subscreens/AppSettingsScreen.kt | NtPerformanceDropdown(pkg)

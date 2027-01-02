@@ -573,6 +573,7 @@ fun TweakScreen(
                                         )
                                     }
                                 },
+                                { zx.spacewar.ui.component.NtPerformanceSwitch() },
                                 {
                                     JumpRow(activeId = jumpPulse, entryId = "tweaks.fpsgo") {
                                         ExpressiveListItem(

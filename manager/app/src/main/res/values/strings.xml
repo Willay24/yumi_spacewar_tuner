@@ -1628,4 +1628,7 @@
     <string name="batmon_design">Design capacity</string>
     <string name="batmon_resistance">Internal resistance (raw)</string>
     <string name="str_unavailable_walt">This option needs a kernel with WALT.</string>
+    <string name="nt_perf_title">Nothing Performance</string>
+    <string name="nt_perf_desc">Keep game, graphics and render threads on the big cores</string>
+    <string name="nt_perf_unavailable">Kernel performance and affinity driver not detected</string>
 </resources>
